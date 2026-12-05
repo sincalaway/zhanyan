@@ -45,7 +45,7 @@ class MePage extends ConsumerWidget {
                 children: [
                   const Row(
                     children: [
-                      CircleAvatar(radius: 26, backgroundColor: Colors.white, child: Text('斩', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.primary))),
+                      AppLogo(size: 56),
                       SizedBox(width: 14),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,

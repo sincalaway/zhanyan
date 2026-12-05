@@ -58,6 +58,7 @@ class HomePage extends ConsumerWidget {
             children: [
               Row(
                 children: [
+                  if (!wide) ...[const AppLogo(size: 48), const SizedBox(width: 14)],
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

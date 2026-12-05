@@ -244,3 +244,27 @@ class EmptyState extends StatelessWidget {
     );
   }
 }
+
+/// 斩言 Logo（白底圆角方块）。
+class AppLogo extends StatelessWidget {
+  const AppLogo({super.key, this.size = 40, this.radius});
+  final double size;
+  final double? radius;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(radius ?? size * 0.24),
+        boxShadow: [
+          BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 8, offset: const Offset(0, 2)),
+        ],
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Image.asset('assets/images/logo.png', fit: BoxFit.cover),
+    );
+  }
+}

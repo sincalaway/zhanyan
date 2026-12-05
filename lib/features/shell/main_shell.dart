@@ -32,9 +32,14 @@ class MainShell extends StatelessWidget {
               labelType: NavigationRailLabelType.all,
               leading: const Padding(
                 padding: EdgeInsets.symmetric(vertical: 16),
-                child: Text('斩言',
-                    style: TextStyle(
-                        fontSize: 20, fontWeight: FontWeight.w900, color: AppColors.primary)),
+                child: Column(
+                  children: [
+                    AppLogo(size: 44),
+                    SizedBox(height: 6),
+                    Text('斩言',
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.primary)),
+                  ],
+                ),
               ),
               destinations: [
                 for (final it in _items)

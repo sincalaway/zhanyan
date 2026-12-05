@@ -158,7 +158,7 @@ class SettingsPage extends ConsumerWidget {
             header('关于'),
             const Card(
               child: ListTile(
-                leading: Text('斩', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900)),
+                leading: AppLogo(size: 44),
                 title: Text('斩言 1.0.0'),
                 subtitle: Text('图背单词 · 自然拼读 · 无限口语测评 · 分级阅读\n完全免费，无广告，无内购，核心功能离线可用'),
                 isThreeLine: true,

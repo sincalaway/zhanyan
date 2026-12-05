@@ -12,6 +12,8 @@ void main() {
     expect(have.meanings.first, contains('有'));
     final laundry = await dict.lookup('Laundry,');
     expect(laundry!.phoneticUk, 'ˈlɔːndri');
+    expect((await dict.lookup('seventy'))!.phoneticUs, 'ˈsevənti');
+    expect((await dict.lookup('circulation'))!.phoneticUs, 'ˌsɜːrkjəˈleɪʃn');
     final go = await dict.lookup('go');
     expect(go!.phoneticUk, 'ɡəʊ');
     expect(go.phoneticUs, 'ɡoʊ');

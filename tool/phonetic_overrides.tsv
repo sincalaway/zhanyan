@@ -1,0 +1,8 @@
+# 人工校正：word<TAB>英音<TAB>美音（不含斜杠；留空表示沿用自动结果）。改完运行 python3 tool/build_dict.py
+email	ˈiːmeɪl	ˈiːmeɪl
+abc	ˌeɪbiːˈsiː	ˌeɪbiːˈsiː
+decade	ˈdekeɪd	ˈdekeɪd
+refugee	ˌrefjuˈdʒiː	ˌrefjuˈdʒiː
+kilometre		kəˈlɑːmətər
+beyond		bɪˈjɑːnd
+passerby		ˌpæsərˈbaɪ

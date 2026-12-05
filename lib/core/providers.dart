@@ -21,6 +21,7 @@ import 'models/word.dart';
 import 'models/word_book.dart';
 import 'repositories/content_repository.dart';
 import 'services/audio_service.dart';
+import 'services/dictionary_service.dart';
 import 'services/phonics_service.dart';
 import 'services/speech_service.dart';
 import 'services/srs_engine.dart';
@@ -37,6 +38,21 @@ final audioServiceProvider = Provider<AudioService>((ref) {
   ref.onDispose(s.dispose);
   return s;
 });
+/// 离线词典（任意单词查音标 / 释义）。
+final dictionaryProvider = Provider<DictionaryService>((ref) => DictionaryService());
+
+/// 查词：词书内（带配图 / 例句）优先，其次离线词典；都没有时返回 null。
+final resolveWordProvider = Provider<Future<({Word? word, DictEntry? entry})> Function(String)>((ref) {
+  final lookup = ref.watch(wordLookupProvider);
+  final dict = ref.watch(dictionaryProvider);
+  return (raw) async {
+    final w = lookup(raw);
+    if (w != null) return (word: w, entry: null);
+    final e = await dict.lookup(raw);
+    return (word: e?.toWord(), entry: e);
+  };
+});
+
 final speechCaptureProvider = Provider<SpeechCaptureService>((ref) => SpeechCaptureService());
 final assessorProvider = Provider<PronunciationAssessor>((ref) => LocalPronunciationAssessor());
 final srsEngineProvider = Provider<SrsEngine>((ref) => const SrsEngine());

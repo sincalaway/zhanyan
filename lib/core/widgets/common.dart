@@ -4,7 +4,9 @@ library;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../models/accent.dart';
 import '../models/user_progress.dart';
+import '../services/audio_service.dart';
 import '../models/word.dart';
 import '../providers.dart';
 import '../theme/app_theme.dart';
@@ -84,28 +86,175 @@ class SpeakButton extends ConsumerWidget {
     this.isSentence = false,
     this.size = 24,
     this.color,
+    this.accent,
   });
   final String text;
   final bool isSentence;
   final double size;
   final Color? color;
 
+  /// 指定口音；为 null 时使用设置中的发音偏好。
+  final Accent? accent;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return IconButton(
-      tooltip: '发音',
-      iconSize: size,
-      color: color ?? AppColors.primary,
-      icon: const Icon(Icons.volume_up_rounded),
-      onPressed: () {
-        final s = ref.read(settingsProvider);
-        final audio = ref.read(audioServiceProvider);
-        if (isSentence) {
-          audio.speakText(text, s.accent, rate: s.speechRate);
-        } else {
-          audio.speakWord(text, s.accent, rate: s.speechRate);
-        }
+    final audio = ref.watch(audioServiceProvider);
+    final c = color ?? AppColors.primary;
+    return ValueListenableBuilder<SpeakState>(
+      valueListenable: audio.state,
+      builder: (context, st, _) {
+        final loading = !isSentence && st.isFor(text, accent, SpeakPhase.loading);
+        final playing = !isSentence && st.isFor(text, accent, SpeakPhase.playing);
+        return IconButton(
+          tooltip: '发音',
+          iconSize: size,
+          color: c,
+          icon: loading
+              ? SizedBox(
+                  width: size * 0.8,
+                  height: size * 0.8,
+                  child: CircularProgressIndicator(strokeWidth: 2.2, color: c),
+                )
+              : AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 150),
+                  child: Icon(playing ? Icons.graphic_eq_rounded : Icons.volume_up_rounded,
+                      key: ValueKey(playing)),
+                ),
+          onPressed: () {
+            final s = ref.read(settingsProvider);
+            if (isSentence) {
+              audio.speakText(text, accent ?? s.accent, rate: s.speechRate);
+            } else {
+              audio.speakWord(text, accent ?? s.accent, rate: s.speechRate);
+            }
+          },
+        );
       },
+    );
+  }
+}
+
+/// 英音 / 美音双发音：并排两个「英 /音标/ 🔊」「美 /音标/ 🔊」按钮。
+///
+/// 创建时自动预加载两种口音的真人发音，点击即播；加载中显示转圈，播放中显示声波图标。
+class DualPronunciation extends ConsumerStatefulWidget {
+  const DualPronunciation({super.key, required this.word, this.dense = false});
+  final Word word;
+  final bool dense;
+
+  @override
+  ConsumerState<DualPronunciation> createState() => _DualPronunciationState();
+}
+
+class _DualPronunciationState extends ConsumerState<DualPronunciation> {
+  @override
+  void initState() {
+    super.initState();
+    _preload();
+  }
+
+  @override
+  void didUpdateWidget(covariant DualPronunciation old) {
+    super.didUpdateWidget(old);
+    if (old.word.word != widget.word.word) _preload();
+  }
+
+  void _preload() {
+    final w = widget.word.word;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.read(audioServiceProvider).preloadWord(w);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final audio = ref.watch(audioServiceProvider);
+    final w = widget.word;
+    return ValueListenableBuilder<SpeakState>(
+      valueListenable: audio.state,
+      builder: (context, st, _) => Wrap(
+        spacing: 10,
+        runSpacing: 8,
+        children: [
+          for (final a in const [Accent.uk, Accent.us])
+            _AccentChip(
+              label: a == Accent.uk ? '英' : '美',
+              phonetic: a == Accent.uk
+                  ? (w.phoneticUk.isNotEmpty ? w.phoneticUk : w.phoneticUs)
+                  : (w.phoneticUs.isNotEmpty ? w.phoneticUs : w.phoneticUk),
+              loading: st.isFor(w.word, a, SpeakPhase.loading),
+              playing: st.isFor(w.word, a, SpeakPhase.playing),
+              dense: widget.dense,
+              onTap: () {
+                final s = ref.read(settingsProvider);
+                audio.speakWord(w.word, a, rate: s.speechRate);
+              },
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _AccentChip extends StatelessWidget {
+  const _AccentChip({
+    required this.label,
+    required this.phonetic,
+    required this.loading,
+    required this.playing,
+    required this.onTap,
+    this.dense = false,
+  });
+  final String label;
+  final String phonetic;
+  final bool loading;
+  final bool playing;
+  final bool dense;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final active = loading || playing;
+    final fg = active ? Colors.white : AppColors.primary;
+    return Material(
+      color: active ? AppColors.primary : AppColors.primary.withValues(alpha: 0.08),
+      borderRadius: BorderRadius.circular(20),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(20),
+        onTap: onTap,
+        child: AnimatedPadding(
+          duration: const Duration(milliseconds: 150),
+          padding: EdgeInsets.symmetric(horizontal: dense ? 10 : 12, vertical: dense ? 5 : 7),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(label, style: TextStyle(color: fg, fontWeight: FontWeight.w800, fontSize: dense ? 13 : 14)),
+              if (phonetic.isNotEmpty) ...[
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(phonetic,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                          color: active ? Colors.white : theme.colorScheme.onSurface, fontSize: dense ? 13 : 15)),
+                ),
+              ],
+              const SizedBox(width: 6),
+              SizedBox(
+                width: 18,
+                height: 18,
+                child: loading
+                    ? Padding(
+                        padding: const EdgeInsets.all(2),
+                        child: CircularProgressIndicator(strokeWidth: 2, color: fg),
+                      )
+                    : Icon(playing ? Icons.graphic_eq_rounded : Icons.volume_up_rounded, size: 18, color: fg),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

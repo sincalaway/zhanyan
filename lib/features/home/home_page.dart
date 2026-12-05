@@ -74,6 +74,8 @@ class HomePage extends ConsumerWidget {
                   _StreakBadge(streak: stats.streak),
                 ],
               ),
+              const SizedBox(height: 16),
+              const _SearchBar(),
               const SizedBox(height: 20),
               if (wide)
                 Row(
@@ -394,5 +396,37 @@ class _MoreEntries extends StatelessWidget {
         ],
       );
     });
+  }
+}
+
+/// 首页查词入口：点击进入查词页。
+class _SearchBar extends StatelessWidget {
+  const _SearchBar();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Material(
+      color: theme.colorScheme.surface,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: () => context.push('/search'),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          child: Row(
+            children: [
+              Icon(Icons.search_rounded, color: theme.colorScheme.outline),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text('查单词：音标、释义、英美发音',
+                    style: TextStyle(color: theme.colorScheme.outline, fontSize: 15)),
+              ),
+              Icon(Icons.volume_up_rounded, size: 20, color: theme.colorScheme.primary),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

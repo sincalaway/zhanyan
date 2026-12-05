@@ -11,14 +11,13 @@ library;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/models/article.dart';
-import '../../core/models/word.dart';
 import '../../core/providers.dart';
 import '../../core/services/audio_service.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
+import '../dictionary/word_result_view.dart';
 import '../speaking/shadow_panel.dart';
 
 class ArticlePage extends ConsumerStatefulWidget {
@@ -43,6 +42,8 @@ class _ArticlePageState extends ConsumerState<ArticlePage> {
     super.initState();
     _audio = ref.read(audioServiceProvider);
     _records = ref.read(recordsProvider.notifier);
+    // 预加载离线词典，点词时秒出音标与释义
+    ref.read(dictionaryProvider).ensureLoaded();
   }
 
   @override
@@ -76,14 +77,7 @@ class _ArticlePageState extends ConsumerState<ArticlePage> {
     if (mounted) setState(() => _isPlaying = false);
   }
 
-  void _showWord(String token) {
-    final word = ref.read(wordLookupProvider)(token);
-    showModalBottomSheet(
-      context: context,
-      showDragHandle: true,
-      builder: (_) => _WordSheet(token: token, word: word),
-    );
-  }
+  void _showWord(String token) => showWordLookupSheet(context, ref, token);
 
   void _showSentences(Paragraph p) {
     final sentences = p.sentences;
@@ -234,94 +228,6 @@ class _ArticlePageState extends ConsumerState<ArticlePage> {
                       icon: const Icon(Icons.done_all_rounded),
                       label: const Text('读完了，打卡'),
                     ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _WordSheet extends ConsumerWidget {
-  const _WordSheet({required this.token, required this.word});
-  final String token;
-  final Word? word;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final accent = ref.watch(settingsProvider.select((s) => s.accent));
-    ref.watch(booksProvider);
-    final w = word;
-    final display = w ?? Word(word: token.toLowerCase(), meaning: '（内置词库暂未收录，可先加入生词本）');
-    final isFav = ref.read(booksProvider.notifier).isFavorite(display.id);
-    final theme = Theme.of(context);
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                if (w != null) SizedBox(width: 64, height: 64, child: WordImage(word: w, size: 64, radius: 16)),
-                if (w != null) const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(children: [
-                        Flexible(
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(display.word,
-                                style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
-                          ),
-                        ),
-                        SpeakButton(text: display.word),
-                      ]),
-                      if (display.phonetic(accent).isNotEmpty)
-                        Text(display.phonetic(accent), style: TextStyle(color: theme.colorScheme.outline)),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Text(display.meaning, style: theme.textTheme.titleMedium),
-            if (w != null && w.example.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              Text(w.example, style: theme.textTheme.bodyMedium),
-              Text(w.exampleCn, style: theme.textTheme.bodySmall),
-            ],
-            const SizedBox(height: 20),
-            Row(
-              children: [
-                Expanded(
-                  child: FilledButton.icon(
-                    onPressed: () {
-                      final added = ref.read(booksProvider.notifier).toggleFavorite(display);
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(added ? '已加入生词本' : '已移出生词本')),
-                      );
-                    },
-                    icon: Icon(isFav ? Icons.star_rounded : Icons.star_outline_rounded),
-                    label: Text(isFav ? '已在生词本' : '加入生词本'),
-                  ),
-                ),
-                if (w != null) ...[
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () {
-                        Navigator.pop(context);
-                        context.push('/word/${Uri.encodeComponent(w.id)}');
-                      },
-                      child: const Text('详情 & 跟读'),
-                    ),
-                  ),
-                ],
-              ],
             ),
           ],
         ),

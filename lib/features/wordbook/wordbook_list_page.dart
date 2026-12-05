@@ -26,6 +26,11 @@ class WordBookListPage extends ConsumerWidget {
         title: const Text('词书'),
         actions: [
           IconButton(
+            tooltip: '查单词',
+            icon: const Icon(Icons.search_rounded),
+            onPressed: () => context.push('/search'),
+          ),
+          IconButton(
             tooltip: '新建词书',
             icon: const Icon(Icons.add_rounded),
             onPressed: () async {

@@ -113,7 +113,6 @@ class _Details extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final accent = ref.watch(settingsProvider.select((s) => s.accent));
     final theme = Theme.of(context);
     ref.watch(booksProvider);
     final isFav = ref.read(booksProvider.notifier).isFavorite(word.id);
@@ -134,12 +133,7 @@ class _Details extends ConsumerWidget {
         ),
         Row(
           children: [
-            Expanded(
-              child: Text(
-                word.phonetic(accent).isEmpty ? '' : '${accent.label} ${word.phonetic(accent)}',
-                style: theme.textTheme.titleMedium?.copyWith(color: theme.colorScheme.outline),
-              ),
-            ),
+            Expanded(child: DualPronunciation(word: word)),
             IconButton(
               tooltip: isFav ? '移出生词本' : '加入生词本',
               icon: Icon(isFav ? Icons.star_rounded : Icons.star_outline_rounded,

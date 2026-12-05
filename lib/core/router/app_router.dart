@@ -7,6 +7,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/dictionary/search_page.dart';
 import '../../features/home/home_page.dart';
 import '../../features/learn/learn_page.dart';
 import '../../features/learn/learn_session.dart';
@@ -64,6 +65,11 @@ final appRouter = GoRouter(
       path: '/article/:id',
       parentNavigatorKey: rootNavigatorKey,
       builder: (_, s) => ArticlePage(articleId: s.pathParameters['id']!),
+    ),
+    GoRoute(
+      path: '/search',
+      parentNavigatorKey: rootNavigatorKey,
+      builder: (_, s) => SearchPage(initial: s.uri.queryParameters['q']),
     ),
     GoRoute(
       path: '/speaking',

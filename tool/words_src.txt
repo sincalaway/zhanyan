@@ -1,0 +1,246 @@
+# 斩言内置词书源数据
+# 格式：word|美音|英音(同美音写 -)|释义|例句|例句译文|配图emoji|联想记忆(可空)
+# 以 "@book" 开头的行定义词书：@book id|名称|分类|描述|颜色|估算词量|难度(1-7)
+
+@book primary|小学核心词|基础|小学阶段高频词，图文启蒙|#FF9F43|800|1
+apple|ˈæpəl|-|n. 苹果|An apple a day keeps the doctor away.|一天一苹果，医生远离我。|🍎|a 像咬了一口的苹果
+banana|bəˈnænə|bəˈnɑːnə|n. 香蕉|The monkey is eating a banana.|猴子正在吃香蕉。|🍌|ba-na-na 三连音，像香蕉一根根
+cat|kæt|-|n. 猫|The cat is sleeping on the sofa.|猫正在沙发上睡觉。|🐱|c 像猫弯着的身子
+dog|dɔːɡ|dɒɡ|n. 狗|My dog likes to run in the park.|我的狗喜欢在公园里跑。|🐶|
+egg|eɡ|-|n. 蛋；鸡蛋|I have an egg for breakfast.|我早餐吃一个鸡蛋。|🥚|两个 g 像两个圆圆的蛋
+fish|fɪʃ|-|n. 鱼|There are many fish in the river.|河里有很多鱼。|🐟|
+book|bʊk|-|n. 书|This book is very interesting.|这本书非常有趣。|📖|oo 像一本摊开的书
+sun|sʌn|-|n. 太阳|The sun rises in the east.|太阳从东方升起。|☀️|
+moon|muːn|-|n. 月亮|The moon is bright tonight.|今晚月亮很亮。|🌙|oo 是两个满月
+star|stɑːr|stɑː|n. 星星|I can see a star in the sky.|我能看到天上的一颗星星。|⭐|
+tree|triː|-|n. 树|A bird is singing in the tree.|一只鸟在树上唱歌。|🌳|ee 像两棵并排的树
+house|haʊs|-|n. 房子|They live in a big house.|他们住在一栋大房子里。|🏠|
+water|ˈwɔːtər|ˈwɔːtə|n. 水|Please give me a glass of water.|请给我一杯水。|💧|
+milk|mɪlk|-|n. 牛奶|Drink some milk before bed.|睡前喝点牛奶。|🥛|
+bird|bɜːrd|bɜːd|n. 鸟|The bird can fly very high.|这只鸟能飞得很高。|🐦|
+flower|ˈflaʊər|ˈflaʊə|n. 花|She picked a red flower.|她摘了一朵红花。|🌸|flow + er：花香飘过来
+rain|reɪn|-|n. 雨 v. 下雨|Take an umbrella, it may rain.|带把伞，可能会下雨。|🌧️|
+happy|ˈhæpi|-|adj. 快乐的|I am happy to see you.|见到你我很开心。|😊|
+sad|sæd|-|adj. 难过的|He looks sad today.|他今天看起来很难过。|😢|
+red|red|-|adj. 红色的|She has a red bag.|她有一个红色的包。|🔴|
+car|kɑːr|kɑː|n. 汽车|My father drives a car to work.|我爸爸开车上班。|🚗|
+bus|bʌs|-|n. 公共汽车|We go to school by bus.|我们坐公交车上学。|🚌|
+school|skuːl|-|n. 学校|Our school is near the park.|我们学校在公园附近。|🏫|
+teacher|ˈtiːtʃər|ˈtiːtʃə|n. 老师|Our teacher is very kind.|我们的老师很和蔼。|👩‍🏫|teach + er：教书的人
+friend|frend|-|n. 朋友|Tom is my best friend.|汤姆是我最好的朋友。|🧑‍🤝‍🧑|fri(day) + end：周五放学一起玩的人
+
+@book junior|初中必备词|中学|初中课标词汇，夯实基础|#10AC84|1600|2
+umbrella|ʌmˈbrelə|-|n. 雨伞|Don't forget your umbrella.|别忘了带伞。|☂️|um + brella：嗯，带把伞
+library|ˈlaɪbreri|ˈlaɪbrəri|n. 图书馆|I often read books in the library.|我经常在图书馆看书。|🏛️|libr(书) + ary(地方)
+breakfast|ˈbrekfəst|-|n. 早餐|Breakfast is the most important meal.|早餐是最重要的一餐。|🍳|break + fast：打破一夜的禁食
+hospital|ˈhɑːspɪtl|ˈhɒspɪtl|n. 医院|Her mother works in a hospital.|她妈妈在医院工作。|🏥|
+museum|mjuˈziːəm|-|n. 博物馆|We visited the science museum.|我们参观了科学博物馆。|🏺|
+weather|ˈweðər|ˈweðə|n. 天气|The weather is nice today.|今天天气很好。|🌤️|we + ather：我们关心的天气
+holiday|ˈhɑːlədeɪ|ˈhɒlədeɪ|n. 假日|We went to the beach during the holiday.|假期我们去了海边。|🏖️|holy + day：神圣的日子→假日
+festival|ˈfestɪvl|-|n. 节日|The Spring Festival is coming.|春节就要到了。|🎉|fest(盛宴) + ival
+delicious|dɪˈlɪʃəs|-|adj. 美味的|The cake is delicious.|这个蛋糕很好吃。|🍰|
+dangerous|ˈdeɪndʒərəs|-|adj. 危险的|It is dangerous to swim here.|在这里游泳很危险。|⚠️|danger + ous
+camera|ˈkæmərə|-|n. 照相机|He took a photo with his camera.|他用相机拍了张照片。|📷|
+kitchen|ˈkɪtʃɪn|-|n. 厨房|Mom is cooking in the kitchen.|妈妈在厨房做饭。|🍽️|kit(工具箱) + chen：放厨具的地方
+mountain|ˈmaʊntn|ˈmaʊntɪn|n. 山|We climbed the mountain last week.|上周我们爬了那座山。|⛰️|mount(登) + ain
+island|ˈaɪlənd|-|n. 岛|They live on a small island.|他们住在一座小岛上。|🏝️|is + land：是一块陆地（s 不发音）
+bridge|brɪdʒ|-|n. 桥|There is an old bridge over the river.|河上有一座古桥。|🌉|
+guitar|ɡɪˈtɑːr|ɡɪˈtɑː|n. 吉他|She plays the guitar very well.|她吉他弹得很好。|🎸|
+village|ˈvɪlɪdʒ|-|n. 村庄|My grandparents live in a village.|我的祖父母住在村子里。|🏘️|villa(别墅) + ge
+medicine|ˈmedɪsn|ˈmedsn|n. 药|Take this medicine three times a day.|这个药一天吃三次。|💊|
+exercise|ˈeksərsaɪz|ˈeksəsaɪz|n./v. 锻炼；练习|Regular exercise keeps you healthy.|经常锻炼让你保持健康。|🏃|
+journey|ˈdʒɜːrni|ˈdʒɜːni|n. 旅行；旅程|The journey took three hours.|这段旅程花了三个小时。|🧳|jour(法语：日) + ney：一天的行程
+pyramid|ˈpɪrəmɪd|-|n. 金字塔|The pyramids are in Egypt.|金字塔在埃及。|🔺|
+volunteer|ˌvɑːlənˈtɪr|ˌvɒlənˈtɪə|n. 志愿者|She works as a volunteer at the zoo.|她在动物园当志愿者。|🙋|volunt(意愿) + eer(人)
+gift|ɡɪft|-|n. 礼物；天赋|Thank you for the lovely gift.|谢谢你可爱的礼物。|🎁|
+rocket|ˈrɑːkɪt|ˈrɒkɪt|n. 火箭|The rocket was sent into space.|火箭被送入太空。|🚀|rock + et：像石头一样冲上天
+penguin|ˈpeŋɡwɪn|-|n. 企鹅|Penguins cannot fly but swim well.|企鹅不会飞但很会游泳。|🐧|
+
+@book senior|高中英语词汇|中学|高考 3500 核心词精选|#2E86DE|3500|3
+abandon|əˈbændən|-|v. 放弃；抛弃|They had to abandon the car in the snow.|他们不得不把车丢在雪地里。|🏚️|a + band(乐队) + on：乐队被抛弃了
+absorb|əbˈsɔːrb|əbˈzɔːb|v. 吸收；使专心|Plants absorb water through their roots.|植物通过根吸收水分。|🧽|ab(离开) + sorb(吸)
+ancient|ˈeɪnʃənt|-|adj. 古代的|We visited an ancient temple.|我们参观了一座古庙。|🏯|
+balance|ˈbæləns|-|n./v. 平衡|It's hard to keep balance on ice.|在冰上很难保持平衡。|⚖️|
+benefit|ˈbenɪfɪt|-|n. 好处 v. 有益于|Reading benefits everyone.|阅读对每个人都有益。|🎯|bene(好) + fit(做)
+campaign|kæmˈpeɪn|-|n. 运动；活动|They started a campaign to save energy.|他们发起了一场节能运动。|📣|
+challenge|ˈtʃælɪndʒ|-|n. 挑战 v. 向…挑战|Learning English is a fun challenge.|学英语是一项有趣的挑战。|🧗|
+climate|ˈklaɪmət|-|n. 气候|Climate change affects us all.|气候变化影响着我们所有人。|🌍|
+desert|ˈdezərt|ˈdezət|n. 沙漠|Camels can live in the desert.|骆驼能在沙漠里生存。|🏜️|desert 一个 s 沙漠；dessert 两个 s 甜点
+devote|dɪˈvoʊt|dɪˈvəʊt|v. 奉献；致力于|She devoted her life to teaching.|她把一生奉献给了教育。|🕯️|de + vote(发誓)
+encourage|ɪnˈkɜːrɪdʒ|ɪnˈkʌrɪdʒ|v. 鼓励|My parents always encourage me.|父母总是鼓励我。|💪|en(使) + courage(勇气)
+explore|ɪkˈsplɔːr|ɪkˈsplɔː|v. 探索|Let's explore the forest.|我们去探索森林吧。|🧭|ex(出) + plore(喊)：出去大喊着探险
+frighten|ˈfraɪtn|-|v. 使惊吓|The loud noise frightened the baby.|巨响吓到了婴儿。|😱|fright(惊吓) + en(使)
+glacier|ˈɡleɪʃər|ˈɡlæsiə|n. 冰川|The glacier is melting fast.|冰川正在快速融化。|🧊|glaci(冰) + er
+harvest|ˈhɑːrvɪst|ˈhɑːvɪst|n./v. 收获；收割|Farmers harvest rice in autumn.|农民秋天收割稻谷。|🌾|
+invent|ɪnˈvent|-|v. 发明|Who invented the telephone?|谁发明了电话？|💡|in(进) + vent(来)：想法进来了
+microscope|ˈmaɪkrəskoʊp|ˈmaɪkrəskəʊp|n. 显微镜|We looked at cells under a microscope.|我们在显微镜下观察细胞。|🔬|micro(微) + scope(看)
+nervous|ˈnɜːrvəs|ˈnɜːvəs|adj. 紧张的|I felt nervous before the exam.|考试前我很紧张。|😬|nerve(神经) + ous
+opportunity|ˌɑːpərˈtuːnəti|ˌɒpəˈtjuːnəti|n. 机会|Don't miss this opportunity.|不要错过这个机会。|🚪|op + port(港口)：船进港的好时机
+pollution|pəˈluːʃn|-|n. 污染|Air pollution is a serious problem.|空气污染是个严重的问题。|🏭|
+precious|ˈpreʃəs|-|adj. 珍贵的|Time is precious.|时间是宝贵的。|💎|preci(价值) + ous
+satellite|ˈsætəlaɪt|-|n. 卫星|The satellite goes around the earth.|卫星绕着地球转。|🛰️|
+volcano|vɑːlˈkeɪnoʊ|vɒlˈkeɪnəʊ|n. 火山|The volcano erupted last year.|这座火山去年喷发了。|🌋|源于火神 Vulcan
+whisper|ˈwɪspər|ˈwɪspə|v./n. 低语；耳语|She whispered a secret to me.|她悄悄告诉我一个秘密。|🤫|拟声词：wh-sp 嘘嘘的声音
+wisdom|ˈwɪzdəm|-|n. 智慧|Age brings wisdom.|年龄带来智慧。|🦉|wise(聪明) + dom(状态)
+
+@book cet4|大学英语四级|大学|CET-4 高频核心词|#5F27CD|4500|4
+accommodation|əˌkɑːməˈdeɪʃn|əˌkɒməˈdeɪʃn|n. 住处；膳宿|The hotel provides accommodation for 300 guests.|这家酒店可供 300 位客人住宿。|🛏️|双 c 双 m：房间够宽敞
+anxiety|æŋˈzaɪəti|-|n. 焦虑|Exercise can reduce anxiety.|运动可以减轻焦虑。|😰|
+appetite|ˈæpɪtaɪt|-|n. 食欲；欲望|Running gives me a big appetite.|跑步让我胃口大开。|🍔|ap + pet(追求) + ite
+budget|ˈbʌdʒɪt|-|n. 预算|We are on a tight budget.|我们预算很紧。|💰|
+candidate|ˈkændɪdət|-|n. 候选人；应试者|There are five candidates for the job.|这份工作有五位候选人。|🧑‍💼|candid(白色的) + ate：古罗马候选人穿白袍
+consume|kənˈsuːm|kənˈsjuːm|v. 消耗；消费|This car consumes a lot of fuel.|这辆车很耗油。|🔋|con + sume(拿)：全部拿走
+convenient|kənˈviːniənt|-|adj. 方便的|Online shopping is very convenient.|网购很方便。|🛒|con + ven(来) + ient：一起来很方便
+curious|ˈkjʊriəs|ˈkjʊəriəs|adj. 好奇的|Children are curious about everything.|孩子们对一切都好奇。|🧐|
+deadline|ˈdedlaɪn|-|n. 截止日期|The deadline for the essay is Friday.|论文的截止日期是周五。|⏰|dead + line：死线
+efficient|ɪˈfɪʃnt|-|adj. 高效的|She is an efficient worker.|她是一个高效的员工。|⚡|
+emergency|iˈmɜːrdʒənsi|iˈmɜːdʒənsi|n. 紧急情况|Call 120 in an emergency.|紧急情况下拨打 120。|🚨|emerge(浮现) + ncy：突然冒出来的事
+estimate|ˈestɪmeɪt|-|v./n. 估计|I estimate the trip will take two hours.|我估计路程要两小时。|📏|
+fragile|ˈfrædʒl|ˈfrædʒaɪl|adj. 易碎的；脆弱的|Be careful, the vase is fragile.|小心，花瓶易碎。|🥀|frag(碎) + ile
+generous|ˈdʒenərəs|-|adj. 慷慨的|It's generous of you to help.|你来帮忙真是太慷慨了。|🤲|
+hesitate|ˈhezɪteɪt|-|v. 犹豫|Don't hesitate to ask questions.|有问题尽管问，别犹豫。|🤔|
+inevitable|ɪnˈevɪtəbl|-|adj. 不可避免的|Change is inevitable.|变化是不可避免的。|🌊|in(不) + evit(避免) + able
+lecture|ˈlektʃər|ˈlektʃə|n. 讲座；讲课|The lecture lasted two hours.|讲座持续了两小时。|🎤|lect(读) + ure
+negotiate|nɪˈɡoʊʃieɪt|nɪˈɡəʊʃieɪt|v. 谈判；协商|They negotiated a new contract.|他们协商了一份新合同。|🤝|
+obstacle|ˈɑːbstəkl|ˈɒbstəkl|n. 障碍|Fear is the biggest obstacle.|恐惧是最大的障碍。|🚧|ob(反) + sta(站) + cle：挡路站着的东西
+passion|ˈpæʃn|-|n. 热情；激情|She has a passion for music.|她对音乐充满热情。|🔥|
+reluctant|rɪˈlʌktənt|-|adj. 不情愿的|He was reluctant to leave.|他不情愿离开。|😒|
+schedule|ˈskedʒuːl|ˈʃedjuːl|n. 日程表 v. 安排|What's your schedule for tomorrow?|你明天的日程是什么？|📅|美音 sk，英音 sh
+tremendous|trəˈmendəs|-|adj. 巨大的；极好的|The concert was a tremendous success.|音乐会取得了巨大成功。|🎆|
+vacant|ˈveɪkənt|-|adj. 空的；空缺的|Is this seat vacant?|这个座位空着吗？|🪑|vac(空) + ant
+wander|ˈwɑːndər|ˈwɒndə|v. 漫步；徘徊|We wandered around the old town.|我们在老城里闲逛。|🚶|wonder 是想，wander 是走
+
+@book cet6|大学英语六级|大学|CET-6 进阶词汇|#EE5253|6000|5
+ambiguous|æmˈbɪɡjuəs|-|adj. 模棱两可的|His answer was ambiguous.|他的回答模棱两可。|🌫️|ambi(两边) + gu + ous
+arbitrary|ˈɑːrbətreri|ˈɑːbɪtrəri|adj. 任意的；武断的|The decision seemed arbitrary.|这个决定似乎很武断。|🎲|
+bureaucracy|bjʊˈrɑːkrəsi|bjʊəˈrɒkrəsi|n. 官僚主义|Too much bureaucracy slows things down.|官僚作风太多会拖慢进度。|📑|bureau(办公桌) + cracy(统治)
+coherent|koʊˈhɪrənt|kəʊˈhɪərənt|adj. 连贯的；条理清楚的|Write a coherent essay.|写一篇条理清楚的文章。|🧩|co(共同) + her(粘) + ent
+compensate|ˈkɑːmpenseɪt|ˈkɒmpenseɪt|v. 补偿；弥补|Nothing can compensate for lost time.|失去的时间无法弥补。|🩹|com + pens(称量) + ate
+contemplate|ˈkɑːntəmpleɪt|ˈkɒntəmpleɪt|v. 沉思；考虑|She sat contemplating the sea.|她坐着凝望大海沉思。|🧘|con + templ(庙) + ate：在庙里静思
+deteriorate|dɪˈtɪriəreɪt|dɪˈtɪəriəreɪt|v. 恶化|His health began to deteriorate.|他的健康开始恶化。|📉|
+diligent|ˈdɪlɪdʒənt|-|adj. 勤奋的|She is a diligent student.|她是个勤奋的学生。|🐝|
+eloquent|ˈeləkwənt|-|adj. 雄辩的；有说服力的|He gave an eloquent speech.|他发表了一场雄辩的演讲。|🗣️|e(出) + loqu(说) + ent
+exaggerate|ɪɡˈzædʒəreɪt|-|v. 夸大|Don't exaggerate the problem.|别夸大问题。|🎈|ex + agger(堆) + ate：越堆越大
+flourish|ˈflɜːrɪʃ|ˈflʌrɪʃ|v. 繁荣；茂盛|Plants flourish in sunlight.|植物在阳光下茂盛生长。|🌺|flour(花) + ish
+immerse|ɪˈmɜːrs|ɪˈmɜːs|v. 沉浸；使浸没|Immerse yourself in English.|让自己沉浸在英语中。|🤿|im(进) + merse(沉)
+indispensable|ˌɪndɪˈspensəbl|-|adj. 必不可少的|Water is indispensable to life.|水对生命必不可少。|🔑|in(不) + dispens(分配出去) + able
+meticulous|məˈtɪkjələs|-|adj. 一丝不苟的|He is meticulous about details.|他对细节一丝不苟。|🔍|
+notorious|noʊˈtɔːriəs|nəʊˈtɔːriəs|adj. 臭名昭著的|The area is notorious for traffic jams.|这个地区以堵车出名。|🦹|not(知道) + orious：坏名人人知
+perseverance|ˌpɜːrsəˈvɪrəns|ˌpɜːsəˈvɪərəns|n. 毅力|Success requires perseverance.|成功需要毅力。|🐢|per(始终) + severe(严格)
+plausible|ˈplɔːzəbl|-|adj. 貌似可信的|That's a plausible explanation.|那是一个说得通的解释。|👍|plaus(鼓掌) + ible：值得鼓掌的
+reconcile|ˈrekənsaɪl|-|v. 使和解；调和|They finally reconciled after years.|多年后他们终于和解了。|🕊️|re + concile(和好)
+scrutiny|ˈskruːtəni|-|n. 仔细审查|The plan is under close scrutiny.|这个计划正在被严格审查。|🕵️|
+spontaneous|spɑːnˈteɪniəs|spɒnˈteɪniəs|adj. 自发的；自然的|The crowd gave spontaneous applause.|人群自发鼓掌。|🎊|
+tedious|ˈtiːdiəs|-|adj. 冗长乏味的|The meeting was tedious.|会议冗长乏味。|🥱|
+ubiquitous|juːˈbɪkwɪtəs|-|adj. 无处不在的|Smartphones are ubiquitous today.|如今智能手机无处不在。|📱|ubiqu(到处) + itous
+versatile|ˈvɜːrsətl|ˈvɜːsətaɪl|adj. 多才多艺的；多用途的|She is a versatile actress.|她是一位多才多艺的演员。|🛠️|vers(转) + atile：转得开
+vulnerable|ˈvʌlnərəbl|-|adj. 脆弱的；易受伤的|Children are vulnerable to colds.|孩子容易感冒。|🐣|vulner(伤) + able
+zealous|ˈzeləs|-|adj. 热心的；狂热的|He is a zealous supporter of the team.|他是球队的狂热支持者。|🙌|zeal(热情) + ous
+
+@book kaoyan|考研英语核心|考研|考研英语大纲高频词|#576574|5500|5
+alleviate|əˈliːvieɪt|-|v. 减轻；缓解|This drug alleviates pain.|这种药能缓解疼痛。|🌿|al + lev(轻) + iate
+assumption|əˈsʌmpʃn|-|n. 假定；设想|Your assumption is wrong.|你的假设是错的。|💭|
+cognitive|ˈkɑːɡnətɪv|ˈkɒɡnətɪv|adj. 认知的|Sleep improves cognitive function.|睡眠能改善认知功能。|🧠|cogn(知道) + itive
+controversy|ˈkɑːntrəvɜːrsi|ˈkɒntrəvɜːsi|n. 争论；争议|The new law caused controversy.|新法律引起了争议。|⚔️|contro(相反) + vers(转) + y
+deficit|ˈdefɪsɪt|-|n. 赤字；不足|The country has a trade deficit.|这个国家存在贸易逆差。|📊|de + fic(做) + it：做得不够
+dilemma|dɪˈlemə|-|n. 困境；进退两难|I'm in a dilemma about which job to take.|我在选哪份工作上进退两难。|🔀|di(二) + lemma(假设)
+empirical|ɪmˈpɪrɪkl|-|adj. 以经验为依据的|There is no empirical evidence for it.|这没有实证依据。|🧪|
+facilitate|fəˈsɪlɪteɪt|-|v. 促进；使容易|Technology facilitates communication.|科技使交流更便利。|🛤️|facil(容易) + itate
+hypothesis|haɪˈpɑːθəsɪs|haɪˈpɒθəsɪs|n. 假说|Scientists tested the hypothesis.|科学家们检验了这一假说。|📐|hypo(下) + thesis(论点)
+implication|ˌɪmplɪˈkeɪʃn|-|n. 含义；影响|Consider the implications of your decision.|考虑一下你决定的影响。|🔗|im(进) + plic(折叠) + ation：折在里面的意思
+incentive|ɪnˈsentɪv|-|n. 激励；动机|Bonuses are an incentive to work harder.|奖金激励人们更努力工作。|🥕|
+legitimate|lɪˈdʒɪtɪmət|-|adj. 合法的；正当的|That's a legitimate question.|那是一个合理的问题。|📜|legi(法) + timate
+manipulate|məˈnɪpjuleɪt|-|v. 操纵；控制|Don't let others manipulate you.|别让别人操纵你。|🎭|mani(手) + pul + ate
+paradox|ˈpærədɑːks|ˈpærədɒks|n. 悖论；矛盾的人或事|It's a paradox that more choice makes us less happy.|选择越多越不快乐，这是个悖论。|♾️|para(反) + dox(观点)
+prevalent|ˈprevələnt|-|adj. 流行的；普遍的|This disease is prevalent in winter.|这种病在冬季很普遍。|📈|pre + val(力量) + ent
+reinforce|ˌriːɪnˈfɔːrs|ˌriːɪnˈfɔːs|v. 加强；巩固|Review reinforces memory.|复习能巩固记忆。|🧱|re + in + force(力量)
+sustainable|səˈsteɪnəbl|-|adj. 可持续的|We need sustainable development.|我们需要可持续发展。|♻️|sustain(维持) + able
+thrive|θraɪv|-|v. 茁壮成长；兴旺|Small businesses thrive here.|小企业在这里蓬勃发展。|🌱|
+undermine|ˌʌndərˈmaɪn|ˌʌndəˈmaɪn|v. 逐渐削弱；暗中破坏|Lack of sleep undermines your health.|缺觉会损害健康。|⛏️|under(在下面) + mine(挖)
+vigorous|ˈvɪɡərəs|-|adj. 精力充沛的；强有力的|Do vigorous exercise three times a week.|每周做三次剧烈运动。|🏋️|vigor(活力) + ous
+witness|ˈwɪtnəs|-|v. 目击 n. 证人|She witnessed the accident.|她目睹了这场事故。|👀|wit(知道) + ness
+inherent|ɪnˈhɪrənt|ɪnˈhɪərənt|adj. 固有的；内在的|There are risks inherent in any sport.|任何运动都有固有的风险。|🧬|in + her(粘) + ent：粘在里面的
+discrepancy|dɪˈskrepənsi|-|n. 差异；不一致|There is a discrepancy between the two reports.|两份报告之间有出入。|↔️|
+coincide|ˌkoʊɪnˈsaɪd|ˌkəʊɪnˈsaɪd|v. 同时发生；相符|My birthday coincides with the holiday.|我的生日恰逢假日。|🎯|co(共同) + incide(落下)
+profound|prəˈfaʊnd|-|adj. 深刻的；深远的|The book had a profound effect on me.|这本书对我影响深远。|🕳️|pro + found(底)：深到底
+
+@book ielts|雅思核心词汇|出国|IELTS 听说读写高频词|#0ABDE3|7000|6
+accessible|əkˈsesəbl|-|adj. 可到达的；易理解的|The museum is accessible by subway.|乘地铁可以到达博物馆。|♿|access(进入) + ible
+biodiversity|ˌbaɪoʊdaɪˈvɜːrsəti|ˌbaɪəʊdaɪˈvɜːsəti|n. 生物多样性|Rainforests are rich in biodiversity.|雨林的生物多样性丰富。|🦋|bio(生命) + diversity(多样)
+commute|kəˈmjuːt|-|v. 通勤 n. 通勤路程|I commute to work by train.|我坐火车上下班。|🚆|
+cuisine|kwɪˈziːn|-|n. 菜肴；烹饪|I love Italian cuisine.|我喜欢意大利菜。|🍝|法语借词，cui 读 kwi
+demographic|ˌdeməˈɡræfɪk|-|adj. 人口统计的 n. 人群|The demographic change is significant.|人口结构的变化很明显。|👥|demo(人民) + graph(写)
+endangered|ɪnˈdeɪndʒərd|ɪnˈdeɪndʒəd|adj. 濒危的|Pandas are an endangered species.|熊猫是濒危物种。|🐼|en + danger + ed
+fluctuate|ˈflʌktʃueɪt|-|v. 波动|Prices fluctuate from day to day.|价格每天都在波动。|〰️|fluct(流) + uate
+habitat|ˈhæbɪtæt|-|n. 栖息地|The forest is a habitat for many animals.|森林是许多动物的栖息地。|🌲|habit(居住) + at
+infrastructure|ˈɪnfrəstrʌktʃər|ˈɪnfrəstrʌktʃə|n. 基础设施|The city needs better infrastructure.|这座城市需要更好的基础设施。|🏗️|infra(下) + structure(结构)
+itinerary|aɪˈtɪnəreri|aɪˈtɪnərəri|n. 旅行日程|Here is our itinerary for the trip.|这是我们的旅行行程。|🗺️|itiner(旅行) + ary
+landmark|ˈlændmɑːrk|ˈlændmɑːk|n. 地标|The tower is a famous landmark.|这座塔是著名地标。|🗼|land + mark
+migrate|ˈmaɪɡreɪt|maɪˈɡreɪt|v. 迁徙；移居|Birds migrate south in winter.|鸟类冬天向南迁徙。|🦢|
+nutrition|nuˈtrɪʃn|njuˈtrɪʃn|n. 营养|Good nutrition is essential for health.|良好的营养对健康至关重要。|🥗|
+obesity|oʊˈbiːsəti|əʊˈbiːsəti|n. 肥胖|Obesity is a growing problem.|肥胖是一个日益严重的问题。|⚖️|
+pedestrian|pəˈdestriən|-|n. 行人|This street is for pedestrians only.|这条街仅供行人通行。|🚶‍♀️|ped(脚) + estrian
+recreation|ˌrekriˈeɪʃn|-|n. 娱乐；消遣|Parks provide space for recreation.|公园提供了休闲空间。|🎡|re(再) + creation(创造)：重新充电
+renewable|rɪˈnuːəbl|rɪˈnjuːəbl|adj. 可再生的|Solar power is a renewable energy.|太阳能是可再生能源。|☀️|renew + able
+souvenir|ˌsuːvəˈnɪr|ˌsuːvəˈnɪə|n. 纪念品|I bought a souvenir in Paris.|我在巴黎买了一个纪念品。|🧸|法语：记得
+tuition|tuˈɪʃn|tjuˈɪʃn|n. 学费；教学|Tuition fees have increased.|学费上涨了。|🎓|
+urbanization|ˌɜːrbənəˈzeɪʃn|ˌɜːbənaɪˈzeɪʃn|n. 城市化|Urbanization brings both benefits and problems.|城市化带来好处也带来问题。|🌆|urban(城市) + ization
+vegetarian|ˌvedʒəˈteriən|ˌvedʒəˈteəriən|n. 素食者|My sister is a vegetarian.|我姐姐是素食者。|🥦|vegeta(ble) + rian
+workforce|ˈwɜːrkfɔːrs|ˈwɜːkfɔːs|n. 劳动力|Women make up half the workforce.|女性占劳动力的一半。|👷|work + force
+leisure|ˈliːʒər|ˈleʒə|n. 闲暇；空闲|What do you do in your leisure time?|你空闲时做什么？|🛋️|美音 lee，英音 le
+deforestation|ˌdiːˌfɔːrɪˈsteɪʃn|ˌdiːˌfɒrɪˈsteɪʃn|n. 森林砍伐|Deforestation threatens wildlife.|森林砍伐威胁着野生动物。|🪓|de(去掉) + forest + ation
+questionnaire|ˌkwestʃəˈner|ˌkwestʃəˈneə|n. 调查问卷|Please fill in this questionnaire.|请填写这份问卷。|📋|question + naire
+
+@book toefl|托福核心词汇|出国|TOEFL 学术高频词|#FF6B6B|8000|7
+acoustic|əˈkuːstɪk|-|adj. 声学的；原声的|The hall has excellent acoustics.|这个大厅音响效果很好。|🎻|
+archaeology|ˌɑːrkiˈɑːlədʒi|ˌɑːkiˈɒlədʒi|n. 考古学|She studies archaeology at university.|她在大学学习考古学。|🦴|archae(古) + ology(学科)
+asteroid|ˈæstərɔɪd|-|n. 小行星|An asteroid may have killed the dinosaurs.|一颗小行星可能导致了恐龙灭绝。|☄️|aster(星) + oid(像)
+camouflage|ˈkæməflɑːʒ|-|n./v. 伪装|The chameleon uses camouflage to hide.|变色龙用伪装来隐藏自己。|🦎|
+chronological|ˌkrɑːnəˈlɑːdʒɪkl|ˌkrɒnəˈlɒdʒɪkl|adj. 按时间顺序的|List the events in chronological order.|按时间顺序列出事件。|🕰️|chrono(时间) + logical
+erosion|ɪˈroʊʒn|ɪˈrəʊʒn|n. 侵蚀；腐蚀|Wind causes erosion of the rocks.|风造成岩石侵蚀。|🏞️|e + ros(咬) + ion
+fossil|ˈfɑːsl|ˈfɒsl|n. 化石|They found a dinosaur fossil.|他们发现了一块恐龙化石。|🦕|foss(挖) + il
+hibernate|ˈhaɪbərneɪt|ˈhaɪbəneɪt|v. 冬眠|Bears hibernate in winter.|熊在冬天冬眠。|🐻|hibern(冬天) + ate
+irrigation|ˌɪrɪˈɡeɪʃn|-|n. 灌溉|Irrigation made farming possible in dry areas.|灌溉让干旱地区也能耕种。|🚿|
+metabolism|məˈtæbəlɪzəm|-|n. 新陈代谢|Exercise speeds up your metabolism.|运动能加快新陈代谢。|🔄|meta(变化) + bol(扔) + ism
+nocturnal|nɑːkˈtɜːrnl|nɒkˈtɜːnl|adj. 夜间活动的|Owls are nocturnal birds.|猫头鹰是夜行鸟类。|🦉|noct(夜) + urnal
+organism|ˈɔːrɡənɪzəm|ˈɔːɡənɪzəm|n. 生物；有机体|Bacteria are tiny organisms.|细菌是微小的生物。|🦠|organ(器官) + ism
+photosynthesis|ˌfoʊtoʊˈsɪnθəsɪs|ˌfəʊtəʊˈsɪnθəsɪs|n. 光合作用|Plants make food through photosynthesis.|植物通过光合作用制造养分。|🍃|photo(光) + synthesis(合成)
+predator|ˈpredətər|ˈpredətə|n. 捕食者|The lion is a top predator.|狮子是顶级捕食者。|🦁|pred(掠夺) + ator
+sediment|ˈsedɪmənt|-|n. 沉积物|Sediment builds up at the bottom of the lake.|湖底堆积着沉积物。|🪨|sed(坐) + iment：沉下来坐着
+symbiosis|ˌsɪmbaɪˈoʊsɪs|ˌsɪmbaɪˈəʊsɪs|n. 共生|Clownfish and sea anemones live in symbiosis.|小丑鱼和海葵共生。|🐠|sym(共同) + bio(生命) + sis
+telescope|ˈtelɪskoʊp|ˈtelɪskəʊp|n. 望远镜|We watched the stars through a telescope.|我们用望远镜看星星。|🔭|tele(远) + scope(看)
+terrain|təˈreɪn|-|n. 地形；地势|The terrain is rough and rocky.|地形崎岖多石。|🗻|terr(土地) + ain
+equator|ɪˈkweɪtər|ɪˈkweɪtə|n. 赤道|It is hot near the equator.|赤道附近很热。|🌐|equa(相等) + tor：把地球平分
+pigment|ˈpɪɡmənt|-|n. 色素；颜料|Chlorophyll is a green pigment.|叶绿素是一种绿色色素。|🎨|
+tundra|ˈtʌndrə|-|n. 冻原；苔原|Few trees grow on the tundra.|苔原上几乎不长树。|❄️|
+glacial|ˈɡleɪʃl|ˈɡleɪsiəl|adj. 冰川的；冰冷的|The valley was shaped by glacial activity.|这座山谷是冰川活动塑造的。|🏔️|
+pollinate|ˈpɑːləneɪt|ˈpɒləneɪt|v. 授粉|Bees pollinate flowers.|蜜蜂给花授粉。|🐝|pollen(花粉) + ate
+evaporate|ɪˈvæpəreɪt|-|v. 蒸发|Water evaporates in the sun.|水在阳光下蒸发。|♨️|e(出) + vapor(蒸汽) + ate
+aquatic|əˈkwætɪk|-|adj. 水生的|Frogs are aquatic animals in early life.|青蛙幼时是水生动物。|🐸|aqua(水) + tic
+
+@book nce1|新概念英语 1|教材|新概念第一册经典课文词|#F368E0|1000|2
+excuse|ɪkˈskjuːz|-|v. 原谅|Excuse me! Is this your handbag?|对不起！这是您的手提包吗？|🙇|Lesson 1 第一句经典台词
+handbag|ˈhændbæɡ|-|n. 手提包|Is this your handbag?|这是你的手提包吗？|👜|hand + bag
+pardon|ˈpɑːrdn|ˈpɑːdn|int. 请再说一遍|Pardon? Could you say it again?|什么？能再说一遍吗？|👂|
+umbrella|ʌmˈbrelə|-|n. 雨伞|Is this your umbrella?|这是你的伞吗？|☂️|
+coat|koʊt|kəʊt|n. 外套|Here's your coat.|这是你的外套。|🧥|
+nationality|ˌnæʃəˈnæləti|-|n. 国籍|What nationality are you?|你是哪国人？|🎌|nation + ality
+engineer|ˌendʒɪˈnɪr|ˌendʒɪˈnɪə|n. 工程师|My brother is an engineer.|我哥哥是工程师。|👷‍♂️|engine(引擎) + er
+tired|ˈtaɪərd|ˈtaɪəd|adj. 累的|Are you tired?|你累了吗？|😪|
+thirsty|ˈθɜːrsti|ˈθɜːsti|adj. 渴的|I'm very thirsty.|我很渴。|🥤|thirst(渴) + y
+colour|ˈkʌlər|ˈkʌlə|n. 颜色|What colour is your new dress?|你的新裙子是什么颜色？|🌈|英式拼写 colour，美式 color
+hat|hæt|-|n. 帽子|Whose is this hat?|这是谁的帽子？|🎩|
+shirt|ʃɜːrt|ʃɜːt|n. 衬衫|Whose shirt is that?|那是谁的衬衫？|👕|
+clean|kliːn|-|adj. 干净的|Is your shirt clean?|你的衬衫干净吗？|✨|
+dirty|ˈdɜːrti|ˈdɜːti|adj. 脏的|My shoes are dirty.|我的鞋脏了。|🧹|
+cupboard|ˈkʌbərd|ˈkʌbəd|n. 食橱；柜子|The plates are in the cupboard.|盘子在橱柜里。|🗄️|cup + board，p 不发音
+refrigerator|rɪˈfrɪdʒəreɪtər|rɪˈfrɪdʒəreɪtə|n. 冰箱|The milk is in the refrigerator.|牛奶在冰箱里。|🧊|简称 fridge
+kettle|ˈketl|-|n. 水壶|The kettle is boiling.|水壶开了。|🫖|
+television|ˈtelɪvɪʒn|-|n. 电视机|Turn off the television, please.|请关掉电视。|📺|tele(远) + vision(看)
+upstairs|ˌʌpˈsterz|ˌʌpˈsteəz|adv. 在楼上|The children are upstairs.|孩子们在楼上。|🪜|up + stairs
+garden|ˈɡɑːrdn|ˈɡɑːdn|n. 花园|The children are playing in the garden.|孩子们在花园里玩。|🏡|
+basket|ˈbæskɪt|ˈbɑːskɪt|n. 篮子|There are apples in the basket.|篮子里有苹果。|🧺|
+grocer|ˈɡroʊsər|ˈɡrəʊsə|n. 食品杂货商|I'm going to the grocer's.|我要去杂货店。|🏪|
+butcher|ˈbʊtʃər|ˈbʊtʃə|n. 肉商|The butcher sells meat.|肉商卖肉。|🥩|
+newspaper|ˈnuːzpeɪpər|ˈnjuːzpeɪpə|n. 报纸|My father reads the newspaper every morning.|我爸爸每天早上看报纸。|📰|news + paper
+sharpen|ˈʃɑːrpən|ˈʃɑːpən|v. 削尖；磨快|Please sharpen this pencil.|请把这支铅笔削尖。|✏️|sharp(锋利) + en(使)

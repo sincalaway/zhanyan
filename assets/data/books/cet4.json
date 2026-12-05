@@ -1,0 +1,252 @@
+[
+ {
+  "word": "accommodation",
+  "phoneticUs": "/əˌkɑːməˈdeɪʃn/",
+  "phoneticUk": "/əˌkɒməˈdeɪʃn/",
+  "meaning": "n. 住处；膳宿",
+  "example": "The hotel provides accommodation for 300 guests.",
+  "exampleCn": "这家酒店可供 300 位客人住宿。",
+  "emoji": "🛏️",
+  "mnemonic": "双 c 双 m：房间够宽敞"
+ },
+ {
+  "word": "anxiety",
+  "phoneticUs": "/æŋˈzaɪəti/",
+  "phoneticUk": "/æŋˈzaɪəti/",
+  "meaning": "n. 焦虑",
+  "example": "Exercise can reduce anxiety.",
+  "exampleCn": "运动可以减轻焦虑。",
+  "emoji": "😰",
+  "mnemonic": ""
+ },
+ {
+  "word": "appetite",
+  "phoneticUs": "/ˈæpɪtaɪt/",
+  "phoneticUk": "/ˈæpɪtaɪt/",
+  "meaning": "n. 食欲；欲望",
+  "example": "Running gives me a big appetite.",
+  "exampleCn": "跑步让我胃口大开。",
+  "emoji": "🍔",
+  "mnemonic": "ap + pet(追求) + ite"
+ },
+ {
+  "word": "budget",
+  "phoneticUs": "/ˈbʌdʒɪt/",
+  "phoneticUk": "/ˈbʌdʒɪt/",
+  "meaning": "n. 预算",
+  "example": "We are on a tight budget.",
+  "exampleCn": "我们预算很紧。",
+  "emoji": "💰",
+  "mnemonic": ""
+ },
+ {
+  "word": "candidate",
+  "phoneticUs": "/ˈkændɪdət/",
+  "phoneticUk": "/ˈkændɪdət/",
+  "meaning": "n. 候选人；应试者",
+  "example": "There are five candidates for the job.",
+  "exampleCn": "这份工作有五位候选人。",
+  "emoji": "🧑‍💼",
+  "mnemonic": "candid(白色的) + ate：古罗马候选人穿白袍"
+ },
+ {
+  "word": "consume",
+  "phoneticUs": "/kənˈsuːm/",
+  "phoneticUk": "/kənˈsjuːm/",
+  "meaning": "v. 消耗；消费",
+  "example": "This car consumes a lot of fuel.",
+  "exampleCn": "这辆车很耗油。",
+  "emoji": "🔋",
+  "mnemonic": "con + sume(拿)：全部拿走"
+ },
+ {
+  "word": "convenient",
+  "phoneticUs": "/kənˈviːniənt/",
+  "phoneticUk": "/kənˈviːniənt/",
+  "meaning": "adj. 方便的",
+  "example": "Online shopping is very convenient.",
+  "exampleCn": "网购很方便。",
+  "emoji": "🛒",
+  "mnemonic": "con + ven(来) + ient：一起来很方便"
+ },
+ {
+  "word": "curious",
+  "phoneticUs": "/ˈkjʊriəs/",
+  "phoneticUk": "/ˈkjʊəriəs/",
+  "meaning": "adj. 好奇的",
+  "example": "Children are curious about everything.",
+  "exampleCn": "孩子们对一切都好奇。",
+  "emoji": "🧐",
+  "mnemonic": ""
+ },
+ {
+  "word": "deadline",
+  "phoneticUs": "/ˈdedlaɪn/",
+  "phoneticUk": "/ˈdedlaɪn/",
+  "meaning": "n. 截止日期",
+  "example": "The deadline for the essay is Friday.",
+  "exampleCn": "论文的截止日期是周五。",
+  "emoji": "⏰",
+  "mnemonic": "dead + line：死线"
+ },
+ {
+  "word": "efficient",
+  "phoneticUs": "/ɪˈfɪʃnt/",
+  "phoneticUk": "/ɪˈfɪʃnt/",
+  "meaning": "adj. 高效的",
+  "example": "She is an efficient worker.",
+  "exampleCn": "她是一个高效的员工。",
+  "emoji": "⚡",
+  "mnemonic": ""
+ },
+ {
+  "word": "emergency",
+  "phoneticUs": "/iˈmɜːrdʒənsi/",
+  "phoneticUk": "/iˈmɜːdʒənsi/",
+  "meaning": "n. 紧急情况",
+  "example": "Call 120 in an emergency.",
+  "exampleCn": "紧急情况下拨打 120。",
+  "emoji": "🚨",
+  "mnemonic": "emerge(浮现) + ncy：突然冒出来的事"
+ },
+ {
+  "word": "estimate",
+  "phoneticUs": "/ˈestɪmeɪt/",
+  "phoneticUk": "/ˈestɪmeɪt/",
+  "meaning": "v./n. 估计",
+  "example": "I estimate the trip will take two hours.",
+  "exampleCn": "我估计路程要两小时。",
+  "emoji": "📏",
+  "mnemonic": ""
+ },
+ {
+  "word": "fragile",
+  "phoneticUs": "/ˈfrædʒl/",
+  "phoneticUk": "/ˈfrædʒaɪl/",
+  "meaning": "adj. 易碎的；脆弱的",
+  "example": "Be careful, the vase is fragile.",
+  "exampleCn": "小心，花瓶易碎。",
+  "emoji": "🥀",
+  "mnemonic": "frag(碎) + ile"
+ },
+ {
+  "word": "generous",
+  "phoneticUs": "/ˈdʒenərəs/",
+  "phoneticUk": "/ˈdʒenərəs/",
+  "meaning": "adj. 慷慨的",
+  "example": "It's generous of you to help.",
+  "exampleCn": "你来帮忙真是太慷慨了。",
+  "emoji": "🤲",
+  "mnemonic": ""
+ },
+ {
+  "word": "hesitate",
+  "phoneticUs": "/ˈhezɪteɪt/",
+  "phoneticUk": "/ˈhezɪteɪt/",
+  "meaning": "v. 犹豫",
+  "example": "Don't hesitate to ask questions.",
+  "exampleCn": "有问题尽管问，别犹豫。",
+  "emoji": "🤔",
+  "mnemonic": ""
+ },
+ {
+  "word": "inevitable",
+  "phoneticUs": "/ɪnˈevɪtəbl/",
+  "phoneticUk": "/ɪnˈevɪtəbl/",
+  "meaning": "adj. 不可避免的",
+  "example": "Change is inevitable.",
+  "exampleCn": "变化是不可避免的。",
+  "emoji": "🌊",
+  "mnemonic": "in(不) + evit(避免) + able"
+ },
+ {
+  "word": "lecture",
+  "phoneticUs": "/ˈlektʃər/",
+  "phoneticUk": "/ˈlektʃə/",
+  "meaning": "n. 讲座；讲课",
+  "example": "The lecture lasted two hours.",
+  "exampleCn": "讲座持续了两小时。",
+  "emoji": "🎤",
+  "mnemonic": "lect(读) + ure"
+ },
+ {
+  "word": "negotiate",
+  "phoneticUs": "/nɪˈɡoʊʃieɪt/",
+  "phoneticUk": "/nɪˈɡəʊʃieɪt/",
+  "meaning": "v. 谈判；协商",
+  "example": "They negotiated a new contract.",
+  "exampleCn": "他们协商了一份新合同。",
+  "emoji": "🤝",
+  "mnemonic": ""
+ },
+ {
+  "word": "obstacle",
+  "phoneticUs": "/ˈɑːbstəkl/",
+  "phoneticUk": "/ˈɒbstəkl/",
+  "meaning": "n. 障碍",
+  "example": "Fear is the biggest obstacle.",
+  "exampleCn": "恐惧是最大的障碍。",
+  "emoji": "🚧",
+  "mnemonic": "ob(反) + sta(站) + cle：挡路站着的东西"
+ },
+ {
+  "word": "passion",
+  "phoneticUs": "/ˈpæʃn/",
+  "phoneticUk": "/ˈpæʃn/",
+  "meaning": "n. 热情；激情",
+  "example": "She has a passion for music.",
+  "exampleCn": "她对音乐充满热情。",
+  "emoji": "🔥",
+  "mnemonic": ""
+ },
+ {
+  "word": "reluctant",
+  "phoneticUs": "/rɪˈlʌktənt/",
+  "phoneticUk": "/rɪˈlʌktənt/",
+  "meaning": "adj. 不情愿的",
+  "example": "He was reluctant to leave.",
+  "exampleCn": "他不情愿离开。",
+  "emoji": "😒",
+  "mnemonic": ""
+ },
+ {
+  "word": "schedule",
+  "phoneticUs": "/ˈskedʒuːl/",
+  "phoneticUk": "/ˈʃedjuːl/",
+  "meaning": "n. 日程表 v. 安排",
+  "example": "What's your schedule for tomorrow?",
+  "exampleCn": "你明天的日程是什么？",
+  "emoji": "📅",
+  "mnemonic": "美音 sk，英音 sh"
+ },
+ {
+  "word": "tremendous",
+  "phoneticUs": "/trəˈmendəs/",
+  "phoneticUk": "/trəˈmendəs/",
+  "meaning": "adj. 巨大的；极好的",
+  "example": "The concert was a tremendous success.",
+  "exampleCn": "音乐会取得了巨大成功。",
+  "emoji": "🎆",
+  "mnemonic": ""
+ },
+ {
+  "word": "vacant",
+  "phoneticUs": "/ˈveɪkənt/",
+  "phoneticUk": "/ˈveɪkənt/",
+  "meaning": "adj. 空的；空缺的",
+  "example": "Is this seat vacant?",
+  "exampleCn": "这个座位空着吗？",
+  "emoji": "🪑",
+  "mnemonic": "vac(空) + ant"
+ },
+ {
+  "word": "wander",
+  "phoneticUs": "/ˈwɑːndər/",
+  "phoneticUk": "/ˈwɒndə/",
+  "meaning": "v. 漫步；徘徊",
+  "example": "We wandered around the old town.",
+  "exampleCn": "我们在老城里闲逛。",
+  "emoji": "🚶",
+  "mnemonic": "wonder 是想，wander 是走"
+ }
+]

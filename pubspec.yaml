@@ -1,0 +1,37 @@
+name: zhanyan
+description: "斩言 · 图背单词 + 自然拼读 + 无限口语测评 + 分级阅读，完全免费、无广告的英语学习 App。"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^2.0.0
+
+  # 状态管理
+  flutter_riverpod: ^3.5.0
+  # 路由
+  go_router: ^18.1.5
+  # 本地存储（离线优先，无需代码生成）
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  # 发音：离线 TTS（美音 / 英音）
+  flutter_tts: ^4.2.5
+  # 发音：在线真人音频（有网时优先）
+  just_audio: ^0.10.6
+  # 口语：语音识别（真实识别接口，失败时自动回退到模拟评分）
+  speech_to_text: ^7.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/
+    - assets/data/books/

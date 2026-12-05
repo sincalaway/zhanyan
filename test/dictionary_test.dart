@@ -8,10 +8,14 @@ void main() {
   test('任意常用词可查到音标与释义', () async {
     final have = await dict.lookup('have');
     expect(have, isNotNull);
-    expect(have!.phonetic, isNotEmpty);
+    expect(have!.phoneticUk, 'hæv');
     expect(have.meanings.first, contains('有'));
     final laundry = await dict.lookup('Laundry,');
-    expect(laundry!.phonetic, 'ˈlɒːndri');
+    expect(laundry!.phoneticUk, 'ˈlɔːndri');
+    final go = await dict.lookup('go');
+    expect(go!.phoneticUk, 'ɡəʊ');
+    expect(go.phoneticUs, 'ɡoʊ');
+    expect(go.phoneticLabel, '英 /ɡəʊ/  美 /ɡoʊ/');
   });
 
   test('词形还原：built → build，towels → towel，went → go', () async {

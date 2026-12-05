@@ -1,7 +1,8 @@
 /// 离线词典服务：任意单词查音标、释义（约 2.7 万词 + 2.5 万词形映射）。
 ///
 /// 数据来自 ECDICT（MIT 协议），由 `tool/build_dict.py` 裁剪为 `assets/data/dict.tsv`：
-/// - 词条行：`word \t phonetic \t 释义（\n 分隔）`
+/// - 词条行：`word \t 英音 \t 美音 \t 释义（\n 分隔）`
+///   英 / 美音标来自 ipa-dict（MIT），已规范为国内词典常见写法（go：英 ɡəʊ / 美 ɡoʊ）
 /// - 词形行：`@inflected \t lemma`（built → build、towels → towel）
 ///
 /// 首次查询时才加载（约 2 MB），之后常驻内存；查询为 O(1)，前缀联想为二分查找。
@@ -13,12 +14,27 @@ import '../models/word.dart';
 
 /// 词典条目。
 class DictEntry {
-  const DictEntry({required this.word, required this.phonetic, required this.meanings, this.query});
+  const DictEntry({
+    required this.word,
+    required this.phoneticUk,
+    required this.phoneticUs,
+    required this.meanings,
+    this.query,
+  });
 
   final String word;
 
-  /// IPA 音标（不含斜杠），可能为空。
-  final String phonetic;
+  /// 英式 / 美式 IPA 音标（不含斜杠），可能为空。
+  final String phoneticUk;
+  final String phoneticUs;
+
+  /// 列表里显示的音标：英美相同显示一个，不同显示「英 /…/ 美 /…/」。
+  String get phoneticLabel {
+    if (phoneticUk.isEmpty && phoneticUs.isEmpty) return '';
+    if (phoneticUk == phoneticUs || phoneticUs.isEmpty) return '/$phoneticUk/';
+    if (phoneticUk.isEmpty) return '/$phoneticUs/';
+    return '英 /$phoneticUk/  美 /$phoneticUs/';
+  }
 
   /// 释义行，如 ["vt. 有, 怀有", "aux. 已经"]。
   final List<String> meanings;
@@ -34,8 +50,8 @@ class DictEntry {
   Word toWord() => Word(
         word: word,
         meaning: meanings.join('；'),
-        phoneticUs: phonetic.isEmpty ? '' : '/$phonetic/',
-        phoneticUk: phonetic.isEmpty ? '' : '/$phonetic/',
+        phoneticUs: phoneticUs.isEmpty ? '' : '/$phoneticUs/',
+        phoneticUk: phoneticUk.isEmpty ? '' : '/$phoneticUk/',
       );
 }
 
@@ -44,7 +60,7 @@ class DictionaryService {
 
   final AssetBundle _bundle;
   Future<void>? _loading;
-  final Map<String, (String, String, String)> _entries = {}; // key -> (word, phonetic, meanings)
+  final Map<String, (String, String, String, String)> _entries = {}; // key -> (word, 英音, 美音, 释义)
   final Map<String, String> _lemma = {};
   List<String> _sortedKeys = const [];
 
@@ -60,8 +76,8 @@ class DictionaryService {
       final parts = line.split('\t');
       if (line.startsWith('@')) {
         if (parts.length >= 2) _lemma[parts[0].substring(1)] = parts[1];
-      } else if (parts.length >= 3) {
-        _entries[parts[0].toLowerCase()] = (parts[0], parts[1], parts[2]);
+      } else if (parts.length >= 4) {
+        _entries[parts[0].toLowerCase()] = (parts[0], parts[1], parts[2], parts[3]);
       }
     }
     _sortedKeys = _entries.keys.toList()..sort();
@@ -74,8 +90,9 @@ class DictionaryService {
     if (e == null) return null;
     return DictEntry(
       word: e.$1,
-      phonetic: e.$2,
-      meanings: e.$3.split(r'\n').where((s) => s.isNotEmpty).toList(),
+      phoneticUk: e.$2,
+      phoneticUs: e.$3,
+      meanings: e.$4.split(r'\n').where((s) => s.isNotEmpty).toList(),
       query: query,
     );
   }

@@ -53,7 +53,7 @@ https://sincalaway.github.io/zhanyan/ （由 `tool/deploy_web.sh` 构建发布�
 ## 离线词典与发音
 
 - 查词页 / 阅读点词使用离线词典 `assets/data/dict.tsv`：约 2.7 万词 + 2.7 万词形映射（built → build），
-  数据裁剪自 [ECDICT](https://github.com/skywind3000/ECDICT)（MIT 协议），由 `tool/build_dict.py` 生成。
+  释义裁剪自 [ECDICT](https://github.com/skywind3000/ECDICT)（MIT），英 / 美音标来自 [ipa-dict](https://github.com/open-dict-data/ipa-dict)（MIT）并经 `tool/ipa_norm.py` 规范为国内词典常见写法，由 `tool/build_dict.py` 生成。
 - 英音 / 美音双发音：联网时为有道词典真人发音，预加载 + 播放器池，连续点击不同单词也能即点即播；离线回退系统 TTS。
 - Logo 源图 `assets/brand/icon_512.webp`，`python3 tool/build_icons.py` 一键生成 Android / iOS / Web 全套图标与启动图。
 

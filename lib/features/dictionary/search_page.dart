@@ -121,10 +121,10 @@ class _SearchPageState extends ConsumerState<SearchPage> {
         return ListTile(
           title: Row(children: [
             Text(e.word, style: const TextStyle(fontWeight: FontWeight.w700)),
-            if (e.phonetic.isNotEmpty) ...[
+            if (e.phoneticLabel.isNotEmpty) ...[
               const SizedBox(width: 8),
               Flexible(
-                child: Text('/${e.phonetic}/',
+                child: Text(e.phoneticLabel,
                     overflow: TextOverflow.ellipsis, style: TextStyle(color: theme.colorScheme.outline, fontSize: 13)),
               ),
             ],

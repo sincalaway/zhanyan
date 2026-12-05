@@ -8,6 +8,7 @@ library;
 
 import 'package:flutter/material.dart';
 
+import 'sync_meta.dart';
 import 'word.dart';
 
 class WordBook {
@@ -21,7 +22,9 @@ class WordBook {
     this.level = 1,
     this.isCustom = false,
     List<Word>? words,
-  }) : words = words ?? [];
+    SyncMeta? meta,
+  })  : words = words ?? [],
+        meta = meta ?? SyncMeta.now();
 
   /// 生词本 / 收藏本固定 id。
   static const favoritesId = 'favorites';
@@ -42,6 +45,13 @@ class WordBook {
   final bool isCustom;
   final List<Word> words;
 
+  // ---- 同步字段（user_id / updated_at / synced_at / is_deleted），见 SyncMeta ----
+  final SyncMeta meta;
+  String? get userId => meta.userId;
+  DateTime get updatedAt => meta.updatedAt;
+  DateTime? get syncedAt => meta.syncedAt;
+  bool get isDeleted => meta.isDeleted;
+
   int get wordCount => words.length;
 
   Color get color {
@@ -59,6 +69,23 @@ class WordBook {
         level: level,
         isCustom: isCustom,
         words: words ?? this.words,
+        meta: meta,
+      );
+
+  WordBook touched({bool deleted = false, String? userId}) =>
+      withMeta(meta.touch(deleted: deleted).copyWith(userId: userId));
+
+  WordBook withMeta(SyncMeta m) => WordBook(
+        id: id,
+        name: name,
+        category: category,
+        description: description,
+        colorHex: colorHex,
+        estimatedTotal: estimatedTotal,
+        level: level,
+        isCustom: isCustom,
+        words: words,
+        meta: m,
       );
 
   factory WordBook.fromJson(Map<dynamic, dynamic> json, {List<Word>? words}) => WordBook(
@@ -72,6 +99,7 @@ class WordBook {
         isCustom: (json['isCustom'] ?? false) as bool,
         words: words ??
             ((json['words'] as List?)?.map((e) => Word.fromJson(e as Map)).toList() ?? []),
+        meta: SyncMeta.fromJson(json),
       );
 
   Map<String, dynamic> toJson() => {
@@ -84,5 +112,6 @@ class WordBook {
         'level': level,
         'isCustom': isCustom,
         'words': words.map((w) => w.toJson()).toList(),
+        ...meta.toJson(),
       };
 }

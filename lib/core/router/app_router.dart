@@ -7,6 +7,8 @@ library;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/ai_chat/presentation/pages/ai_chat_page.dart';
+import '../../features/ai_chat/presentation/pages/ai_settings_page.dart';
 import '../../features/auth/presentation/pages/account_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/dictionary/search_page.dart';
@@ -22,6 +24,7 @@ import '../../features/speaking/speaking_page.dart';
 import '../../features/speech_evaluation/presentation/pages/speech_history_page.dart';
 import '../../features/stats/me_page.dart';
 import '../../features/stats/stats_page.dart';
+import '../../features/sync/presentation/pages/sync_page.dart';
 import '../../features/vocab_test/vocab_test_page.dart';
 import '../../features/word_detail/word_detail_page.dart';
 import '../../features/wordbook/wordbook_detail_page.dart';
@@ -108,6 +111,21 @@ final appRouter = GoRouter(
       path: '/account',
       parentNavigatorKey: rootNavigatorKey,
       builder: (_, __) => const AccountPage(),
+    ),
+    GoRoute(
+      path: '/sync',
+      parentNavigatorKey: rootNavigatorKey,
+      builder: (_, __) => const SyncPage(),
+    ),
+    GoRoute(
+      path: '/ai-chat',
+      parentNavigatorKey: rootNavigatorKey,
+      builder: (_, __) => const AiChatPage(),
+    ),
+    GoRoute(
+      path: '/ai-settings',
+      parentNavigatorKey: rootNavigatorKey,
+      builder: (_, __) => const AiSettingsPage(),
     ),
     GoRoute(
       path: '/settings',

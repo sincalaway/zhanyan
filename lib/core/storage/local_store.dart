@@ -49,10 +49,31 @@ class LocalStore {
   }
 
   /// 清空学习数据（保留设置）。
+  ///
+  /// 可同步的数据改为写入软删除标记（is_deleted），这样登录状态下清空也会同步到云端，
+  /// 而不会在下次同步时被云端数据「复活」。词汇量测试等本机数据直接删除。
   Future<void> resetLearningData() async {
-    await progress.clear();
-    await records.clear();
+    for (final box in [progress, records, speechRecords]) {
+      await tombstoneAll(box);
+    }
+    final keep = {for (final k in syncMetaKeys) k: meta.get(k)};
     await meta.clear();
-    await speechRecords.clear();
+    for (final e in keep.entries) {
+      if (e.value != null) await meta.put(e.key, e.value);
+    }
+  }
+
+  /// meta 中属于同步引擎的键（清空学习数据时保留）。
+  static const syncMetaKeys = ['sync_cursor', 'sync_settings', 'sync_last', 'sync_conflicts'];
+
+  static Future<void> tombstoneAll(Box box) async {
+    final now = DateTime.now().toUtc();
+    for (final key in box.keys.toList()) {
+      final v = box.get(key);
+      if (v is! Map || v['is_deleted'] == true) continue;
+      final old = DateTime.tryParse('${v['updated_at']}');
+      final t = old != null && !now.isAfter(old) ? old.add(const Duration(milliseconds: 1)) : now;
+      await box.put(key, {...v, 'is_deleted': true, 'updated_at': t.toIso8601String()});
+    }
   }
 }

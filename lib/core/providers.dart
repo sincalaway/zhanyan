@@ -16,6 +16,7 @@ import 'models/accent.dart';
 import 'models/app_settings.dart';
 import 'models/daily_record.dart';
 import 'models/review_plan.dart';
+import 'models/sync_meta.dart';
 import 'models/user_progress.dart';
 import 'models/word.dart';
 import 'models/word_book.dart';
@@ -88,7 +89,7 @@ class BooksNotifier extends Notifier<List<WordBook>> {
   List<WordBook> build() {
     final content = ref.read(contentRepositoryProvider);
     final box = ref.read(localStoreProvider).customBooks;
-    final custom = box.values.whereType<Map>().map((m) => WordBook.fromJson(m)).toList();
+    final custom = box.values.whereType<Map>().map((m) => WordBook.fromJson(m)).where((b) => !b.isDeleted).toList();
     if (!custom.any((b) => b.id == WordBook.favoritesId)) {
       final fav = WordBook(
         id: WordBook.favoritesId,
@@ -97,6 +98,8 @@ class BooksNotifier extends Notifier<List<WordBook>> {
         description: '阅读与学习中收藏的单词',
         colorHex: '#FF9F43',
         isCustom: true,
+        // 自动创建的空生词本用「最早」的时间戳，换新设备登录时云端已有的生词本总会胜出
+        meta: SyncMeta(updatedAt: DateTime.fromMillisecondsSinceEpoch(0, isUtc: true)),
       );
       custom.insert(0, fav);
       box.put(fav.id, fav.toJson());
@@ -113,7 +116,8 @@ class BooksNotifier extends Notifier<List<WordBook>> {
     return null;
   }
 
-  void _save(WordBook book) {
+  void _save(WordBook changed) {
+    final book = changed.touched();
     ref.read(localStoreProvider).customBooks.put(book.id, book.toJson());
     state = [for (final b in state) b.id == book.id ? book : b];
   }
@@ -137,7 +141,9 @@ class BooksNotifier extends Notifier<List<WordBook>> {
 
   void deleteBook(String id) {
     if (id == WordBook.favoritesId) return;
-    ref.read(localStoreProvider).customBooks.delete(id);
+    final book = byId(id);
+    // 软删除：保留墓碑记录，同步时把删除传播到其它设备
+    if (book != null) ref.read(localStoreProvider).customBooks.put(id, book.touched(deleted: true).toJson());
     state = state.where((b) => b.id != id).toList();
   }
 
@@ -221,13 +227,14 @@ class ProgressNotifier extends Notifier<Map<String, UserProgress>> {
     final box = ref.read(localStoreProvider).progress;
     return {
       for (final v in box.values.whereType<Map>())
-        (v['wordId'] as String): UserProgress.fromJson(v),
+        if (v['is_deleted'] != true) (v['wordId'] as String): UserProgress.fromJson(v),
     };
   }
 
   SrsEngine get _srs => ref.read(srsEngineProvider);
 
-  void _put(UserProgress p) {
+  void _put(UserProgress changed) {
+    final p = changed.touched();
     ref.read(localStoreProvider).progress.put(p.wordId, p.toJson());
     state = {...state, p.wordId: p};
   }
@@ -249,7 +256,8 @@ class ProgressNotifier extends Notifier<Map<String, UserProgress>> {
 
   /// 取消斩 / 重新学习。
   void reset(String wordId) {
-    ref.read(localStoreProvider).progress.delete(wordId);
+    final p = state[wordId];
+    if (p != null) ref.read(localStoreProvider).progress.put(wordId, p.touched(deleted: true).toJson());
     state = {...state}..remove(wordId);
   }
 
@@ -269,14 +277,15 @@ class RecordsNotifier extends Notifier<Map<String, DailyRecord>> {
   Map<String, DailyRecord> build() {
     final box = ref.read(localStoreProvider).records;
     return {
-      for (final v in box.values.whereType<Map>()) (v['date'] as String): DailyRecord.fromJson(v),
+      for (final v in box.values.whereType<Map>())
+        if (v['is_deleted'] != true) (v['date'] as String): DailyRecord.fromJson(v),
     };
   }
 
   DailyRecord get today => state[todayKey()] ?? DailyRecord(date: todayKey());
 
   void updateToday(DailyRecord Function(DailyRecord r) fn) {
-    final r = fn(today);
+    final r = fn(today).touched();
     ref.read(localStoreProvider).records.put(r.date, r.toJson());
     state = {...state, r.date: r};
   }

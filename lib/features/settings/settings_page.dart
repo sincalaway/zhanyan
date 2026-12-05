@@ -8,6 +8,9 @@ import '../../core/models/accent.dart';
 import '../../core/providers.dart';
 import '../../core/services/reminder_service.dart';
 import '../../core/widgets/common.dart';
+import 'package:go_router/go_router.dart';
+import '../auth/auth_providers.dart';
+import '../speech_evaluation/speech_providers.dart';
 
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
@@ -108,6 +111,32 @@ class SettingsPage extends ConsumerWidget {
                 ],
               ),
             ),
+            header('账号与 AI'),
+            Card(
+              child: Column(children: [
+                ListTile(
+                  leading: const Icon(Icons.account_circle_outlined),
+                  title: const Text('账号'),
+                  subtitle: Text(ref.watch(currentUserProvider)?.email ?? '未登录'),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push(ref.read(currentUserProvider) == null ? '/login' : '/account'),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.cloud_sync_outlined),
+                  title: const Text('云同步'),
+                  subtitle: const Text('自动同步 · 仅 Wi-Fi · 手动同步'),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push('/sync'),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.smart_toy_outlined),
+                  title: const Text('AI 模型配置'),
+                  subtitle: const Text('云端 API / Ollama / llama.cpp'),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push('/ai-settings'),
+                ),
+              ]),
+            ),
             header('外观'),
             Card(
               child: Padding(
@@ -149,6 +178,7 @@ class SettingsPage extends ConsumerWidget {
                         ref.read(progressProvider.notifier).clearAll();
                         ref.read(recordsProvider.notifier).clearAll();
                         ref.read(vocabTestResultProvider.notifier).clear();
+                        ref.invalidate(speechRecordsProvider);
                       }
                     },
                   ),

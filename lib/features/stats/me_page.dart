@@ -9,6 +9,8 @@ import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
 import '../auth/auth_providers.dart';
+import '../sync/presentation/widgets/sync_status_chip.dart';
+import '../sync/sync_controller.dart';
 
 class MePage extends ConsumerWidget {
   const MePage({super.key});
@@ -20,6 +22,7 @@ class MePage extends ConsumerWidget {
     final achievements = ref.watch(achievementsProvider);
     final unlocked = achievements.where((a) => a.unlocked).length;
     final user = ref.watch(currentUserProvider);
+    final sync = ref.watch(syncControllerProvider);
 
     final entries = [
       (Icons.insights_rounded, '学习数据', '日历 · 掌握率 · 趋势', '/stats', AppColors.primary),
@@ -27,6 +30,8 @@ class MePage extends ConsumerWidget {
       (Icons.record_voice_over_rounded, '音标 & 自然拼读', '音标卡片 · 拼读拆解', '/phonics', const Color(0xFF8E44AD)),
       (Icons.mic_rounded, '口语跟读', '无限次测评', '/speaking', AppColors.warm),
       (Icons.history_rounded, '测评记录', '历次口语得分与薄弱词', '/speech-history', const Color(0xFFE67E22)),
+      (Icons.forum_rounded, 'AI 对话陪练', '和 AI 外教聊天，实时纠错', '/ai-chat', const Color(0xFF16A085)),
+      (Icons.cloud_sync_rounded, '云同步', '多设备同步学习数据', '/sync', const Color(0xFF2980B9)),
       (Icons.settings_rounded, '设置', '发音 · 目标 · 提醒 · 主题', '/settings', Colors.blueGrey),
     ];
 
@@ -72,7 +77,12 @@ class MePage extends ConsumerWidget {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 10),
+                  GestureDetector(
+                    onTap: () => context.push('/sync'),
+                    child: SyncStatusChip(state: sync, onDark: true),
+                  ),
+                  const SizedBox(height: 16),
                   Row(
                     children: [
                       _stat('${s.learned}', '已学单词'),

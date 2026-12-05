@@ -1,6 +1,8 @@
 /// 每日学习记录 —— 打卡日历、连续天数、统计图表的数据来源。
 library;
 
+import 'sync_meta.dart';
+
 class DailyRecord {
   DailyRecord({
     required this.date,
@@ -12,7 +14,9 @@ class DailyRecord {
     this.seconds = 0,
     this.speaking = 0,
     List<String>? articlesRead,
-  }) : articlesRead = articlesRead ?? [];
+    SyncMeta? meta,
+  })  : articlesRead = articlesRead ?? [],
+        meta = meta ?? SyncMeta.now();
 
   /// yyyy-MM-dd
   final String date;
@@ -28,6 +32,13 @@ class DailyRecord {
   /// 口语跟读次数。
   final int speaking;
   final List<String> articlesRead;
+
+  // ---- 同步字段（user_id / updated_at / synced_at / is_deleted），见 SyncMeta ----
+  final SyncMeta meta;
+  String? get userId => meta.userId;
+  DateTime get updatedAt => meta.updatedAt;
+  DateTime? get syncedAt => meta.syncedAt;
+  bool get isDeleted => meta.isDeleted;
 
   /// 当天是否算「打卡」：完成任意一次学习/复习/跟读/阅读。
   bool get checkedIn => newLearned + reviewed + speaking + articlesRead.length > 0;
@@ -55,6 +66,22 @@ class DailyRecord {
         seconds: seconds ?? this.seconds,
         speaking: speaking ?? this.speaking,
         articlesRead: articlesRead ?? this.articlesRead,
+        meta: meta,
+      );
+
+  DailyRecord touched({String? userId}) => withMeta(meta.touch().copyWith(userId: userId));
+
+  DailyRecord withMeta(SyncMeta m) => DailyRecord(
+        date: date,
+        newLearned: newLearned,
+        reviewed: reviewed,
+        correct: correct,
+        wrong: wrong,
+        slashed: slashed,
+        seconds: seconds,
+        speaking: speaking,
+        articlesRead: articlesRead,
+        meta: m,
       );
 
   factory DailyRecord.fromJson(Map<dynamic, dynamic> j) => DailyRecord(
@@ -67,6 +94,7 @@ class DailyRecord {
         seconds: (j['seconds'] ?? 0) as int,
         speaking: (j['speaking'] ?? 0) as int,
         articlesRead: ((j['articlesRead'] as List?) ?? []).cast<String>(),
+        meta: SyncMeta.fromJson(j),
       );
 
   Map<String, dynamic> toJson() => {
@@ -79,5 +107,6 @@ class DailyRecord {
         'seconds': seconds,
         'speaking': speaking,
         'articlesRead': articlesRead,
+        ...meta.toJson(),
       };
 }

@@ -67,6 +67,30 @@ https://sincalaway.github.io/zhanyan/ （由 `tool/deploy_web.sh` 构建发布�
 
 不配置时 App 以本地模式运行，学习数据保存在本机。
 
+### 云同步怎么工作
+- **本地优先**：所有读写都在本机 Hive 完成，离线照常学习；每条可同步数据带 `user_id / updated_at / synced_at / is_deleted`。
+- **离线队列**：`updated_at > synced_at` 的记录就是待上传队列，联网后自动补传。
+- **增量同步**：先按服务端时间游标拉取云端变更，再批量 upsert 本地变更（`SyncEngine`）。
+- **冲突**：两端都改过同一条记录时以 `updated_at` 最新者为准（客户端 + 数据库触发器双重保证），并在「云同步」页列出冲突记录。
+- **自动同步时机**：登录后、本地变更 5 秒后（防抖）、网络恢复时、App 打开期间每 10 分钟；可关闭自动同步或设为「仅 Wi-Fi」，手动「立即同步」随时可用。
+- 同步范围：单词进度（含复习计划）、打卡与学习时长、生词本与自建词书、口语测评记录。
+
+## AI 对话陪练配置
+
+「我的 › AI 对话陪练」或「设置 › AI 模型配置」：选择后端，填写 Base URL、API Key、模型名，点「测试连接」。
+API Key 保存在系统安全存储（`flutter_secure_storage`），不会写进代码或上传。
+
+| 服务商 | Base URL | 模型示例 |
+|--------|----------|----------|
+| DeepSeek | `https://api.deepseek.com/v1` | `deepseek-chat` |
+| 通义千问 | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen-plus` |
+| 智谱 GLM | `https://open.bigmodel.cn/api/paas/v4` | `glm-4-flash`（免费） |
+| 硅基流动 | `https://api.siliconflow.cn/v1` | `Qwen/Qwen2.5-7B-Instruct` |
+
+> 网页版受浏览器跨域限制，部分服务商的接口可能无法直接调用，建议在 App 中使用；网页版流式输出会在回复完成后一次性显示。
+> Ollama 与 llama.cpp 本地后端在第三阶段接入（配置项已预留）。
+
+
 ## 口语评测说明
 
 | 平台 | 在线识别 | 离线识别 |
@@ -144,7 +168,8 @@ https://sincalaway.github.io/zhanyan/ （由 `tool/deploy_web.sh` 构建发布�
 | 发音 | just_audio + flutter_tts | 在线真人音频优先，离线 TTS 兜底 |
 | 口语 | speech_to_text + permission_handler | 真实识别 + 本地对齐评分；无网络降级为设备端离线识别 |
 | 网络 | connectivity_plus | 网络状态监听，驱动离线降级（及后续同步） |
-| 账号 | supabase_flutter | 邮箱登录 / 注册；`--dart-define` 注入配置，未配置时本地模式 |
+| 账号 / 同步 | supabase_flutter | 邮箱登录 / 注册、增量同步；`--dart-define` 注入配置，未配置时本地模式 |
+| AI | http + flutter_secure_storage | OpenAI 兼容 SSE 流式；统一超时与重试（`core/network/http_policy.dart`）；Key 安全存储 |
 
 ```
 lib/
@@ -175,6 +200,8 @@ lib/
     │   ├── data/                 #   SpeechRecognizer、SpeechEvaluationService、测评记录仓库
     │   └── presentation/         #   评测状态机、跟读面板（波形 / 评分卡 / 错误态）、测评记录页
     ├── auth/                     # 账号：AuthRepository（Supabase / 本地模式）、登录注册页、账号页
+    ├── sync/                     # ★ 云同步：SyncEngine（增量 + 冲突）、SyncRemote（Supabase）、SyncController（触发时机）、同步页
+    ├── ai_chat/                  # ★ AI 对话：AIProvider 抽象、ApiAIProvider（SSE 流式）、外教 Prompt、模型配置页、对话页
     ├── reading/                  # 阅读列表 + 文章页
     ├── stats/                    # 我的 + 学习数据 & 成就
     ├── vocab_test/               # 词汇量测试
@@ -211,7 +238,7 @@ test/                             # 单元测试 + 端到端冒烟测试 + 截�
 | 5 | 设置、数据统计、成就、词汇量测试、平板适配 | ✅ |
 | 6 | 测试：13 个单元测试 + 6 个端到端测试（手机 / 平板全页面渲染、五种题型 UI 作答） | ✅ |
 | 7 | 扩展第一阶段：真实语音识别与口语评测（含离线降级、测评记录）+ 邮箱账号体系 | ✅ |
-| 8 | 扩展第二阶段：云端同步 + 同步状态 UI；AI 对话（AIProvider 抽象 + 云端 API 流式） | ⏳ |
+| 8 | 扩展第二阶段：云端同步 + 同步状态 UI；AI 对话（AIProvider 抽象 + 云端 API 流式） | ✅ |
 | 9 | 扩展第三阶段：Ollama / llama.cpp、AI 场景对话、冲突处理与导出导入 | ⏳ |
 
 ---
@@ -221,7 +248,7 @@ test/                             # 单元测试 + 端到端冒烟测试 + 截�
 1. **音素级发音评测**：实现 `SpeechEvaluationService` 接入讯飞 ISE / Azure Pronunciation Assessment / 腾讯 SOE，获得音素级得分与纠音建议。
 2. **系统学习提醒**：实现 `ReminderService`（`flutter_local_notifications` + `timezone`）每日定时推送，UI 已就绪。
 3. **完整词库**：用同样的 JSON 结构导入完整考纲词表（数千至上万词），配合按需加载与索引；配图可接入插画 CDN（`Word.imageUrl`）。
-4. **云端同步**：账号体系已完成，第二阶段接入增量同步（基于 updated_at）。
+4. **云端同步**：已完成增量同步；后续可加实时订阅（Supabase Realtime）与手动合并。
 5. **更强的记忆算法**：`SrsEngine` 为纯函数，可替换为 SM-2 / FSRS，并用个人作答数据拟合遗忘曲线。
 6. **AI 能力**：AI 对话陪练、AI 生成例句与联想记忆、按生词自动生成分级短文、作文批改。
 7. **内容运营**：每日时文接入 RSS / 后台；名著扩展为整书阅读与进度书签。

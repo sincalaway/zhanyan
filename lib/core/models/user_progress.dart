@@ -11,6 +11,8 @@
 /// | 掌握     | stage ≥ 5，或被用户「斩」掉    |
 library;
 
+import 'sync_meta.dart';
+
 enum WordStatus {
   newWord('新词'),
   learning('学习中'),
@@ -32,7 +34,9 @@ class UserProgress {
     this.correctCount = 0,
     this.wrongCount = 0,
     this.lapses = 0,
-  })  : firstLearnedAt = firstLearnedAt ?? DateTime.now(),
+    SyncMeta? meta,
+  })  : meta = meta ?? SyncMeta.now(),
+        firstLearnedAt = firstLearnedAt ?? DateTime.now(),
         lastReviewedAt = lastReviewedAt ?? DateTime.now(),
         nextReviewAt = nextReviewAt ?? DateTime.now();
 
@@ -51,6 +55,13 @@ class UserProgress {
 
   /// 遗忘次数（复习答错的次数）。
   final int lapses;
+
+  // ---- 同步字段（user_id / updated_at / synced_at / is_deleted），见 SyncMeta ----
+  final SyncMeta meta;
+  String? get userId => meta.userId;
+  DateTime get updatedAt => meta.updatedAt;
+  DateTime? get syncedAt => meta.syncedAt;
+  bool get isDeleted => meta.isDeleted;
 
   WordStatus get status {
     if (slashed || stage >= 5) return WordStatus.mastered;
@@ -80,6 +91,26 @@ class UserProgress {
         correctCount: correctCount ?? this.correctCount,
         wrongCount: wrongCount ?? this.wrongCount,
         lapses: lapses ?? this.lapses,
+        meta: meta,
+      );
+
+  /// 标记为本地已修改（刷新 updated_at），[deleted] 为软删除。
+  UserProgress touched({bool deleted = false, String? userId}) =>
+      _withMeta(meta.touch(deleted: deleted).copyWith(userId: userId));
+
+  UserProgress withMeta(SyncMeta m) => _withMeta(m);
+
+  UserProgress _withMeta(SyncMeta m) => UserProgress(
+        wordId: wordId,
+        stage: stage,
+        slashed: slashed,
+        firstLearnedAt: firstLearnedAt,
+        lastReviewedAt: lastReviewedAt,
+        nextReviewAt: nextReviewAt,
+        correctCount: correctCount,
+        wrongCount: wrongCount,
+        lapses: lapses,
+        meta: m,
       );
 
   factory UserProgress.fromJson(Map<dynamic, dynamic> j) => UserProgress(
@@ -92,6 +123,7 @@ class UserProgress {
         correctCount: (j['correct'] ?? 0) as int,
         wrongCount: (j['wrong'] ?? 0) as int,
         lapses: (j['lapses'] ?? 0) as int,
+        meta: SyncMeta.fromJson(j),
       );
 
   Map<String, dynamic> toJson() => {
@@ -104,5 +136,6 @@ class UserProgress {
         'correct': correctCount,
         'wrong': wrongCount,
         'lapses': lapses,
+        ...meta.toJson(),
       };
 }

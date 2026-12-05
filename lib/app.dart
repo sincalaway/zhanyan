@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/providers.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'features/sync/sync_controller.dart';
 
 class ZhanyanApp extends ConsumerWidget {
   const ZhanyanApp({super.key});
@@ -11,6 +12,8 @@ class ZhanyanApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final themeMode = ref.watch(settingsProvider.select((s) => s.themeMode));
+    // 让同步控制器常驻（自动同步的监听在它里面），状态变化不重建整个 App
+    ref.listen(syncControllerProvider, (_, __) {});
     return MaterialApp.router(
       title: '斩言',
       debugShowCheckedModeBanner: false,

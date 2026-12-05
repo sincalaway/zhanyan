@@ -8,6 +8,8 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/widgets/common.dart';
 import '../../auth_providers.dart';
 import '../../domain/app_user.dart';
+import '../../../sync/presentation/widgets/sync_status_chip.dart';
+import '../../../sync/sync_controller.dart';
 
 class AccountPage extends ConsumerWidget {
   const AccountPage({super.key});
@@ -69,10 +71,15 @@ class AccountPage extends ConsumerWidget {
                         title: const Text('邮箱状态'),
                         trailing: Text(user.emailConfirmed ? '已确认' : '待确认'),
                       ),
-                      const ListTile(
-                        leading: Icon(Icons.sync_rounded),
-                        title: Text('云端同步'),
-                        subtitle: Text('即将上线：学习进度、生词本、打卡与测评记录跨设备同步'),
+                      ListTile(
+                        leading: const Icon(Icons.sync_rounded),
+                        title: const Text('云同步'),
+                        subtitle: Align(
+                          alignment: Alignment.centerLeft,
+                          child: SyncStatusChip(state: ref.watch(syncControllerProvider)),
+                        ),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: () => context.push('/sync'),
                       ),
                     ]),
                   ),

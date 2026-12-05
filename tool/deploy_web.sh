@@ -9,6 +9,7 @@ TMP=$(mktemp -d)
 cp -r build/web/. "$TMP"
 cd "$TMP"
 find . -name '*.symbols' -delete
+cp sw_killswitch.js flutter_service_worker.js && rm sw_killswitch.js
 cp index.html 404.html
 touch .nojekyll
 git init -q -b gh-pages

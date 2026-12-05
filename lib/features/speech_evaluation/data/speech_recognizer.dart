@@ -1,0 +1,222 @@
+/// 语音识别层：把麦克风语音转写为文本。
+///
+/// [SpeechRecognizer] 是可替换接口；默认实现 [SttSpeechRecognizer] 基于 speech_to_text：
+/// - Android：系统 SpeechRecognizer（在线 Google 识别，`onDevice` 时走离线语言包）；
+/// - iOS：SFSpeechRecognizer（`onDevice` 需 iOS 13+ 且已下载英语模型）；
+/// - Web：浏览器 Web Speech API（Chrome / Edge，需联网）。
+///
+/// 将来接入 Vosk / whisper.cpp 纯离线识别时，实现本接口即可。
+library;
+
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:speech_to_text/speech_recognition_error.dart';
+import 'package:speech_to_text/speech_to_text.dart';
+
+enum RecognitionErrorType {
+  /// 用户拒绝了麦克风 / 语音识别权限（可再次申请）。
+  permissionDenied,
+
+  /// 权限被永久拒绝，只能去系统设置里开启。
+  permissionPermanentlyDenied,
+
+  /// 设备或浏览器不支持语音识别。
+  notAvailable,
+
+  /// 离线识别不可用（没有离线语言包 / 平台不支持）。
+  offlineUnavailable,
+
+  /// 网络错误（在线识别失败）。
+  network,
+
+  /// 没有听到语音 / 无法识别。
+  noMatch,
+
+  /// 其他错误。
+  unknown,
+}
+
+class RecognitionException implements Exception {
+  const RecognitionException(this.type, [this.detail]);
+  final RecognitionErrorType type;
+  final String? detail;
+
+  @override
+  String toString() => 'RecognitionException($type, $detail)';
+}
+
+abstract class SpeechRecognizer {
+  String get name;
+
+  /// 申请权限并初始化；不可用时抛出 [RecognitionException]。
+  Future<void> ensureReady();
+
+  /// 开始识别，返回最终文本（说完自动结束或调用 [stop] 后返回）。
+  ///
+  /// - [onDevice]：要求设备端离线识别；
+  /// - [hints]：参考文本中的词，提高识别命中率（平台支持时生效）；
+  /// - [onLevel]：0~1 的实时音量，用于波形动画；
+  /// - [onPartial]：实时识别中间结果。
+  Future<String> recognize({
+    required String localeId,
+    required bool onDevice,
+    List<String> hints = const [],
+    Duration listenFor = const Duration(seconds: 30),
+    void Function(double level)? onLevel,
+    void Function(String partial)? onPartial,
+  });
+
+  Future<void> stop();
+  Future<void> cancel();
+}
+
+class SttSpeechRecognizer implements SpeechRecognizer {
+  SttSpeechRecognizer({SpeechToText? stt}) : _stt = stt ?? SpeechToText();
+
+  final SpeechToText _stt;
+  bool _initialized = false;
+  Completer<String>? _completer;
+  String _last = '';
+  void Function(double)? _onLevel;
+
+  @override
+  String get name => kIsWeb ? 'Web Speech' : '系统语音识别';
+
+  @override
+  Future<void> ensureReady() async {
+    await _ensurePermission();
+    if (_initialized) return;
+    bool ok;
+    try {
+      ok = await _stt.initialize(onError: _onError, onStatus: _onStatus);
+    } catch (e) {
+      debugPrint('stt init failed: $e');
+      throw RecognitionException(RecognitionErrorType.notAvailable, '$e');
+    }
+    if (!ok) {
+      // 初始化失败最常见的原因仍是权限（Web 上用户点了「阻止」）。
+      if (kIsWeb) throw const RecognitionException(RecognitionErrorType.notAvailable);
+      final status = await Permission.microphone.status;
+      if (status.isPermanentlyDenied) {
+        throw const RecognitionException(RecognitionErrorType.permissionPermanentlyDenied);
+      }
+      if (status.isDenied) throw const RecognitionException(RecognitionErrorType.permissionDenied);
+      throw const RecognitionException(RecognitionErrorType.notAvailable);
+    }
+    _initialized = true;
+  }
+
+  /// 移动端先用 permission_handler 明确申请，才能区分「拒绝」与「永久拒绝」。
+  /// Web 由浏览器在开始识别时弹窗，桌面端无需申请。
+  Future<void> _ensurePermission() async {
+    if (kIsWeb || !(defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS)) {
+      return;
+    }
+    final perms = [Permission.microphone, if (defaultTargetPlatform == TargetPlatform.iOS) Permission.speech];
+    final result = await perms.request();
+    if (result.values.any((s) => s.isPermanentlyDenied || s.isRestricted)) {
+      throw const RecognitionException(RecognitionErrorType.permissionPermanentlyDenied);
+    }
+    if (result.values.any((s) => s.isDenied)) {
+      throw const RecognitionException(RecognitionErrorType.permissionDenied);
+    }
+  }
+
+  @override
+  Future<String> recognize({
+    required String localeId,
+    required bool onDevice,
+    List<String> hints = const [],
+    Duration listenFor = const Duration(seconds: 30),
+    void Function(double level)? onLevel,
+    void Function(String partial)? onPartial,
+  }) async {
+    await ensureReady();
+    if (_stt.isListening) await _stt.cancel();
+    _last = '';
+    _onLevel = onLevel;
+    final completer = _completer = Completer<String>();
+    try {
+      await _stt.listen(
+        listenOptions: SpeechListenOptions(
+          localeId: _resolveLocale(localeId),
+          onDevice: onDevice,
+          listenFor: listenFor,
+          pauseFor: const Duration(seconds: 3),
+          partialResults: true,
+          cancelOnError: true,
+          listenMode: ListenMode.dictation,
+          contextualPhrases: hints.isEmpty ? null : hints,
+        ),
+        onResult: (r) {
+          _last = r.recognizedWords;
+          onPartial?.call(_last);
+          if (r.finalResult) _complete();
+        },
+        onSoundLevelChange: (level) {
+          // Android 约 -2~10 dB，iOS 约 0~-160 → 统一到 0~1
+          final v = level < -10 ? ((level + 60) / 60) : ((level + 2) / 12);
+          _onLevel?.call(v.clamp(0.0, 1.0));
+        },
+      );
+    } catch (e) {
+      debugPrint('stt listen failed: $e');
+      if (onDevice) throw RecognitionException(RecognitionErrorType.offlineUnavailable, '$e');
+      throw RecognitionException(RecognitionErrorType.unknown, '$e');
+    }
+    return completer.future;
+  }
+
+  String _resolveLocale(String localeId) => localeId.replaceAll('-', '_');
+
+  void _onStatus(String status) {
+    if (status == SpeechToText.doneStatus || status == SpeechToText.notListeningStatus) {
+      // 给引擎一点时间回传最终结果
+      Future.delayed(const Duration(milliseconds: 400), _complete);
+    }
+  }
+
+  void _onError(SpeechRecognitionError e) {
+    final c = _completer;
+    if (c == null || c.isCompleted) return;
+    final msg = e.errorMsg;
+    // 已经识别到部分文本时，以已有结果为准（常见于说完后的 no_match / speech_timeout）
+    if (_last.trim().isNotEmpty) {
+      _complete();
+      return;
+    }
+    final type = switch (msg) {
+      'error_permission' || 'error_insufficient_permissions' => RecognitionErrorType.permissionDenied,
+      'error_network' || 'error_network_timeout' || 'error_server' || 'network' => RecognitionErrorType.network,
+      'error_no_match' || 'error_speech_timeout' || 'no-speech' => RecognitionErrorType.noMatch,
+      'error_language_unavailable' || 'error_language_not_supported' => RecognitionErrorType.offlineUnavailable,
+      'not-allowed' || 'service-not-allowed' => RecognitionErrorType.permissionDenied,
+      _ => RecognitionErrorType.unknown,
+    };
+    c.completeError(RecognitionException(type, msg));
+  }
+
+  void _complete() {
+    final c = _completer;
+    if (c != null && !c.isCompleted) c.complete(_last);
+  }
+
+  @override
+  Future<void> stop() async {
+    try {
+      await _stt.stop();
+    } catch (_) {}
+    Future.delayed(const Duration(milliseconds: 800), _complete);
+  }
+
+  @override
+  Future<void> cancel() async {
+    try {
+      await _stt.cancel();
+    } catch (_) {}
+    final c = _completer;
+    if (c != null && !c.isCompleted) c.complete('');
+  }
+}

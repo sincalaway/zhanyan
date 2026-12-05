@@ -23,7 +23,6 @@ import 'repositories/content_repository.dart';
 import 'services/audio_service.dart';
 import 'services/dictionary_service.dart';
 import 'services/phonics_service.dart';
-import 'services/speech_service.dart';
 import 'services/srs_engine.dart';
 import 'storage/local_store.dart';
 import 'utils/date_utils.dart';
@@ -53,8 +52,6 @@ final resolveWordProvider = Provider<Future<({Word? word, DictEntry? entry})> Fu
   };
 });
 
-final speechCaptureProvider = Provider<SpeechCaptureService>((ref) => SpeechCaptureService());
-final assessorProvider = Provider<PronunciationAssessor>((ref) => LocalPronunciationAssessor());
 final srsEngineProvider = Provider<SrsEngine>((ref) => const SrsEngine());
 final phonicsProvider = Provider<PhonicsService>((ref) => const PhonicsService());
 

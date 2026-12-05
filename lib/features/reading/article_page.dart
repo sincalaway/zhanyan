@@ -18,7 +18,7 @@ import '../../core/services/audio_service.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
 import '../dictionary/word_result_view.dart';
-import '../speaking/shadow_panel.dart';
+import '../speech_evaluation/presentation/widgets/shadow_panel.dart';
 
 class ArticlePage extends ConsumerStatefulWidget {
   const ArticlePage({super.key, required this.articleId});

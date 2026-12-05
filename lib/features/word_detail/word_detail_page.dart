@@ -9,7 +9,7 @@ import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
 import '../learn/widgets/word_card.dart';
-import '../speaking/shadow_panel.dart';
+import '../speech_evaluation/presentation/widgets/shadow_panel.dart';
 
 class WordDetailPage extends ConsumerWidget {
   const WordDetailPage({super.key, required this.wordId});

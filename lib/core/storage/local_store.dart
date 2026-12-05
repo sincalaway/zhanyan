@@ -11,18 +11,20 @@
 /// | records        | yyyy-MM-dd    | DailyRecord JSON              |
 /// | custom_books   | bookId        | WordBook JSON（含单词）        |
 /// | meta           | 任意           | 词汇量测试结果、成就解锁时间等  |
+/// | speech_records | 记录 id        | SpeechEvaluationRecord JSON   |
 library;
 
 import 'package:hive_flutter/hive_flutter.dart';
 
 class LocalStore {
-  LocalStore._(this.settings, this.progress, this.records, this.customBooks, this.meta);
+  LocalStore._(this.settings, this.progress, this.records, this.customBooks, this.meta, this.speechRecords);
 
   final Box settings;
   final Box progress;
   final Box records;
   final Box customBooks;
   final Box meta;
+  final Box speechRecords;
 
   static Future<LocalStore> open() async {
     await Hive.initFlutter('zhanyan');
@@ -42,6 +44,7 @@ class LocalStore {
       await Hive.openBox('records'),
       await Hive.openBox('custom_books'),
       await Hive.openBox('meta'),
+      await Hive.openBox('speech_records'),
     );
   }
 
@@ -50,5 +53,6 @@ class LocalStore {
     await progress.clear();
     await records.clear();
     await meta.clear();
+    await speechRecords.clear();
   }
 }

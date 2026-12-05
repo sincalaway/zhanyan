@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:zhanyan/core/models/user_progress.dart';
 import 'package:zhanyan/core/models/word.dart';
 import 'package:zhanyan/core/services/phonics_service.dart';
-import 'package:zhanyan/core/services/speech_service.dart';
 import 'package:zhanyan/core/services/srs_engine.dart';
 import 'package:zhanyan/core/utils/date_utils.dart';
 
@@ -67,35 +66,6 @@ void main() {
       expect(rules, contains('魔术 e'));
       final r2 = ph.analyze('teacher').expand((c) => c.rules).join();
       expect(r2, contains('ea'));
-    });
-  });
-
-  group('LocalPronunciationAssessor', () {
-    final a = LocalPronunciationAssessor();
-    test('识别完全一致时高分', () async {
-      final r = await a.assess(
-        reference: 'Time is precious.',
-        recognized: 'time is precious',
-        duration: const Duration(milliseconds: 1400),
-      );
-      expect(r.simulated, isFalse);
-      expect(r.tokens.every((t) => !t.isWeak), isTrue);
-      expect(r.overall, greaterThanOrEqualTo(80));
-    });
-
-    test('漏读的单词被标记为薄弱', () async {
-      final r = await a.assess(
-        reference: 'Time is precious.',
-        recognized: 'time is',
-        duration: const Duration(milliseconds: 1400),
-      );
-      expect(r.tokens.last.isWeak, isTrue);
-    });
-
-    test('无识别结果时为模拟评分', () async {
-      final r = await a.assess(reference: 'apple', duration: const Duration(seconds: 1));
-      expect(r.simulated, isTrue);
-      expect(r.tokens, isNotEmpty);
     });
   });
 

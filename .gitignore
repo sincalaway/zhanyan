@@ -41,3 +41,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# 本地密钥配置（不要提交）
+/env/*.json
+!/env/example.json

@@ -7,6 +7,8 @@ library;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/auth/presentation/pages/account_page.dart';
+import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/dictionary/search_page.dart';
 import '../../features/home/home_page.dart';
 import '../../features/learn/learn_page.dart';
@@ -17,6 +19,7 @@ import '../../features/reading/reading_page.dart';
 import '../../features/settings/settings_page.dart';
 import '../../features/shell/main_shell.dart';
 import '../../features/speaking/speaking_page.dart';
+import '../../features/speech_evaluation/presentation/pages/speech_history_page.dart';
 import '../../features/stats/me_page.dart';
 import '../../features/stats/stats_page.dart';
 import '../../features/vocab_test/vocab_test_page.dart';
@@ -90,6 +93,21 @@ final appRouter = GoRouter(
       path: '/stats',
       parentNavigatorKey: rootNavigatorKey,
       builder: (_, __) => const StatsPage(),
+    ),
+    GoRoute(
+      path: '/speech-history',
+      parentNavigatorKey: rootNavigatorKey,
+      builder: (_, __) => const SpeechHistoryPage(),
+    ),
+    GoRoute(
+      path: '/login',
+      parentNavigatorKey: rootNavigatorKey,
+      builder: (_, s) => LoginPage(register: s.uri.queryParameters['mode'] == 'register'),
+    ),
+    GoRoute(
+      path: '/account',
+      parentNavigatorKey: rootNavigatorKey,
+      builder: (_, __) => const AccountPage(),
     ),
     GoRoute(
       path: '/settings',

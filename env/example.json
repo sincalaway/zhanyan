@@ -1,0 +1,5 @@
+{
+  "SUPABASE_URL": "https://你的项目.supabase.co",
+  "SUPABASE_ANON_KEY": "你的 anon / publishable key",
+  "AUTH_REDIRECT_URL": "https://sincalaway.github.io/zhanyan/"
+}

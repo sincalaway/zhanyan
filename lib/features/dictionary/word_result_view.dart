@@ -12,7 +12,7 @@ import '../../core/models/word.dart';
 import '../../core/providers.dart';
 import '../../core/services/dictionary_service.dart';
 import '../../core/widgets/common.dart';
-import '../speaking/shadow_panel.dart';
+import '../speech_evaluation/presentation/widgets/shadow_panel.dart';
 
 class WordResultView extends ConsumerWidget {
   const WordResultView({

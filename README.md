@@ -57,6 +57,26 @@ https://sincalaway.github.io/zhanyan/ （由 `tool/deploy_web.sh` 构建发布�
 - 英音 / 美音双发音：联网时为有道词典真人发音，预加载 + 播放器池，连续点击不同单词也能即点即播；离线回退系统 TTS。
 - Logo 源图 `assets/brand/icon_512.webp`，`python3 tool/build_icons.py` 一键生成 Android / iOS / Web 全套图标与启动图。
 
+## 云端账号配置（Supabase，可选）
+
+1. 在 [supabase.com](https://supabase.com) 新建项目（免费额度足够个人使用）；
+2. SQL Editor 中执行 `supabase/schema.sql`；
+3. Authentication › URL Configuration 中把 Site URL 设为 Web 版地址（邮件确认链接会跳回这里）；
+4. 复制 `env/example.json` 为 `env/dev.json`，填入 Project URL 和 anon key（该文件已加入 .gitignore，**不要提交密钥**）；
+5. 运行：`flutter run --dart-define-from-file=env/dev.json`（打包同理）。
+
+不配置时 App 以本地模式运行，学习数据保存在本机。
+
+## 口语评测说明
+
+| 平台 | 在线识别 | 离线识别 |
+|------|----------|----------|
+| Android | 系统语音服务（Google） | 需在系统设置中下载英语离线语音包 |
+| iOS | SFSpeechRecognizer | iOS 13+，需已下载英语听写模型 |
+| Web | Chrome / Edge（Web Speech API） | 不支持 |
+
+权限：Android `RECORD_AUDIO`，iOS `NSMicrophoneUsageDescription` + `NSSpeechRecognitionUsageDescription`，均已配置。
+
 ## 功能一览
 
 ### 1. 图背单词（百词斩灵魂）
@@ -79,11 +99,20 @@ https://sincalaway.github.io/zhanyan/ （由 `tool/deploy_web.sh` 构建发布�
 - **拼读拆解**：任意单词 → 音节着色 + 规则标注（魔术 e、元音组合、r 控制元音、辅音组合、开 / 闭音节、常见后缀），点击音节单独听读。
 - 美音 / 英音音标与发音全局切换。
 
-### 4. 无限次口语测评（影子跟读）
-- 单词、例句、文章句子都能跟读，**不限次数**。
-- 系统语音识别（`speech_to_text`）→ 本地评分算法：词级 LCS 对齐 + 编辑距离相似度，输出总分 / 准确度 / 流利度 / 完整度。
-- **高亮薄弱处**：句子按单词、单词按音节着色（红 < 70 ≤ 黄 < 85 ≤ 绿）。
-- 设备不支持识别时自动进入**模拟评分**，同样可练习。评测接口 `PronunciationAssessor` 已预留，可直接接入云端引擎。
+### 4. 真实语音识别与口语评测（影子跟读）
+- 单词、例句、文章句子都能跟读，**不限次数**；录音时显示实时波形和识别中的文字。
+- 统一接口 `SpeechEvaluationService`（默认 `LocalSpeechEvaluationService`），识别层 `SpeechRecognizer`（默认系统语音识别 `speech_to_text`），都可替换为讯飞 / 腾讯 / 阿里等云端引擎。
+- 评分算法 `TextScorer`（纯函数、结果确定）：加权编辑距离词级对齐（能区分漏读 / 多读 / 读错）+ 同音容错（their/there）+ 数字与缩写规范化 + 虚词降权；输出总分与**准确度 / 流利度 / 完整度**。
+- **错误高亮**：句子按单词、单词按音节着色（红 < 70 ≤ 黄 < 85 ≤ 绿），漏读加删除线，点按查看得分和听到的内容。
+- **美音 / 英音切换**：同时影响标准发音和识别语言；提供「再读一次」「标准发音」。
+- **离线降级**：无网络时自动改用设备端离线识别并提示「离线评测模式」；在线识别遇到网络错误自动降级重试。
+- 完整的状态处理：准备中、评分中、权限被拒（可重新授权 / 跳转系统设置）、设备不支持、离线包缺失、没听清。
+- 每次评测保存为 `SpeechEvaluationRecord`（含 `user_id / updated_at / synced_at / is_deleted`），「我的 › 测评记录」可查看历史、平均分并再次跟读。
+
+### 4.1 账号体系（邮箱登录 / 注册）
+- `AuthRepository` 统一接口，默认 Supabase 实现；预留微信、Apple 登录扩展位。
+- 登录、注册（含邮箱确认流程）、忘记密码、退出登录，错误信息全部中文化。
+- **未配置云端时为本地模式**：所有学习功能照常使用，账号入口提示「云端服务未配置」。
 
 ### 5. 阅读
 - **分级阅读**（初级 / 中级 / 高级）、**经典名著节选**（公版：傲慢与偏见、爱丽丝梦游仙境、福尔摩斯）、**每日时文**（静态示例）。
@@ -113,7 +142,9 @@ https://sincalaway.github.io/zhanyan/ （由 `tool/deploy_web.sh` 构建发布�
 | 路由 | go_router | `StatefulShellRoute` 保留 Tab 状态，沉浸式页面全屏覆盖 |
 | 存储 | Hive | 纯 Dart、零原生依赖、无需代码生成；模型层 JSON 化，可平滑迁移 Isar / SQLite |
 | 发音 | just_audio + flutter_tts | 在线真人音频优先，离线 TTS 兜底 |
-| 口语 | speech_to_text | 真实识别 + 本地评分；失败回退模拟评分 |
+| 口语 | speech_to_text + permission_handler | 真实识别 + 本地对齐评分；无网络降级为设备端离线识别 |
+| 网络 | connectivity_plus | 网络状态监听，驱动离线降级（及后续同步） |
+| 账号 | supabase_flutter | 邮箱登录 / 注册；`--dart-define` 注入配置，未配置时本地模式 |
 
 ```
 lib/
@@ -124,11 +155,12 @@ lib/
 │   ├── services/
 │   │   ├── srs_engine.dart       # ★ 艾宾浩斯间隔复习算法（纯函数，可单测）
 │   │   ├── phonics_service.dart  # ★ 自然拼读音节拆分 + 规则标注
-│   │   ├── speech_service.dart   # ★ 语音采集 + 发音评测接口与本地实现
 │   │   ├── audio_service.dart    # 真人发音 / TTS / 顺序朗读
 │   │   └── reminder_service.dart # 学习提醒接口（默认空实现）
 │   ├── repositories/             # 内置词书 / 文章 / 音标加载与查词
 │   ├── storage/local_store.dart  # Hive 封装
+│   ├── config/app_config.dart    # 编译期配置（Supabase 地址 / key，不硬编码）
+│   ├── network/                  # 网络状态监听
 │   ├── providers.dart            # 全局状态：设置、词书、进度、记录、今日计划、统计、成就
 │   ├── router/ theme/ utils/ widgets/
 └── features/                     # 按功能划分
@@ -137,7 +169,12 @@ lib/
     ├── wordbook/                 # 词书列表 / 详情 / 新建 / 导入
     ├── word_detail/              # 单词详情 + 跟读
     ├── phonics/                  # 音标卡片 + 拼读拆解
-    ├── speaking/                 # 口语跟读页 + 可复用跟读面板
+    ├── speaking/                 # 口语跟读素材页
+    ├── speech_evaluation/        # ★ 语音识别与口语评测
+    │   ├── domain/               #   评分模型、TextScorer 对齐评分算法
+    │   ├── data/                 #   SpeechRecognizer、SpeechEvaluationService、测评记录仓库
+    │   └── presentation/         #   评测状态机、跟读面板（波形 / 评分卡 / 错误态）、测评记录页
+    ├── auth/                     # 账号：AuthRepository（Supabase / 本地模式）、登录注册页、账号页
     ├── reading/                  # 阅读列表 + 文章页
     ├── stats/                    # 我的 + 学习数据 & 成就
     ├── vocab_test/               # 词汇量测试
@@ -173,15 +210,18 @@ test/                             # 单元测试 + 端到端冒烟测试 + 截�
 | 4 | 阅读（分级 / 名著 / 时文、点词查义、边读边听）+ 口语跟读测评 | ✅ |
 | 5 | 设置、数据统计、成就、词汇量测试、平板适配 | ✅ |
 | 6 | 测试：13 个单元测试 + 6 个端到端测试（手机 / 平板全页面渲染、五种题型 UI 作答） | ✅ |
+| 7 | 扩展第一阶段：真实语音识别与口语评测（含离线降级、测评记录）+ 邮箱账号体系 | ✅ |
+| 8 | 扩展第二阶段：云端同步 + 同步状态 UI；AI 对话（AIProvider 抽象 + 云端 API 流式） | ⏳ |
+| 9 | 扩展第三阶段：Ollama / llama.cpp、AI 场景对话、冲突处理与导出导入 | ⏳ |
 
 ---
 
 ## 后续可扩展方向
 
-1. **真实发音评测**：实现 `PronunciationAssessor` 接入讯飞 ISE / Azure Pronunciation Assessment / 腾讯 SOE，获得音素级得分与纠音建议。
+1. **音素级发音评测**：实现 `SpeechEvaluationService` 接入讯飞 ISE / Azure Pronunciation Assessment / 腾讯 SOE，获得音素级得分与纠音建议。
 2. **系统学习提醒**：实现 `ReminderService`（`flutter_local_notifications` + `timezone`）每日定时推送，UI 已就绪。
 3. **完整词库**：用同样的 JSON 结构导入完整考纲词表（数千至上万词），配合按需加载与索引；配图可接入插画 CDN（`Word.imageUrl`）。
-4. **云端同步**：进度 / 记录 / 自建词书已是 JSON，可接 Supabase / Firebase 做多端同步与账号体系。
+4. **云端同步**：账号体系已完成，第二阶段接入增量同步（基于 updated_at）。
 5. **更强的记忆算法**：`SrsEngine` 为纯函数，可替换为 SM-2 / FSRS，并用个人作答数据拟合遗忘曲线。
 6. **AI 能力**：AI 对话陪练、AI 生成例句与联想记忆、按生词自动生成分级短文、作文批改。
 7. **内容运营**：每日时文接入 RSS / 后台；名著扩展为整书阅读与进度书签。

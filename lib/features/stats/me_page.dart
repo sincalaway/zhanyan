@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
+import '../auth/auth_providers.dart';
 
 class MePage extends ConsumerWidget {
   const MePage({super.key});
@@ -18,12 +19,14 @@ class MePage extends ConsumerWidget {
     final vocab = ref.watch(vocabTestResultProvider);
     final achievements = ref.watch(achievementsProvider);
     final unlocked = achievements.where((a) => a.unlocked).length;
+    final user = ref.watch(currentUserProvider);
 
     final entries = [
       (Icons.insights_rounded, '学习数据', '日历 · 掌握率 · 趋势', '/stats', AppColors.primary),
       (Icons.speed_rounded, '词汇量测试', vocab == null ? '还没测过' : '上次约 ${vocab.estimate} 词', '/vocab-test', AppColors.success),
       (Icons.record_voice_over_rounded, '音标 & 自然拼读', '音标卡片 · 拼读拆解', '/phonics', const Color(0xFF8E44AD)),
       (Icons.mic_rounded, '口语跟读', '无限次测评', '/speaking', AppColors.warm),
+      (Icons.history_rounded, '测评记录', '历次口语得分与薄弱词', '/speech-history', const Color(0xFFE67E22)),
       (Icons.settings_rounded, '设置', '发音 · 目标 · 提醒 · 主题', '/settings', Colors.blueGrey),
     ];
 
@@ -43,18 +46,31 @@ class MePage extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Row(
-                    children: [
-                      AppLogo(size: 56),
-                      SizedBox(width: 14),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('斩言学习者', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700)),
-                          Text('完全免费 · 无广告 · 离线可用', style: TextStyle(color: Colors.white70, fontSize: 12)),
-                        ],
-                      ),
-                    ],
+                  InkWell(
+                    borderRadius: BorderRadius.circular(16),
+                    onTap: () => context.push(user == null ? '/login' : '/account'),
+                    child: Row(
+                      children: [
+                        const AppLogo(size: 56),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(user?.displayName ?? '斩言学习者',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700)),
+                              Text(user?.email ?? '登录 / 注册，多设备同步学习进度',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(color: Colors.white70, fontSize: 12)),
+                            ],
+                          ),
+                        ),
+                        const Icon(Icons.chevron_right_rounded, color: Colors.white70),
+                      ],
+                    ),
                   ),
                   const SizedBox(height: 20),
                   Row(

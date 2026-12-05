@@ -5,10 +5,11 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/providers.dart';
 import '../../core/widgets/common.dart';
-import 'shadow_panel.dart';
+import '../speech_evaluation/presentation/widgets/shadow_panel.dart';
 
 class _Item {
   const _Item(this.text, [this.translation]);
@@ -89,7 +90,16 @@ class _SpeakingPageState extends ConsumerState<SpeakingPage> {
     );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('口语跟读')),
+      appBar: AppBar(
+        title: const Text('口语跟读'),
+        actions: [
+          IconButton(
+            tooltip: '测评记录',
+            icon: const Icon(Icons.history_rounded),
+            onPressed: () => context.push('/speech-history'),
+          ),
+        ],
+      ),
       body: isWide(context)
           ? Row(
               children: [

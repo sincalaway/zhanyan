@@ -24,6 +24,9 @@ dependencies:
   just_audio: ^0.10.6
   # 口语：语音识别（真实识别接口，失败时自动回退到模拟评分）
   speech_to_text: ^7.4.0
+  connectivity_plus: ^7.3.2
+  permission_handler: ^13.0.2
+  supabase_flutter: ^2.18.3
 
 dev_dependencies:
   flutter_test:

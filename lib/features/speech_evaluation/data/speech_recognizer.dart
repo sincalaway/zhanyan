@@ -5,7 +5,7 @@
 /// - iOS：SFSpeechRecognizer（`onDevice` 需 iOS 13+ 且已下载英语模型）；
 /// - Web：浏览器 Web Speech API（Chrome / Edge，需联网）。
 ///
-/// 将来接入 Vosk / whisper.cpp 纯离线识别时，实现本接口即可。
+/// Android 无谷歌服务时用 [SherpaSpeechRecognizer]（sherpa-onnx 离线识别），见 auto_speech_recognizer.dart。
 library;
 
 import 'dart:async';
@@ -27,6 +27,9 @@ enum RecognitionErrorType {
 
   /// 离线识别不可用（没有离线语言包 / 平台不支持）。
   offlineUnavailable,
+
+  /// 离线识别模型尚未下载（sherpa-onnx）。
+  modelMissing,
 
   /// 网络错误（在线识别失败）。
   network,

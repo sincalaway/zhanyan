@@ -9,6 +9,7 @@ library;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -247,6 +248,11 @@ class _ErrorView extends StatelessWidget {
           '离线识别不可用',
           kIsWeb ? '网页版语音识别需要联网，请连接网络后再试' : '当前没有网络，且设备未安装英语离线语音包。可在系统设置中下载英语离线识别，或连网后再试',
         ),
+      RecognitionErrorType.modelMissing => (
+          Icons.download_rounded,
+          '需要下载离线识别模型',
+          '本机没有谷歌语音服务，可下载约 45 MB 的离线英文识别模型（设置 › 语音识别引擎）',
+        ),
       RecognitionErrorType.network => (Icons.wifi_off_rounded, '网络不稳定', '语音识别请求失败，请检查网络后再试'),
       RecognitionErrorType.noMatch => (Icons.hearing_rounded, '没有听清', '请靠近麦克风、在安静的环境中大声朗读'),
       RecognitionErrorType.unknown => (Icons.error_outline_rounded, '识别出错了', '请稍后再试一次'),
@@ -269,6 +275,11 @@ class _ErrorView extends StatelessWidget {
                 Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
                 const SizedBox(height: 2),
                 Text(detail, style: theme.textTheme.bodySmall),
+                if (type == RecognitionErrorType.modelMissing)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton(onPressed: () => context.push('/asr-settings'), child: const Text('去下载')),
+                  ),
                 if (type == RecognitionErrorType.permissionPermanentlyDenied && !kIsWeb)
                   Align(
                     alignment: Alignment.centerLeft,

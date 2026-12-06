@@ -27,6 +27,7 @@ import '../../features/speech_evaluation/presentation/pages/speech_history_page.
 import '../../features/stats/me_page.dart';
 import '../../features/stats/stats_page.dart';
 import '../../features/settings/cloud_config_page.dart';
+import '../../features/speech_evaluation/presentation/pages/asr_settings_page.dart';
 import '../../features/sync/presentation/pages/sync_page.dart';
 import '../../features/vocab_test/vocab_test_page.dart';
 import '../../features/word_detail/word_detail_page.dart';
@@ -114,6 +115,11 @@ final appRouter = GoRouter(
       path: '/account',
       parentNavigatorKey: rootNavigatorKey,
       builder: (_, __) => const AccountPage(),
+    ),
+    GoRoute(
+      path: '/asr-settings',
+      parentNavigatorKey: rootNavigatorKey,
+      builder: (_, __) => const AsrSettingsPage(),
     ),
     GoRoute(
       path: '/cloud-config',

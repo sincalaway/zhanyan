@@ -152,6 +152,7 @@ App 里选「llama.cpp」，填地址、模型路径（用于展示）与上下�
 ### 4. 真实语音识别与口语评测（影子跟读）
 - 单词、例句、文章句子都能跟读，**不限次数**；录音时显示实时波形和识别中的文字。
 - 统一接口 `SpeechEvaluationService`（默认 `LocalSpeechEvaluationService`），识别层 `SpeechRecognizer`（默认系统语音识别 `speech_to_text`），都可替换为讯飞 / 腾讯 / 阿里等云端引擎。
+- **无谷歌服务的手机（华为、小米等）**：Android 端内置 sherpa-onnx 离线英文识别（`SherpaSpeechRecognizer`）。「自动」模式下检测到系统识别不可用就切到离线识别；断网且没有系统离线语言包时也会改用它。模型（streaming zipformer en 20M，约 45 MB）不打进安装包，首次使用时从 hf-mirror.com 下载（失败回退 huggingface.co），有进度与失败提示。设置 › 语音识别引擎 可手动选择 自动 / 谷歌 / 离线，并管理模型。
 - 评分算法 `TextScorer`（纯函数、结果确定）：加权编辑距离词级对齐（能区分漏读 / 多读 / 读错）+ 同音容错（their/there）+ 数字与缩写规范化 + 虚词降权；输出总分与**准确度 / 流利度 / 完整度**。
 - **错误高亮**：句子按单词、单词按音节着色（红 < 70 ≤ 黄 < 85 ≤ 绿），漏读加删除线，点按查看得分和听到的内容。
 - **美音 / 英音切换**：同时影响标准发音和识别语言；提供「再读一次」「标准发音」。
@@ -203,7 +204,7 @@ App 里选「llama.cpp」，填地址、模型路径（用于展示）与上下�
 | 路由 | go_router | `StatefulShellRoute` 保留 Tab 状态，沉浸式页面全屏覆盖 |
 | 存储 | Hive | 纯 Dart、零原生依赖、无需代码生成；模型层 JSON 化，可平滑迁移 Isar / SQLite |
 | 发音 | just_audio + flutter_tts | 在线真人音频优先，离线 TTS 兜底 |
-| 口语 | speech_to_text + permission_handler | 真实识别 + 本地对齐评分；无网络降级为设备端离线识别 |
+| 口语 | speech_to_text + sherpa_onnx（离线）+ record + permission_handler | 真实识别 + 本地对齐评分；无网络降级为设备端离线识别 |
 | 网络 | connectivity_plus | 网络状态监听，驱动离线降级（及后续同步） |
 | 账号 / 同步 | supabase_flutter | 邮箱登录 / 注册、增量同步；`--dart-define` 注入配置，未配置时本地模式 |
 | AI | http + flutter_secure_storage | OpenAI 兼容 SSE 流式；统一超时与重试（`core/network/http_policy.dart`）；Key 安全存储 |

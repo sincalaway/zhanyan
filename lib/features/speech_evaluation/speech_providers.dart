@@ -3,12 +3,17 @@ library;
 
 import 'dart:math';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path_provider/path_provider.dart';
 
 import '../../core/models/accent.dart';
 import '../../core/network/connectivity_service.dart';
 import '../../core/providers.dart';
 import '../auth/auth_providers.dart';
+import 'data/asr_model_manager.dart';
+import 'data/auto_speech_recognizer.dart';
+import 'data/sherpa_speech_recognizer.dart';
 import 'data/speech_evaluation_service.dart';
 import 'data/speech_recognizer.dart';
 import 'data/speech_record_repository.dart';
@@ -24,7 +29,55 @@ final onlineProvider = StreamProvider<bool>((ref) async* {
   yield* c.onlineChanges;
 });
 
-final speechRecognizerProvider = Provider<SpeechRecognizer>((ref) => SttSpeechRecognizer());
+/// 离线识别模型（sherpa-onnx）管理器：下载、校验、删除。
+final asrModelManagerProvider = Provider<AsrModelManager>((ref) {
+  final m = AsrModelManager(baseDir: getApplicationSupportDirectory);
+  ref.onDispose(m.state.dispose);
+  return m;
+});
+
+/// 识别引擎选择（本机设置，存在 meta 盒子，不参与同步）。
+class AsrEngineNotifier extends Notifier<AsrEngine> {
+  static const key = 'asr_engine';
+
+  @override
+  AsrEngine build() => AsrEngine.parse(ref.read(localStoreProvider).meta.get(key));
+
+  Future<void> set(AsrEngine e) async {
+    await ref.read(localStoreProvider).meta.put(key, e.name);
+    state = e;
+  }
+}
+
+final asrEngineProvider = NotifierProvider<AsrEngineNotifier, AsrEngine>(AsrEngineNotifier.new);
+
+/// 自动检测结果：true = 系统（谷歌）识别可用，false = 不可用，null = 尚未检测。
+class SystemAsrAvailable extends Notifier<bool?> {
+  @override
+  bool? build() => null;
+
+  void report(bool v) => state = v;
+}
+
+final systemAsrAvailableProvider = NotifierProvider<SystemAsrAvailable, bool?>(SystemAsrAvailable.new);
+
+/// 只有 Android 提供引擎选择；iOS / Web 始终使用系统识别。
+bool get asrEngineSelectable => !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
+final speechRecognizerProvider = Provider<SpeechRecognizer>((ref) {
+  final system = SttSpeechRecognizer();
+  if (!asrEngineSelectable) return system;
+  final offline = SherpaSpeechRecognizer(ref.watch(asrModelManagerProvider));
+  return switch (ref.watch(asrEngineProvider)) {
+    AsrEngine.google => system,
+    AsrEngine.offline => offline,
+    AsrEngine.auto => AutoSpeechRecognizer(
+        system: system,
+        offline: offline,
+        onDetected: (v) => Future.microtask(() => ref.read(systemAsrAvailableProvider.notifier).report(v)),
+      ),
+  };
+});
 
 /// 切换评测服务商（讯飞 / 腾讯 / 阿里）时替换这里。
 final speechEvaluationServiceProvider =

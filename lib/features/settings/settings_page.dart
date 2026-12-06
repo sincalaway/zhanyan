@@ -126,6 +126,13 @@ class SettingsPage extends ConsumerWidget {
                   onTap: () => context.push(ref.read(currentUserProvider) == null ? '/login' : '/account'),
                 ),
                 ListTile(
+                  leading: const Icon(Icons.record_voice_over_outlined),
+                  title: const Text('语音识别引擎'),
+                  subtitle: Text(asrEngineSelectable ? ref.watch(asrEngineProvider).label : '系统识别'),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push('/asr-settings'),
+                ),
+                ListTile(
                   leading: const Icon(Icons.dns_outlined),
                   title: const Text('云服务配置'),
                   subtitle: Text(AppConfig.hasOverride

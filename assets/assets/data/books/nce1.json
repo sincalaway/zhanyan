@@ -1,0 +1,252 @@
+[
+ {
+  "word": "excuse",
+  "phoneticUs": "/ɪkˈskjuːz/",
+  "phoneticUk": "/ɪkˈskjuːz/",
+  "meaning": "v. 原谅",
+  "example": "Excuse me! Is this your handbag?",
+  "exampleCn": "对不起！这是您的手提包吗？",
+  "emoji": "🙇",
+  "mnemonic": "Lesson 1 第一句经典台词"
+ },
+ {
+  "word": "handbag",
+  "phoneticUs": "/ˈhændbæɡ/",
+  "phoneticUk": "/ˈhændbæɡ/",
+  "meaning": "n. 手提包",
+  "example": "Is this your handbag?",
+  "exampleCn": "这是你的手提包吗？",
+  "emoji": "👜",
+  "mnemonic": "hand + bag"
+ },
+ {
+  "word": "pardon",
+  "phoneticUs": "/ˈpɑːrdn/",
+  "phoneticUk": "/ˈpɑːdn/",
+  "meaning": "int. 请再说一遍",
+  "example": "Pardon? Could you say it again?",
+  "exampleCn": "什么？能再说一遍吗？",
+  "emoji": "👂",
+  "mnemonic": ""
+ },
+ {
+  "word": "umbrella",
+  "phoneticUs": "/ʌmˈbrelə/",
+  "phoneticUk": "/ʌmˈbrelə/",
+  "meaning": "n. 雨伞",
+  "example": "Is this your umbrella?",
+  "exampleCn": "这是你的伞吗？",
+  "emoji": "☂️",
+  "mnemonic": ""
+ },
+ {
+  "word": "coat",
+  "phoneticUs": "/koʊt/",
+  "phoneticUk": "/kəʊt/",
+  "meaning": "n. 外套",
+  "example": "Here's your coat.",
+  "exampleCn": "这是你的外套。",
+  "emoji": "🧥",
+  "mnemonic": ""
+ },
+ {
+  "word": "nationality",
+  "phoneticUs": "/ˌnæʃəˈnæləti/",
+  "phoneticUk": "/ˌnæʃəˈnæləti/",
+  "meaning": "n. 国籍",
+  "example": "What nationality are you?",
+  "exampleCn": "你是哪国人？",
+  "emoji": "🎌",
+  "mnemonic": "nation + ality"
+ },
+ {
+  "word": "engineer",
+  "phoneticUs": "/ˌendʒɪˈnɪr/",
+  "phoneticUk": "/ˌendʒɪˈnɪə/",
+  "meaning": "n. 工程师",
+  "example": "My brother is an engineer.",
+  "exampleCn": "我哥哥是工程师。",
+  "emoji": "👷‍♂️",
+  "mnemonic": "engine(引擎) + er"
+ },
+ {
+  "word": "tired",
+  "phoneticUs": "/ˈtaɪərd/",
+  "phoneticUk": "/ˈtaɪəd/",
+  "meaning": "adj. 累的",
+  "example": "Are you tired?",
+  "exampleCn": "你累了吗？",
+  "emoji": "😪",
+  "mnemonic": ""
+ },
+ {
+  "word": "thirsty",
+  "phoneticUs": "/ˈθɜːrsti/",
+  "phoneticUk": "/ˈθɜːsti/",
+  "meaning": "adj. 渴的",
+  "example": "I'm very thirsty.",
+  "exampleCn": "我很渴。",
+  "emoji": "🥤",
+  "mnemonic": "thirst(渴) + y"
+ },
+ {
+  "word": "colour",
+  "phoneticUs": "/ˈkʌlər/",
+  "phoneticUk": "/ˈkʌlə/",
+  "meaning": "n. 颜色",
+  "example": "What colour is your new dress?",
+  "exampleCn": "你的新裙子是什么颜色？",
+  "emoji": "🌈",
+  "mnemonic": "英式拼写 colour，美式 color"
+ },
+ {
+  "word": "hat",
+  "phoneticUs": "/hæt/",
+  "phoneticUk": "/hæt/",
+  "meaning": "n. 帽子",
+  "example": "Whose is this hat?",
+  "exampleCn": "这是谁的帽子？",
+  "emoji": "🎩",
+  "mnemonic": ""
+ },
+ {
+  "word": "shirt",
+  "phoneticUs": "/ʃɜːrt/",
+  "phoneticUk": "/ʃɜːt/",
+  "meaning": "n. 衬衫",
+  "example": "Whose shirt is that?",
+  "exampleCn": "那是谁的衬衫？",
+  "emoji": "👕",
+  "mnemonic": ""
+ },
+ {
+  "word": "clean",
+  "phoneticUs": "/kliːn/",
+  "phoneticUk": "/kliːn/",
+  "meaning": "adj. 干净的",
+  "example": "Is your shirt clean?",
+  "exampleCn": "你的衬衫干净吗？",
+  "emoji": "✨",
+  "mnemonic": ""
+ },
+ {
+  "word": "dirty",
+  "phoneticUs": "/ˈdɜːrti/",
+  "phoneticUk": "/ˈdɜːti/",
+  "meaning": "adj. 脏的",
+  "example": "My shoes are dirty.",
+  "exampleCn": "我的鞋脏了。",
+  "emoji": "🧹",
+  "mnemonic": ""
+ },
+ {
+  "word": "cupboard",
+  "phoneticUs": "/ˈkʌbərd/",
+  "phoneticUk": "/ˈkʌbəd/",
+  "meaning": "n. 食橱；柜子",
+  "example": "The plates are in the cupboard.",
+  "exampleCn": "盘子在橱柜里。",
+  "emoji": "🗄️",
+  "mnemonic": "cup + board，p 不发音"
+ },
+ {
+  "word": "refrigerator",
+  "phoneticUs": "/rɪˈfrɪdʒəreɪtər/",
+  "phoneticUk": "/rɪˈfrɪdʒəreɪtə/",
+  "meaning": "n. 冰箱",
+  "example": "The milk is in the refrigerator.",
+  "exampleCn": "牛奶在冰箱里。",
+  "emoji": "🧊",
+  "mnemonic": "简称 fridge"
+ },
+ {
+  "word": "kettle",
+  "phoneticUs": "/ˈketl/",
+  "phoneticUk": "/ˈketl/",
+  "meaning": "n. 水壶",
+  "example": "The kettle is boiling.",
+  "exampleCn": "水壶开了。",
+  "emoji": "🫖",
+  "mnemonic": ""
+ },
+ {
+  "word": "television",
+  "phoneticUs": "/ˈtelɪvɪʒn/",
+  "phoneticUk": "/ˈtelɪvɪʒn/",
+  "meaning": "n. 电视机",
+  "example": "Turn off the television, please.",
+  "exampleCn": "请关掉电视。",
+  "emoji": "📺",
+  "mnemonic": "tele(远) + vision(看)"
+ },
+ {
+  "word": "upstairs",
+  "phoneticUs": "/ˌʌpˈsterz/",
+  "phoneticUk": "/ˌʌpˈsteəz/",
+  "meaning": "adv. 在楼上",
+  "example": "The children are upstairs.",
+  "exampleCn": "孩子们在楼上。",
+  "emoji": "🪜",
+  "mnemonic": "up + stairs"
+ },
+ {
+  "word": "garden",
+  "phoneticUs": "/ˈɡɑːrdn/",
+  "phoneticUk": "/ˈɡɑːdn/",
+  "meaning": "n. 花园",
+  "example": "The children are playing in the garden.",
+  "exampleCn": "孩子们在花园里玩。",
+  "emoji": "🏡",
+  "mnemonic": ""
+ },
+ {
+  "word": "basket",
+  "phoneticUs": "/ˈbæskɪt/",
+  "phoneticUk": "/ˈbɑːskɪt/",
+  "meaning": "n. 篮子",
+  "example": "There are apples in the basket.",
+  "exampleCn": "篮子里有苹果。",
+  "emoji": "🧺",
+  "mnemonic": ""
+ },
+ {
+  "word": "grocer",
+  "phoneticUs": "/ˈɡroʊsər/",
+  "phoneticUk": "/ˈɡrəʊsə/",
+  "meaning": "n. 食品杂货商",
+  "example": "I'm going to the grocer's.",
+  "exampleCn": "我要去杂货店。",
+  "emoji": "🏪",
+  "mnemonic": ""
+ },
+ {
+  "word": "butcher",
+  "phoneticUs": "/ˈbʊtʃər/",
+  "phoneticUk": "/ˈbʊtʃə/",
+  "meaning": "n. 肉商",
+  "example": "The butcher sells meat.",
+  "exampleCn": "肉商卖肉。",
+  "emoji": "🥩",
+  "mnemonic": ""
+ },
+ {
+  "word": "newspaper",
+  "phoneticUs": "/ˈnuːzpeɪpər/",
+  "phoneticUk": "/ˈnjuːzpeɪpə/",
+  "meaning": "n. 报纸",
+  "example": "My father reads the newspaper every morning.",
+  "exampleCn": "我爸爸每天早上看报纸。",
+  "emoji": "📰",
+  "mnemonic": "news + paper"
+ },
+ {
+  "word": "sharpen",
+  "phoneticUs": "/ˈʃɑːrpən/",
+  "phoneticUk": "/ˈʃɑːpən/",
+  "meaning": "v. 削尖；磨快",
+  "example": "Please sharpen this pencil.",
+  "exampleCn": "请把这支铅笔削尖。",
+  "emoji": "✏️",
+  "mnemonic": "sharp(锋利) + en(使)"
+ }
+]

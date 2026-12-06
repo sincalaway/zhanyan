@@ -1,0 +1,252 @@
+[
+ {
+  "word": "umbrella",
+  "phoneticUs": "/ʌmˈbrelə/",
+  "phoneticUk": "/ʌmˈbrelə/",
+  "meaning": "n. 雨伞",
+  "example": "Don't forget your umbrella.",
+  "exampleCn": "别忘了带伞。",
+  "emoji": "☂️",
+  "mnemonic": "um + brella：嗯，带把伞"
+ },
+ {
+  "word": "library",
+  "phoneticUs": "/ˈlaɪbreri/",
+  "phoneticUk": "/ˈlaɪbrəri/",
+  "meaning": "n. 图书馆",
+  "example": "I often read books in the library.",
+  "exampleCn": "我经常在图书馆看书。",
+  "emoji": "🏛️",
+  "mnemonic": "libr(书) + ary(地方)"
+ },
+ {
+  "word": "breakfast",
+  "phoneticUs": "/ˈbrekfəst/",
+  "phoneticUk": "/ˈbrekfəst/",
+  "meaning": "n. 早餐",
+  "example": "Breakfast is the most important meal.",
+  "exampleCn": "早餐是最重要的一餐。",
+  "emoji": "🍳",
+  "mnemonic": "break + fast：打破一夜的禁食"
+ },
+ {
+  "word": "hospital",
+  "phoneticUs": "/ˈhɑːspɪtl/",
+  "phoneticUk": "/ˈhɒspɪtl/",
+  "meaning": "n. 医院",
+  "example": "Her mother works in a hospital.",
+  "exampleCn": "她妈妈在医院工作。",
+  "emoji": "🏥",
+  "mnemonic": ""
+ },
+ {
+  "word": "museum",
+  "phoneticUs": "/mjuˈziːəm/",
+  "phoneticUk": "/mjuˈziːəm/",
+  "meaning": "n. 博物馆",
+  "example": "We visited the science museum.",
+  "exampleCn": "我们参观了科学博物馆。",
+  "emoji": "🏺",
+  "mnemonic": ""
+ },
+ {
+  "word": "weather",
+  "phoneticUs": "/ˈweðər/",
+  "phoneticUk": "/ˈweðə/",
+  "meaning": "n. 天气",
+  "example": "The weather is nice today.",
+  "exampleCn": "今天天气很好。",
+  "emoji": "🌤️",
+  "mnemonic": "we + ather：我们关心的天气"
+ },
+ {
+  "word": "holiday",
+  "phoneticUs": "/ˈhɑːlədeɪ/",
+  "phoneticUk": "/ˈhɒlədeɪ/",
+  "meaning": "n. 假日",
+  "example": "We went to the beach during the holiday.",
+  "exampleCn": "假期我们去了海边。",
+  "emoji": "🏖️",
+  "mnemonic": "holy + day：神圣的日子→假日"
+ },
+ {
+  "word": "festival",
+  "phoneticUs": "/ˈfestɪvl/",
+  "phoneticUk": "/ˈfestɪvl/",
+  "meaning": "n. 节日",
+  "example": "The Spring Festival is coming.",
+  "exampleCn": "春节就要到了。",
+  "emoji": "🎉",
+  "mnemonic": "fest(盛宴) + ival"
+ },
+ {
+  "word": "delicious",
+  "phoneticUs": "/dɪˈlɪʃəs/",
+  "phoneticUk": "/dɪˈlɪʃəs/",
+  "meaning": "adj. 美味的",
+  "example": "The cake is delicious.",
+  "exampleCn": "这个蛋糕很好吃。",
+  "emoji": "🍰",
+  "mnemonic": ""
+ },
+ {
+  "word": "dangerous",
+  "phoneticUs": "/ˈdeɪndʒərəs/",
+  "phoneticUk": "/ˈdeɪndʒərəs/",
+  "meaning": "adj. 危险的",
+  "example": "It is dangerous to swim here.",
+  "exampleCn": "在这里游泳很危险。",
+  "emoji": "⚠️",
+  "mnemonic": "danger + ous"
+ },
+ {
+  "word": "camera",
+  "phoneticUs": "/ˈkæmərə/",
+  "phoneticUk": "/ˈkæmərə/",
+  "meaning": "n. 照相机",
+  "example": "He took a photo with his camera.",
+  "exampleCn": "他用相机拍了张照片。",
+  "emoji": "📷",
+  "mnemonic": ""
+ },
+ {
+  "word": "kitchen",
+  "phoneticUs": "/ˈkɪtʃɪn/",
+  "phoneticUk": "/ˈkɪtʃɪn/",
+  "meaning": "n. 厨房",
+  "example": "Mom is cooking in the kitchen.",
+  "exampleCn": "妈妈在厨房做饭。",
+  "emoji": "🍽️",
+  "mnemonic": "kit(工具箱) + chen：放厨具的地方"
+ },
+ {
+  "word": "mountain",
+  "phoneticUs": "/ˈmaʊntn/",
+  "phoneticUk": "/ˈmaʊntɪn/",
+  "meaning": "n. 山",
+  "example": "We climbed the mountain last week.",
+  "exampleCn": "上周我们爬了那座山。",
+  "emoji": "⛰️",
+  "mnemonic": "mount(登) + ain"
+ },
+ {
+  "word": "island",
+  "phoneticUs": "/ˈaɪlənd/",
+  "phoneticUk": "/ˈaɪlənd/",
+  "meaning": "n. 岛",
+  "example": "They live on a small island.",
+  "exampleCn": "他们住在一座小岛上。",
+  "emoji": "🏝️",
+  "mnemonic": "is + land：是一块陆地（s 不发音）"
+ },
+ {
+  "word": "bridge",
+  "phoneticUs": "/brɪdʒ/",
+  "phoneticUk": "/brɪdʒ/",
+  "meaning": "n. 桥",
+  "example": "There is an old bridge over the river.",
+  "exampleCn": "河上有一座古桥。",
+  "emoji": "🌉",
+  "mnemonic": ""
+ },
+ {
+  "word": "guitar",
+  "phoneticUs": "/ɡɪˈtɑːr/",
+  "phoneticUk": "/ɡɪˈtɑː/",
+  "meaning": "n. 吉他",
+  "example": "She plays the guitar very well.",
+  "exampleCn": "她吉他弹得很好。",
+  "emoji": "🎸",
+  "mnemonic": ""
+ },
+ {
+  "word": "village",
+  "phoneticUs": "/ˈvɪlɪdʒ/",
+  "phoneticUk": "/ˈvɪlɪdʒ/",
+  "meaning": "n. 村庄",
+  "example": "My grandparents live in a village.",
+  "exampleCn": "我的祖父母住在村子里。",
+  "emoji": "🏘️",
+  "mnemonic": "villa(别墅) + ge"
+ },
+ {
+  "word": "medicine",
+  "phoneticUs": "/ˈmedɪsn/",
+  "phoneticUk": "/ˈmedsn/",
+  "meaning": "n. 药",
+  "example": "Take this medicine three times a day.",
+  "exampleCn": "这个药一天吃三次。",
+  "emoji": "💊",
+  "mnemonic": ""
+ },
+ {
+  "word": "exercise",
+  "phoneticUs": "/ˈeksərsaɪz/",
+  "phoneticUk": "/ˈeksəsaɪz/",
+  "meaning": "n./v. 锻炼；练习",
+  "example": "Regular exercise keeps you healthy.",
+  "exampleCn": "经常锻炼让你保持健康。",
+  "emoji": "🏃",
+  "mnemonic": ""
+ },
+ {
+  "word": "journey",
+  "phoneticUs": "/ˈdʒɜːrni/",
+  "phoneticUk": "/ˈdʒɜːni/",
+  "meaning": "n. 旅行；旅程",
+  "example": "The journey took three hours.",
+  "exampleCn": "这段旅程花了三个小时。",
+  "emoji": "🧳",
+  "mnemonic": "jour(法语：日) + ney：一天的行程"
+ },
+ {
+  "word": "pyramid",
+  "phoneticUs": "/ˈpɪrəmɪd/",
+  "phoneticUk": "/ˈpɪrəmɪd/",
+  "meaning": "n. 金字塔",
+  "example": "The pyramids are in Egypt.",
+  "exampleCn": "金字塔在埃及。",
+  "emoji": "🔺",
+  "mnemonic": ""
+ },
+ {
+  "word": "volunteer",
+  "phoneticUs": "/ˌvɑːlənˈtɪr/",
+  "phoneticUk": "/ˌvɒlənˈtɪə/",
+  "meaning": "n. 志愿者",
+  "example": "She works as a volunteer at the zoo.",
+  "exampleCn": "她在动物园当志愿者。",
+  "emoji": "🙋",
+  "mnemonic": "volunt(意愿) + eer(人)"
+ },
+ {
+  "word": "gift",
+  "phoneticUs": "/ɡɪft/",
+  "phoneticUk": "/ɡɪft/",
+  "meaning": "n. 礼物；天赋",
+  "example": "Thank you for the lovely gift.",
+  "exampleCn": "谢谢你可爱的礼物。",
+  "emoji": "🎁",
+  "mnemonic": ""
+ },
+ {
+  "word": "rocket",
+  "phoneticUs": "/ˈrɑːkɪt/",
+  "phoneticUk": "/ˈrɒkɪt/",
+  "meaning": "n. 火箭",
+  "example": "The rocket was sent into space.",
+  "exampleCn": "火箭被送入太空。",
+  "emoji": "🚀",
+  "mnemonic": "rock + et：像石头一样冲上天"
+ },
+ {
+  "word": "penguin",
+  "phoneticUs": "/ˈpeŋɡwɪn/",
+  "phoneticUk": "/ˈpeŋɡwɪn/",
+  "meaning": "n. 企鹅",
+  "example": "Penguins cannot fly but swim well.",
+  "exampleCn": "企鹅不会飞但很会游泳。",
+  "emoji": "🐧",
+  "mnemonic": ""
+ }
+]

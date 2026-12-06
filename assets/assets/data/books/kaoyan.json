@@ -1,0 +1,252 @@
+[
+ {
+  "word": "alleviate",
+  "phoneticUs": "/əˈliːvieɪt/",
+  "phoneticUk": "/əˈliːvieɪt/",
+  "meaning": "v. 减轻；缓解",
+  "example": "This drug alleviates pain.",
+  "exampleCn": "这种药能缓解疼痛。",
+  "emoji": "🌿",
+  "mnemonic": "al + lev(轻) + iate"
+ },
+ {
+  "word": "assumption",
+  "phoneticUs": "/əˈsʌmpʃn/",
+  "phoneticUk": "/əˈsʌmpʃn/",
+  "meaning": "n. 假定；设想",
+  "example": "Your assumption is wrong.",
+  "exampleCn": "你的假设是错的。",
+  "emoji": "💭",
+  "mnemonic": ""
+ },
+ {
+  "word": "cognitive",
+  "phoneticUs": "/ˈkɑːɡnətɪv/",
+  "phoneticUk": "/ˈkɒɡnətɪv/",
+  "meaning": "adj. 认知的",
+  "example": "Sleep improves cognitive function.",
+  "exampleCn": "睡眠能改善认知功能。",
+  "emoji": "🧠",
+  "mnemonic": "cogn(知道) + itive"
+ },
+ {
+  "word": "controversy",
+  "phoneticUs": "/ˈkɑːntrəvɜːrsi/",
+  "phoneticUk": "/ˈkɒntrəvɜːsi/",
+  "meaning": "n. 争论；争议",
+  "example": "The new law caused controversy.",
+  "exampleCn": "新法律引起了争议。",
+  "emoji": "⚔️",
+  "mnemonic": "contro(相反) + vers(转) + y"
+ },
+ {
+  "word": "deficit",
+  "phoneticUs": "/ˈdefɪsɪt/",
+  "phoneticUk": "/ˈdefɪsɪt/",
+  "meaning": "n. 赤字；不足",
+  "example": "The country has a trade deficit.",
+  "exampleCn": "这个国家存在贸易逆差。",
+  "emoji": "📊",
+  "mnemonic": "de + fic(做) + it：做得不够"
+ },
+ {
+  "word": "dilemma",
+  "phoneticUs": "/dɪˈlemə/",
+  "phoneticUk": "/dɪˈlemə/",
+  "meaning": "n. 困境；进退两难",
+  "example": "I'm in a dilemma about which job to take.",
+  "exampleCn": "我在选哪份工作上进退两难。",
+  "emoji": "🔀",
+  "mnemonic": "di(二) + lemma(假设)"
+ },
+ {
+  "word": "empirical",
+  "phoneticUs": "/ɪmˈpɪrɪkl/",
+  "phoneticUk": "/ɪmˈpɪrɪkl/",
+  "meaning": "adj. 以经验为依据的",
+  "example": "There is no empirical evidence for it.",
+  "exampleCn": "这没有实证依据。",
+  "emoji": "🧪",
+  "mnemonic": ""
+ },
+ {
+  "word": "facilitate",
+  "phoneticUs": "/fəˈsɪlɪteɪt/",
+  "phoneticUk": "/fəˈsɪlɪteɪt/",
+  "meaning": "v. 促进；使容易",
+  "example": "Technology facilitates communication.",
+  "exampleCn": "科技使交流更便利。",
+  "emoji": "🛤️",
+  "mnemonic": "facil(容易) + itate"
+ },
+ {
+  "word": "hypothesis",
+  "phoneticUs": "/haɪˈpɑːθəsɪs/",
+  "phoneticUk": "/haɪˈpɒθəsɪs/",
+  "meaning": "n. 假说",
+  "example": "Scientists tested the hypothesis.",
+  "exampleCn": "科学家们检验了这一假说。",
+  "emoji": "📐",
+  "mnemonic": "hypo(下) + thesis(论点)"
+ },
+ {
+  "word": "implication",
+  "phoneticUs": "/ˌɪmplɪˈkeɪʃn/",
+  "phoneticUk": "/ˌɪmplɪˈkeɪʃn/",
+  "meaning": "n. 含义；影响",
+  "example": "Consider the implications of your decision.",
+  "exampleCn": "考虑一下你决定的影响。",
+  "emoji": "🔗",
+  "mnemonic": "im(进) + plic(折叠) + ation：折在里面的意思"
+ },
+ {
+  "word": "incentive",
+  "phoneticUs": "/ɪnˈsentɪv/",
+  "phoneticUk": "/ɪnˈsentɪv/",
+  "meaning": "n. 激励；动机",
+  "example": "Bonuses are an incentive to work harder.",
+  "exampleCn": "奖金激励人们更努力工作。",
+  "emoji": "🥕",
+  "mnemonic": ""
+ },
+ {
+  "word": "legitimate",
+  "phoneticUs": "/lɪˈdʒɪtɪmət/",
+  "phoneticUk": "/lɪˈdʒɪtɪmət/",
+  "meaning": "adj. 合法的；正当的",
+  "example": "That's a legitimate question.",
+  "exampleCn": "那是一个合理的问题。",
+  "emoji": "📜",
+  "mnemonic": "legi(法) + timate"
+ },
+ {
+  "word": "manipulate",
+  "phoneticUs": "/məˈnɪpjuleɪt/",
+  "phoneticUk": "/məˈnɪpjuleɪt/",
+  "meaning": "v. 操纵；控制",
+  "example": "Don't let others manipulate you.",
+  "exampleCn": "别让别人操纵你。",
+  "emoji": "🎭",
+  "mnemonic": "mani(手) + pul + ate"
+ },
+ {
+  "word": "paradox",
+  "phoneticUs": "/ˈpærədɑːks/",
+  "phoneticUk": "/ˈpærədɒks/",
+  "meaning": "n. 悖论；矛盾的人或事",
+  "example": "It's a paradox that more choice makes us less happy.",
+  "exampleCn": "选择越多越不快乐，这是个悖论。",
+  "emoji": "♾️",
+  "mnemonic": "para(反) + dox(观点)"
+ },
+ {
+  "word": "prevalent",
+  "phoneticUs": "/ˈprevələnt/",
+  "phoneticUk": "/ˈprevələnt/",
+  "meaning": "adj. 流行的；普遍的",
+  "example": "This disease is prevalent in winter.",
+  "exampleCn": "这种病在冬季很普遍。",
+  "emoji": "📈",
+  "mnemonic": "pre + val(力量) + ent"
+ },
+ {
+  "word": "reinforce",
+  "phoneticUs": "/ˌriːɪnˈfɔːrs/",
+  "phoneticUk": "/ˌriːɪnˈfɔːs/",
+  "meaning": "v. 加强；巩固",
+  "example": "Review reinforces memory.",
+  "exampleCn": "复习能巩固记忆。",
+  "emoji": "🧱",
+  "mnemonic": "re + in + force(力量)"
+ },
+ {
+  "word": "sustainable",
+  "phoneticUs": "/səˈsteɪnəbl/",
+  "phoneticUk": "/səˈsteɪnəbl/",
+  "meaning": "adj. 可持续的",
+  "example": "We need sustainable development.",
+  "exampleCn": "我们需要可持续发展。",
+  "emoji": "♻️",
+  "mnemonic": "sustain(维持) + able"
+ },
+ {
+  "word": "thrive",
+  "phoneticUs": "/θraɪv/",
+  "phoneticUk": "/θraɪv/",
+  "meaning": "v. 茁壮成长；兴旺",
+  "example": "Small businesses thrive here.",
+  "exampleCn": "小企业在这里蓬勃发展。",
+  "emoji": "🌱",
+  "mnemonic": ""
+ },
+ {
+  "word": "undermine",
+  "phoneticUs": "/ˌʌndərˈmaɪn/",
+  "phoneticUk": "/ˌʌndəˈmaɪn/",
+  "meaning": "v. 逐渐削弱；暗中破坏",
+  "example": "Lack of sleep undermines your health.",
+  "exampleCn": "缺觉会损害健康。",
+  "emoji": "⛏️",
+  "mnemonic": "under(在下面) + mine(挖)"
+ },
+ {
+  "word": "vigorous",
+  "phoneticUs": "/ˈvɪɡərəs/",
+  "phoneticUk": "/ˈvɪɡərəs/",
+  "meaning": "adj. 精力充沛的；强有力的",
+  "example": "Do vigorous exercise three times a week.",
+  "exampleCn": "每周做三次剧烈运动。",
+  "emoji": "🏋️",
+  "mnemonic": "vigor(活力) + ous"
+ },
+ {
+  "word": "witness",
+  "phoneticUs": "/ˈwɪtnəs/",
+  "phoneticUk": "/ˈwɪtnəs/",
+  "meaning": "v. 目击 n. 证人",
+  "example": "She witnessed the accident.",
+  "exampleCn": "她目睹了这场事故。",
+  "emoji": "👀",
+  "mnemonic": "wit(知道) + ness"
+ },
+ {
+  "word": "inherent",
+  "phoneticUs": "/ɪnˈhɪrənt/",
+  "phoneticUk": "/ɪnˈhɪərənt/",
+  "meaning": "adj. 固有的；内在的",
+  "example": "There are risks inherent in any sport.",
+  "exampleCn": "任何运动都有固有的风险。",
+  "emoji": "🧬",
+  "mnemonic": "in + her(粘) + ent：粘在里面的"
+ },
+ {
+  "word": "discrepancy",
+  "phoneticUs": "/dɪˈskrepənsi/",
+  "phoneticUk": "/dɪˈskrepənsi/",
+  "meaning": "n. 差异；不一致",
+  "example": "There is a discrepancy between the two reports.",
+  "exampleCn": "两份报告之间有出入。",
+  "emoji": "↔️",
+  "mnemonic": ""
+ },
+ {
+  "word": "coincide",
+  "phoneticUs": "/ˌkoʊɪnˈsaɪd/",
+  "phoneticUk": "/ˌkəʊɪnˈsaɪd/",
+  "meaning": "v. 同时发生；相符",
+  "example": "My birthday coincides with the holiday.",
+  "exampleCn": "我的生日恰逢假日。",
+  "emoji": "🎯",
+  "mnemonic": "co(共同) + incide(落下)"
+ },
+ {
+  "word": "profound",
+  "phoneticUs": "/prəˈfaʊnd/",
+  "phoneticUk": "/prəˈfaʊnd/",
+  "meaning": "adj. 深刻的；深远的",
+  "example": "The book had a profound effect on me.",
+  "exampleCn": "这本书对我影响深远。",
+  "emoji": "🕳️",
+  "mnemonic": "pro + found(底)：深到底"
+ }
+]

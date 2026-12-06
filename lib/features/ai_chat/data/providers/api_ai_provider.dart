@@ -31,6 +31,9 @@ class ApiAIProvider implements AIProvider {
   final OpenAICompatibleClient _client;
 
   @override
+  int get historyLimit => 20;
+
+  @override
   String get name {
     final host = Uri.tryParse(config.normalizedBaseUrl)?.host ?? '';
     final preset = ApiPreset.all.where((p) => Uri.tryParse(p.baseUrl)?.host == host).firstOrNull;

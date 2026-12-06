@@ -74,6 +74,8 @@ class SyncEngine {
                 remoteUpdatedAt: r.updatedAt,
                 keptLocal: keepLocal,
                 at: DateTime.now().toUtc(),
+                discarded: keepLocal ? r.data : SyncMeta.stripped(local),
+                discardedDeleted: keepLocal ? r.isDeleted : lm.isDeleted,
               ));
             }
             if (keepLocal) continue; // 保留本地，稍后推送覆盖云端
@@ -128,6 +130,32 @@ class SyncEngine {
       pushed += batch.length;
     }
     return pushed;
+  }
+
+  /// 手动处理冲突：[merge] 为 true 时合并（生词本单词取并集），否则改用被覆盖的那一版。
+  /// 结果作为一次新的本地修改写入，下次同步时推送到云端。
+  Future<void> resolveConflict(SyncConflict c, {bool merge = false}) async {
+    final box = boxes[c.entity];
+    final discarded = c.discarded;
+    if (box == null || discarded == null) return;
+    final current = box.get(c.key);
+    final currentMap = current is Map ? current : const {};
+    Map<String, dynamic> data;
+    var deleted = c.discardedDeleted;
+    if (merge && c.canMerge) {
+      final seen = <String>{};
+      final words = <dynamic>[];
+      for (final w in [...((currentMap['words'] as List?) ?? const []), ...((discarded['words'] as List?) ?? const [])]) {
+        final id = w is Map ? '${w['word']}'.toLowerCase() : '$w';
+        if (seen.add(id)) words.add(w);
+      }
+      data = {...SyncMeta.stripped(currentMap), ...{if (currentMap.isEmpty) ...discarded}, 'words': words};
+      deleted = false;
+    } else {
+      data = Map<String, dynamic>.from(discarded);
+    }
+    final meta = SyncMeta.fromJson(currentMap).touch(deleted: deleted);
+    await box.put(c.key, {...data, ...meta.toJson()});
   }
 
   /// 切换账号 / 退出登录时可调用：清除该账号的拉取游标，下次登录全量拉取。

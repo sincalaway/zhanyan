@@ -11,6 +11,7 @@ import '../../core/widgets/common.dart';
 import 'package:go_router/go_router.dart';
 import '../auth/auth_providers.dart';
 import '../speech_evaluation/speech_providers.dart';
+import 'backup_actions.dart';
 
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
@@ -157,6 +158,18 @@ class SettingsPage extends ConsumerWidget {
             Card(
               child: Column(
                 children: [
+                  ListTile(
+                    leading: const Icon(Icons.upload_file_rounded),
+                    title: const Text('导出数据'),
+                    subtitle: const Text('学习进度、生词本、打卡、测评与对话记录导出为 JSON 文件'),
+                    onTap: () => exportBackup(context, ref),
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.download_rounded),
+                    title: const Text('导入数据'),
+                    subtitle: const Text('从 JSON 备份合并（同一条数据保留较新的版本）'),
+                    onTap: () => importBackup(context, ref),
+                  ),
                   ListTile(
                     leading: const Icon(Icons.delete_forever_rounded, color: Colors.red),
                     title: const Text('清空学习记录'),

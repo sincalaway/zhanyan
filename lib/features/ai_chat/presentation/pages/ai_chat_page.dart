@@ -1,6 +1,4 @@
-/// AI 对话页（第二阶段基础版）：自由对话 + 流式打字效果 + 实时纠错卡片。
-///
-/// 场景选择、语音输入、对话总结、历史回顾在第三阶段补充。
+/// AI 场景对话页：流式打字效果、实时纠错卡片、语音输入、结束后生成学习总结（可一键加入生词本）。
 library;
 
 import 'package:flutter/material.dart';
@@ -8,7 +6,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/providers.dart';
+import '../../../../core/models/word.dart';
+import '../../../../core/models/word_book.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../speech_evaluation/data/speech_recognizer.dart';
+import '../../../speech_evaluation/speech_providers.dart';
 import '../../ai_providers.dart';
 import '../../data/models/chat_message.dart';
 import '../../data/providers/ai_provider.dart';
@@ -24,9 +26,11 @@ class AiChatPage extends ConsumerStatefulWidget {
 class _AiChatPageState extends ConsumerState<AiChatPage> {
   final _input = TextEditingController();
   final _scroll = ScrollController();
+  bool _listening = false;
 
   @override
   void dispose() {
+    if (_listening) ref.read(speechRecognizerProvider).cancel();
     _input.dispose();
     _scroll.dispose();
     super.dispose();
@@ -37,6 +41,41 @@ class _AiChatPageState extends ConsumerState<AiChatPage> {
     if (t.trim().isEmpty) return;
     _input.clear();
     ref.read(aiChatControllerProvider.notifier).send(t);
+  }
+
+  /// 语音输入：识别结果实时填入输入框，说完自动停止，用户确认后再发送。
+  Future<void> _toggleMic() async {
+    final rec = ref.read(speechRecognizerProvider);
+    if (_listening) {
+      await rec.stop();
+      return;
+    }
+    setState(() => _listening = true);
+    try {
+      await rec.ensureReady();
+      final text = await rec.recognize(
+        localeId: 'en_US',
+        onDevice: false,
+        listenFor: const Duration(seconds: 30),
+        onPartial: (p) => _input.text = p,
+      );
+      if (text.isNotEmpty) _input.text = text;
+    } on RecognitionException catch (e) {
+      final msg = switch (e.type) {
+        RecognitionErrorType.permissionDenied || RecognitionErrorType.permissionPermanentlyDenied => '需要麦克风权限才能语音输入',
+        RecognitionErrorType.notAvailable => '当前设备或浏览器不支持语音识别',
+        RecognitionErrorType.noMatch => '没有听清，请再说一次',
+        RecognitionErrorType.network => '语音识别需要网络',
+        _ => '语音识别出错了，请用键盘输入',
+      };
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('语音识别不可用，请用键盘输入')));
+      }
+    } finally {
+      if (mounted) setState(() => _listening = false);
+    }
   }
 
   void _scrollToEnd() {
@@ -59,14 +98,16 @@ class _AiChatPageState extends ConsumerState<AiChatPage> {
     return Scaffold(
       appBar: AppBar(
         title: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('AI 对话陪练'),
+          Text('${chat.scenario.emoji} ${chat.scenario.title}'),
           Text(providerName, style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.outline)),
         ]),
         actions: [
-          IconButton(
-            tooltip: '新对话',
-            icon: const Icon(Icons.add_comment_outlined),
-            onPressed: chat.messages.length <= 1 ? null : ref.read(aiChatControllerProvider.notifier).reset,
+          TextButton.icon(
+            onPressed: chat.userTurns == 0 || chat.streaming || chat.summaryState == SummaryState.loading
+                ? null
+                : ref.read(aiChatControllerProvider.notifier).summarize,
+            icon: const Icon(Icons.flag_outlined, size: 18),
+            label: Text(chat.summary == null ? '结束并总结' : '重新总结'),
           ),
           IconButton(
             tooltip: 'AI 模型配置',
@@ -76,7 +117,7 @@ class _AiChatPageState extends ConsumerState<AiChatPage> {
         ],
       ),
       body: Column(children: [
-        if (!config.hasApiKey)
+        if (!config.ready)
           MaterialBanner(
             content: const Text('还没有配置 AI 模型。填好接口地址和 API Key 后就能开始对话（DeepSeek、通义千问、智谱等都可以）。'),
             leading: const Icon(Icons.info_outline),
@@ -86,9 +127,15 @@ class _AiChatPageState extends ConsumerState<AiChatPage> {
           child: ListView.builder(
             controller: _scroll,
             padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
-            itemCount: chat.messages.length + (chat.error != null ? 1 : 0),
+            itemCount: chat.messages.length + 2,
             itemBuilder: (context, i) {
+              if (i == chat.messages.length + 1) return _SummarySection(state: chat);
               if (i == chat.messages.length) {
+                if (chat.error == null) {
+                  return chat.userTurns == 0 && chat.scenario.tips.isNotEmpty
+                      ? _Tips(tips: chat.scenario.tips, onTap: (t) => _input.text = t)
+                      : const SizedBox.shrink();
+                }
                 return _ErrorTile(
                   error: chat.error!,
                   onRetry: ref.read(aiChatControllerProvider.notifier).retry,
@@ -114,14 +161,20 @@ class _AiChatPageState extends ConsumerState<AiChatPage> {
                   textInputAction: TextInputAction.send,
                   onSubmitted: (_) => _send(),
                   decoration: InputDecoration(
-                    hintText: '用英语说点什么…（中文也可以）',
+                    hintText: _listening ? '正在听…说完点 ■ 结束' : '用英语说点什么…（中文也可以）',
                     filled: true,
                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: BorderSide.none),
                     contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                   ),
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 4),
+              IconButton(
+                tooltip: _listening ? '停止' : '语音输入',
+                onPressed: chat.streaming ? null : _toggleMic,
+                icon: Icon(_listening ? Icons.stop_circle_rounded : Icons.mic_none_rounded,
+                    color: _listening ? Colors.red : null),
+              ),
               chat.streaming
                   ? IconButton.filledTonal(
                       tooltip: '停止生成',
@@ -287,4 +340,121 @@ class _TypingDotsState extends State<_TypingDots> with SingleTickerProviderState
             ),
         ]),
       );
+}
+
+class _Tips extends StatelessWidget {
+  const _Tips({required this.tips, required this.onTap});
+  final List<String> tips;
+  final ValueChanged<String> onTap;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('可以试着用：', style: Theme.of(context).textTheme.bodySmall),
+          const SizedBox(height: 4),
+          Wrap(spacing: 6, runSpacing: 6, children: [
+            for (final t in tips) ActionChip(label: Text(t), onPressed: () => onTap(t)),
+          ]),
+        ]),
+      );
+}
+
+/// 对话总结：总体评价、得分、做得好的地方、错误回顾、推荐词汇（可加入生词本）。
+class _SummarySection extends ConsumerWidget {
+  const _SummarySection({required this.state});
+  final ChatState state;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    switch (state.summaryState) {
+      case SummaryState.none:
+        return const SizedBox.shrink();
+      case SummaryState.loading:
+        return const Padding(
+          padding: EdgeInsets.all(20),
+          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)),
+            SizedBox(width: 10),
+            Text('正在生成学习总结…'),
+          ]),
+        );
+      case SummaryState.failed:
+        return Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(children: [
+            Icon(Icons.error_outline, color: theme.colorScheme.error),
+            const SizedBox(width: 8),
+            Expanded(child: Text(state.summaryError ?? '总结生成失败')),
+            TextButton(onPressed: ref.read(aiChatControllerProvider.notifier).summarize, child: const Text('重试')),
+          ]),
+        );
+      case SummaryState.done:
+        break;
+    }
+    final s = state.summary!;
+    final books = ref.read(booksProvider.notifier);
+    return Card(
+      margin: const EdgeInsets.only(top: 16, bottom: 8),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            const Text('📝 学习总结', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+            const Spacer(),
+            if (s.score != null)
+              Text('${s.score}', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: AppColors.primary)),
+            if (s.score != null) const Text(' 分'),
+          ]),
+          const SizedBox(height: 8),
+          Text(s.overall, style: const TextStyle(height: 1.5)),
+          if (s.strengths.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            const Text('👍 做得好', style: TextStyle(fontWeight: FontWeight.w700)),
+            for (final t in s.strengths) Text('· $t', style: const TextStyle(height: 1.5)),
+          ],
+          if (s.mistakes.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            const Text('✏️ 错误回顾', style: TextStyle(fontWeight: FontWeight.w700)),
+            for (final m in s.mistakes)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text.rich(TextSpan(children: [
+                  TextSpan(
+                      text: m.wrong,
+                      style: const TextStyle(decoration: TextDecoration.lineThrough, color: AppColors.danger)),
+                  const TextSpan(text: '  →  '),
+                  TextSpan(text: m.right, style: const TextStyle(color: AppColors.success, fontWeight: FontWeight.w600)),
+                  if (m.why.isNotEmpty) TextSpan(text: '\n${m.why}', style: theme.textTheme.bodySmall),
+                ])),
+              ),
+          ],
+          if (s.words.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Row(children: [
+              const Text('📌 推荐词汇', style: TextStyle(fontWeight: FontWeight.w700)),
+              const Spacer(),
+              TextButton.icon(
+                icon: const Icon(Icons.bookmark_add_outlined, size: 18),
+                label: const Text('全部加入生词本'),
+                onPressed: () {
+                  final lookup = ref.read(wordLookupProvider);
+                  books.addWords(WordBook.favoritesId, [
+                    for (final w in s.words) lookup(w.word) ?? Word(word: w.word, meaning: w.meaning),
+                  ]);
+                  ScaffoldMessenger.of(context)
+                      .showSnackBar(SnackBar(content: Text('已加入生词本：${s.words.length} 个')));
+                },
+              ),
+            ]),
+            Wrap(spacing: 6, runSpacing: 6, children: [
+              for (final w in s.words)
+                Chip(label: Text('${w.word}  ${w.meaning}'), visualDensity: VisualDensity.compact),
+            ]),
+          ],
+        ]),
+      ),
+    );
+  }
 }

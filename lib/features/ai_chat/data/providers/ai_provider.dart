@@ -1,9 +1,9 @@
 /// AI 推理后端统一抽象。
 ///
 /// 三种实现：
-/// - `ApiAIProvider`：云端 OpenAI 兼容接口（第二阶段完成）；
-/// - `OllamaAIProvider`：本地 Ollama（第三阶段）；
-/// - `LlamaCppAIProvider`：本地 llama.cpp / llama-server（第三阶段）。
+/// - `ApiAIProvider`：云端 OpenAI 兼容接口；
+/// - `OllamaAIProvider`：本地 Ollama；
+/// - `LlamaCppAIProvider`：本地 llama.cpp / llama-server。
 ///
 /// 通过 Riverpod 的 `aiProviderProvider` 管理当前后端，修改配置即可热切换。
 library;
@@ -22,6 +22,9 @@ abstract class AIProvider {
 
   /// 用于界面显示的后端名称（例如「DeepSeek · deepseek-chat」）。
   String get name;
+
+  /// 每次请求最多携带的历史消息条数（本地小模型上下文短，需要更少）。
+  int get historyLimit => 20;
 }
 
 enum AIErrorType {

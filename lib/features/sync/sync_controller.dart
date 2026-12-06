@@ -192,6 +192,17 @@ class SyncController extends Notifier<SyncState> {
     if (s.autoSync && state.pending > 0) unawaited(_autoSync());
   }
 
+  /// 手动处理一条冲突：改用另一版本，或（生词本）合并两版。
+  Future<void> resolveConflict(SyncConflict c, {bool merge = false}) async {
+    final engine = _engine;
+    if (engine == null) return;
+    await engine.resolveConflict(c, merge: merge);
+    final rest = state.conflicts.where((x) => !identical(x, c)).toList();
+    await _meta.put(_conflictsKey, rest.map((x) => x.toJson()).toList());
+    _reloadLocalState();
+    state = state.copyWith(conflicts: rest, pending: engine.pendingCount(_userId));
+  }
+
   Future<void> clearConflicts() async {
     await _meta.delete(_conflictsKey);
     state = state.copyWith(conflicts: const []);

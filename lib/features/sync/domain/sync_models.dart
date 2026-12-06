@@ -55,7 +55,8 @@ class RemoteRecord {
   final DateTime? serverUpdatedAt;
 }
 
-/// 同步冲突：两端都在上次同步后改过同一条记录。默认「updated_at 最新者为准」。
+/// 同步冲突：两端都在上次同步后改过同一条记录。默认「updated_at 最新者为准」，
+/// 同时保留被覆盖的那一版（[discarded]），用户可在同步页改用它或合并。
 class SyncConflict {
   const SyncConflict({
     required this.entity,
@@ -64,6 +65,8 @@ class SyncConflict {
     required this.remoteUpdatedAt,
     required this.keptLocal,
     required this.at,
+    this.discarded,
+    this.discardedDeleted = false,
   });
 
   final SyncEntity entity;
@@ -73,6 +76,13 @@ class SyncConflict {
   final bool keptLocal;
   final DateTime at;
 
+  /// 被覆盖的那一版业务数据（不含同步字段）。
+  final Map<String, dynamic>? discarded;
+  final bool discardedDeleted;
+
+  /// 只有生词本 / 词书支持「合并」（单词取并集）。
+  bool get canMerge => entity == SyncEntity.notebook && discarded != null && !discardedDeleted;
+
   Map<String, dynamic> toJson() => {
         'entity': entity.remoteName,
         'key': key,
@@ -80,6 +90,8 @@ class SyncConflict {
         'remote': remoteUpdatedAt.toIso8601String(),
         'keptLocal': keptLocal,
         'at': at.toIso8601String(),
+        'discarded': discarded,
+        'discardedDeleted': discardedDeleted,
       };
 
   static SyncConflict? fromJson(Map<dynamic, dynamic> j) {
@@ -92,6 +104,8 @@ class SyncConflict {
       remoteUpdatedAt: DateTime.parse('${j['remote']}'),
       keptLocal: j['keptLocal'] == true,
       at: DateTime.parse('${j['at']}'),
+      discarded: j['discarded'] is Map ? Map<String, dynamic>.from(j['discarded'] as Map) : null,
+      discardedDeleted: j['discardedDeleted'] == true,
     );
   }
 }

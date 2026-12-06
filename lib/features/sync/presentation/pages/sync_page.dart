@@ -109,7 +109,7 @@ class SyncPage extends ConsumerWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   ListTile(
                     title: Text('冲突记录（${s.conflicts.length}）', style: const TextStyle(fontWeight: FontWeight.w700)),
-                    subtitle: const Text('已按「最后修改为准」自动处理'),
+                    subtitle: const Text('已按「最后修改为准」自动处理，可改用另一版本'),
                     trailing: TextButton(onPressed: ctrl.clearConflicts, child: const Text('清空')),
                   ),
                   for (final c in s.conflicts.take(20))
@@ -118,6 +118,19 @@ class SyncPage extends ConsumerWidget {
                       leading: Icon(c.keptLocal ? Icons.phone_android_rounded : Icons.cloud_download_outlined, size: 20),
                       title: Text('${c.entity.label} · ${c.key}', maxLines: 1, overflow: TextOverflow.ellipsis),
                       subtitle: Text(c.keptLocal ? '保留了本机版本' : '采用了云端版本'),
+                      trailing: c.discarded == null
+                          ? null
+                          : PopupMenuButton<bool>(
+                              tooltip: '处理',
+                              onSelected: (merge) => ctrl.resolveConflict(c, merge: merge),
+                              itemBuilder: (_) => [
+                                PopupMenuItem(
+                                  value: false,
+                                  child: Text(c.keptLocal ? '改用云端版本' : '改用本机版本'),
+                                ),
+                                if (c.canMerge) const PopupMenuItem(value: true, child: Text('合并两版单词')),
+                              ],
+                            ),
                     ),
                 ]),
               ),

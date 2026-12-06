@@ -7,7 +7,9 @@ library;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/ai_chat/presentation/pages/ai_chat_home_page.dart';
 import '../../features/ai_chat/presentation/pages/ai_chat_page.dart';
+import '../../features/ai_chat/presentation/pages/chat_history_page.dart';
 import '../../features/ai_chat/presentation/pages/ai_settings_page.dart';
 import '../../features/auth/presentation/pages/account_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
@@ -120,7 +122,11 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/ai-chat',
       parentNavigatorKey: rootNavigatorKey,
-      builder: (_, __) => const AiChatPage(),
+      builder: (_, __) => const AiChatHomePage(),
+      routes: [
+        GoRoute(path: 'session', parentNavigatorKey: rootNavigatorKey, builder: (_, __) => const AiChatPage()),
+        GoRoute(path: 'history', parentNavigatorKey: rootNavigatorKey, builder: (_, __) => const ChatHistoryPage()),
+      ],
     ),
     GoRoute(
       path: '/ai-settings',

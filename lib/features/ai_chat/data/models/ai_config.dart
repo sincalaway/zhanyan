@@ -10,8 +10,85 @@ enum AIBackend {
   final String label;
   final String description;
 
-  /// 第二阶段只实现了云端 API；本地后端在第三阶段接入。
-  bool get available => this == api;
+  bool get available => true;
+}
+
+/// 本地 Ollama 配置。
+class OllamaConfig {
+  const OllamaConfig({this.baseUrl = 'http://localhost:11434', this.model = 'qwen2.5:7b', this.temperature = 0.7});
+  final String baseUrl;
+  final String model;
+  final double temperature;
+
+  String get normalizedBaseUrl => _trimSlash(baseUrl);
+
+  OllamaConfig copyWith({String? baseUrl, String? model, double? temperature}) => OllamaConfig(
+      baseUrl: baseUrl ?? this.baseUrl, model: model ?? this.model, temperature: temperature ?? this.temperature);
+  Map<String, dynamic> toJson() => {'baseUrl': baseUrl, 'model': model, 'temperature': temperature};
+  factory OllamaConfig.fromJson(Map<dynamic, dynamic> j) => OllamaConfig(
+        baseUrl: (j['baseUrl'] ?? 'http://localhost:11434') as String,
+        model: (j['model'] ?? 'qwen2.5:7b') as String,
+        temperature: ((j['temperature'] ?? 0.7) as num).toDouble(),
+      );
+}
+
+/// 本地 llama.cpp（llama-server）配置。
+///
+/// 模型文件与上下文长度在启动 llama-server 时指定（`-m model.gguf -c 4096`），
+/// 这里记录的 [contextLength] 用于限制发送的历史长度，[maxTokens] 控制单次回复长度。
+class LlamaCppConfig {
+  const LlamaCppConfig({
+    this.baseUrl = 'http://localhost:8080',
+    this.modelPath = '',
+    this.contextLength = 4096,
+    this.maxTokens = 512,
+    this.temperature = 0.7,
+  });
+  final String baseUrl;
+
+  /// GGUF 模型文件路径（仅用于展示与启动命令提示）。
+  final String modelPath;
+  final int contextLength;
+  final int maxTokens;
+  final double temperature;
+
+  String get normalizedBaseUrl => _trimSlash(baseUrl);
+
+  /// 推荐的启动命令。
+  String get launchCommand =>
+      'llama-server -m ${modelPath.isEmpty ? 'model.gguf' : modelPath} -c $contextLength --host 0.0.0.0 --port ${Uri.tryParse(normalizedBaseUrl)?.port ?? 8080}';
+
+  LlamaCppConfig copyWith({String? baseUrl, String? modelPath, int? contextLength, int? maxTokens, double? temperature}) =>
+      LlamaCppConfig(
+        baseUrl: baseUrl ?? this.baseUrl,
+        modelPath: modelPath ?? this.modelPath,
+        contextLength: contextLength ?? this.contextLength,
+        maxTokens: maxTokens ?? this.maxTokens,
+        temperature: temperature ?? this.temperature,
+      );
+  Map<String, dynamic> toJson() => {
+        'baseUrl': baseUrl,
+        'modelPath': modelPath,
+        'contextLength': contextLength,
+        'maxTokens': maxTokens,
+        'temperature': temperature,
+      };
+  factory LlamaCppConfig.fromJson(Map<dynamic, dynamic> j) => LlamaCppConfig(
+        baseUrl: (j['baseUrl'] ?? 'http://localhost:8080') as String,
+        modelPath: (j['modelPath'] ?? '') as String,
+        contextLength: ((j['contextLength'] ?? 4096) as num).toInt(),
+        maxTokens: ((j['maxTokens'] ?? 512) as num).toInt(),
+        temperature: ((j['temperature'] ?? 0.7) as num).toDouble(),
+      );
+}
+
+String _trimSlash(String url) {
+  var u = url.trim();
+  while (u.endsWith('/')) {
+    u = u.substring(0, u.length - 1);
+  }
+  if (u.endsWith('/v1')) u = u.substring(0, u.length - 3);
+  return u;
 }
 
 /// 云端 API 常用服务商预设（均为 OpenAI 兼容接口）。
@@ -73,25 +150,48 @@ class ApiConfig {
 }
 
 class AIConfig {
-  const AIConfig({this.backend = AIBackend.api, this.api = const ApiConfig(), this.hasApiKey = false});
+  const AIConfig({
+    this.backend = AIBackend.api,
+    this.api = const ApiConfig(),
+    this.ollama = const OllamaConfig(),
+    this.llamaCpp = const LlamaCppConfig(),
+    this.hasApiKey = false,
+  });
 
   final AIBackend backend;
   final ApiConfig api;
+  final OllamaConfig ollama;
+  final LlamaCppConfig llamaCpp;
 
   /// 安全存储中是否已保存 API Key（Key 本身不放进内存状态）。
   final bool hasApiKey;
 
-  AIConfig copyWith({AIBackend? backend, ApiConfig? api, bool? hasApiKey}) => AIConfig(
+  AIConfig copyWith({
+    AIBackend? backend,
+    ApiConfig? api,
+    OllamaConfig? ollama,
+    LlamaCppConfig? llamaCpp,
+    bool? hasApiKey,
+  }) =>
+      AIConfig(
         backend: backend ?? this.backend,
         api: api ?? this.api,
+        ollama: ollama ?? this.ollama,
+        llamaCpp: llamaCpp ?? this.llamaCpp,
         hasApiKey: hasApiKey ?? this.hasApiKey,
       );
 
-  Map<String, dynamic> toJson() => {'backend': backend.name, 'api': api.toJson()};
+  /// 当前后端是否已具备对话所需配置（云端需要 Key，本地只需地址）。
+  bool get ready => backend != AIBackend.api || hasApiKey;
+
+  Map<String, dynamic> toJson() =>
+      {'backend': backend.name, 'api': api.toJson(), 'ollama': ollama.toJson(), 'llamaCpp': llamaCpp.toJson()};
 
   factory AIConfig.fromJson(Map<dynamic, dynamic> j, {bool hasApiKey = false}) => AIConfig(
         backend: AIBackend.values.firstWhere((b) => b.name == j['backend'], orElse: () => AIBackend.api),
         api: j['api'] is Map ? ApiConfig.fromJson(j['api'] as Map) : const ApiConfig(),
+        ollama: j['ollama'] is Map ? OllamaConfig.fromJson(j['ollama'] as Map) : const OllamaConfig(),
+        llamaCpp: j['llamaCpp'] is Map ? LlamaCppConfig.fromJson(j['llamaCpp'] as Map) : const LlamaCppConfig(),
         hasApiKey: hasApiKey,
       );
 }

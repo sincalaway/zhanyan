@@ -8,7 +8,7 @@ import '../../../../core/widgets/common.dart';
 import '../../ai_providers.dart';
 import '../../data/models/ai_config.dart';
 import '../../data/providers/ai_provider.dart';
-import '../../data/providers/api_ai_provider.dart';
+import '../../data/providers/ollama_ai_provider.dart';
 
 enum _ConnState { unknown, testing, ok, failed }
 
@@ -25,6 +25,16 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
   late final _model = TextEditingController(text: _cfg.api.model);
   final _key = TextEditingController();
   late double _temperature = _cfg.api.temperature;
+  // Ollama
+  late final _ollamaUrl = TextEditingController(text: _cfg.ollama.baseUrl);
+  late final _ollamaModel = TextEditingController(text: _cfg.ollama.model);
+  List<String> _ollamaModels = const [];
+  bool _loadingModels = false;
+  // llama.cpp
+  late final _llamaUrl = TextEditingController(text: _cfg.llamaCpp.baseUrl);
+  late final _llamaPath = TextEditingController(text: _cfg.llamaCpp.modelPath);
+  late int _llamaCtx = _cfg.llamaCpp.contextLength;
+  late int _llamaMaxTokens = _cfg.llamaCpp.maxTokens;
   bool _keyEdited = false;
   bool _obscure = true;
   _ConnState _conn = _ConnState.unknown;
@@ -35,6 +45,10 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
     _baseUrl.dispose();
     _model.dispose();
     _key.dispose();
+    _ollamaUrl.dispose();
+    _ollamaModel.dispose();
+    _llamaUrl.dispose();
+    _llamaPath.dispose();
     super.dispose();
   }
 
@@ -44,10 +58,42 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
         temperature: _temperature,
       );
 
+  OllamaConfig get _formOllama =>
+      _cfg.ollama.copyWith(baseUrl: _ollamaUrl.text.trim(), model: _ollamaModel.text.trim(), temperature: _temperature);
+
+  LlamaCppConfig get _formLlama => _cfg.llamaCpp.copyWith(
+        baseUrl: _llamaUrl.text.trim(),
+        modelPath: _llamaPath.text.trim(),
+        contextLength: _llamaCtx,
+        maxTokens: _llamaMaxTokens,
+        temperature: _temperature,
+      );
+
+  AIConfig get _formConfig =>
+      _cfg.copyWith(api: _formApi, ollama: _formOllama, llamaCpp: _formLlama);
+
+  Future<void> _fetchOllamaModels() async {
+    setState(() => _loadingModels = true);
+    try {
+      final models = await OllamaAIProvider(config: _formOllama).listModels();
+      if (!mounted) return;
+      setState(() => _ollamaModels = models);
+      if (models.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('还没有模型，先运行 ollama pull qwen2.5:7b')));
+      }
+    } on AIException catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+    } finally {
+      if (mounted) setState(() => _loadingModels = false);
+    }
+  }
+
   Future<void> _save({bool silent = false}) async {
     await ref.read(aiConfigProvider.notifier).save(
           backend: _cfg.backend,
           api: _formApi,
+          ollama: _formOllama,
+          llamaCpp: _formLlama,
           apiKey: _key.text,
           updateKey: _keyEdited,
         );
@@ -64,7 +110,7 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
       _connMsg = null;
     });
     final key = _keyEdited ? _key.text.trim() : ref.read(aiConfigProvider.notifier).apiKey;
-    final provider = ApiAIProvider(config: _formApi, apiKey: key);
+    final provider = buildAIProvider(_formConfig, key);
     try {
       await provider.checkConnection();
       await _save(silent: true);
@@ -90,6 +136,112 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
     });
   }
 
+  List<Widget> _ollamaForm(ThemeData theme) => [
+        Text('本地 Ollama', style: theme.textTheme.titleSmall),
+        const SizedBox(height: 4),
+        Text('电脑上安装 Ollama 后运行 `ollama pull qwen2.5:7b`。手机连电脑时，地址填电脑的局域网 IP，并以 OLLAMA_HOST=0.0.0.0 启动；网页版还需 OLLAMA_ORIGINS=*。',
+            style: theme.textTheme.bodySmall),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _ollamaUrl,
+          keyboardType: TextInputType.url,
+          decoration: const InputDecoration(labelText: '服务地址', hintText: 'http://localhost:11434'),
+          onChanged: (_) => setState(() => _conn = _ConnState.unknown),
+        ),
+        const SizedBox(height: 12),
+        Row(children: [
+          Expanded(
+            child: TextField(
+              controller: _ollamaModel,
+              decoration: const InputDecoration(labelText: '模型', hintText: 'qwen2.5:7b'),
+              onChanged: (_) => setState(() => _conn = _ConnState.unknown),
+            ),
+          ),
+          const SizedBox(width: 8),
+          OutlinedButton(
+            onPressed: _loadingModels ? null : _fetchOllamaModels,
+            child: _loadingModels
+                ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                : const Text('获取模型'),
+          ),
+        ]),
+        if (_ollamaModels.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Wrap(spacing: 6, runSpacing: 6, children: [
+            for (final m in _ollamaModels)
+              ChoiceChip(
+                label: Text(m),
+                selected: _ollamaModel.text == m,
+                onSelected: (_) => setState(() {
+                  _ollamaModel.text = m;
+                  _conn = _ConnState.unknown;
+                }),
+              ),
+          ]),
+        ],
+      ];
+
+  List<Widget> _llamaForm(ThemeData theme) => [
+        Text('本地 llama.cpp', style: theme.textTheme.titleSmall),
+        const SizedBox(height: 4),
+        Text('先在电脑上启动 llama-server（命令见下方），模型文件与上下文长度在启动时指定。', style: theme.textTheme.bodySmall),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _llamaUrl,
+          keyboardType: TextInputType.url,
+          decoration: const InputDecoration(labelText: '服务地址', hintText: 'http://localhost:8080'),
+          onChanged: (_) => setState(() => _conn = _ConnState.unknown),
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _llamaPath,
+          decoration: const InputDecoration(labelText: '模型文件路径（GGUF）', hintText: '~/models/qwen2.5-3b-instruct-q4_k_m.gguf'),
+          onChanged: (_) => setState(() {}),
+        ),
+        const SizedBox(height: 12),
+        Row(children: [
+          const SizedBox(width: 96, child: Text('上下文长度')),
+          Expanded(
+            child: SegmentedButton<int>(
+              showSelectedIcon: false,
+              segments: const [
+                ButtonSegment(value: 2048, label: Text('2K')),
+                ButtonSegment(value: 4096, label: Text('4K')),
+                ButtonSegment(value: 8192, label: Text('8K')),
+              ],
+              selected: {_llamaCtx},
+              onSelectionChanged: (v) => setState(() => _llamaCtx = v.first),
+            ),
+          ),
+        ]),
+        const SizedBox(height: 8),
+        Row(children: [
+          const SizedBox(width: 96, child: Text('单次回复上限')),
+          Expanded(
+            child: Slider(
+              value: _llamaMaxTokens.toDouble(),
+              min: 128,
+              max: 1024,
+              divisions: 7,
+              label: '$_llamaMaxTokens',
+              onChanged: (v) => setState(() => _llamaMaxTokens = v.round()),
+            ),
+          ),
+          SizedBox(width: 40, child: Text('$_llamaMaxTokens')),
+        ]),
+        const SizedBox(height: 8),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: theme.colorScheme.surfaceContainerHighest,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: SelectableText(_formLlama.launchCommand,
+              style: const TextStyle(fontFamily: 'monospace', fontSize: 12)),
+        ),
+      ];
+
   @override
   Widget build(BuildContext context) {
     final saved = ref.watch(aiConfigProvider);
@@ -110,7 +262,12 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
               child: RadioGroup<AIBackend>(
                 groupValue: _cfg.backend,
                 onChanged: (v) {
-                  if (v != null && v.available) setState(() => _cfg = _cfg.copyWith(backend: v));
+                  if (v != null) {
+                    setState(() {
+                      _cfg = _cfg.copyWith(backend: v);
+                      _conn = _ConnState.unknown;
+                    });
+                  }
                 },
                 child: Column(children: [
                   for (final b in AIBackend.values)
@@ -118,12 +275,15 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                       value: b,
                       enabled: b.available,
                       title: Text(b.label),
-                      subtitle: Text(b.available ? b.description : '${b.description}（第三阶段接入）'),
+                      subtitle: Text(b.description),
                     ),
                 ]),
               ),
             ),
             const SizedBox(height: 16),
+            if (_cfg.backend == AIBackend.ollama) ..._ollamaForm(theme),
+            if (_cfg.backend == AIBackend.llamaCpp) ..._llamaForm(theme),
+            if (_cfg.backend == AIBackend.api) ...[
             Text('云端 API（OpenAI 兼容）', style: theme.textTheme.titleSmall),
             const SizedBox(height: 8),
             Wrap(spacing: 8, runSpacing: 4, children: [
@@ -178,6 +338,7 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
               decoration: const InputDecoration(labelText: '模型名称', hintText: 'deepseek-chat'),
               onChanged: (_) => setState(() => _conn = _ConnState.unknown),
             ),
+            ],
             const SizedBox(height: 16),
             Row(children: [
               const Text('Temperature'),

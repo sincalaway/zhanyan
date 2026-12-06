@@ -34,7 +34,10 @@ jobs:
         run: flutter pub get
 
       - name: 测试
-        run: flutter test test/core_logic_test.dart test/sync_test.dart test/ai_chat_test.dart test/phase3_test.dart
+        run: flutter test test/core_logic_test.dart test/sync_test.dart test/ai_chat_test.dart test/phase3_test.dart test/cloud_config_test.dart
+
+      - name: 安装 Android SDK 37
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" > /dev/null || true
 
       - name: 构建 APK
         env:

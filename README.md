@@ -57,7 +57,7 @@ https://sincalaway.github.io/zhanyan/ （由 `tool/deploy_web.sh` 构建发布�
 APK 由 GitHub Actions（`.github/workflows/android.yml`）在云端构建：
 - 推送 `v*` 标签（如 `git tag v1.1.0 && git push origin v1.1.0`）自动构建并发布到 Releases；
 - 也可在 Actions 页手动运行，产物在该次运行的 Artifacts 里；
-- 在仓库 Settings → Secrets 配置 `SUPABASE_URL`、`SUPABASE_ANON_KEY`（可选 `AUTH_REDIRECT_URL`）后，APK 会启用账号与云同步；
+- 在仓库 Settings → Secrets 配置 `SUPABASE_URL`、`SUPABASE_ANON_KEY`（可选 `AUTH_REDIRECT_URL`）后，APK 会内置云服务配置；不配也行，装好后在「设置 → 云服务配置」里填写即可；
 - 当前使用调试签名，仅供自用；上架需在 `android/app/build.gradle.kts` 配置正式签名。
 
 ## 离线词典与发音
@@ -74,6 +74,7 @@ APK 由 GitHub Actions（`.github/workflows/android.yml`）在云端构建：
 3. Authentication › URL Configuration 中把 Site URL 设为 Web 版地址（邮件确认链接会跳回这里）；
 4. 复制 `env/example.json` 为 `env/dev.json`，填入 Project URL 和 anon key（该文件已加入 .gitignore，**不要提交密钥**）；
 5. 运行：`flutter run --dart-define-from-file=env/dev.json`（打包同理）。
+6. 或者不改打包参数，直接在 App「设置 → 云服务配置」填写 URL 与 anon key：保存在本机、立即重连，优先于打包时的值，不随备份导出；切换项目会重置同步游标。
 
 不配置时 App 以本地模式运行，学习数据保存在本机。
 

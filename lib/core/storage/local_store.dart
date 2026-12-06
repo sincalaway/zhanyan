@@ -67,7 +67,7 @@ class LocalStore {
   }
 
   /// meta 中属于同步引擎的键（清空学习数据时保留）。
-  static const syncMetaKeys = ['sync_cursor', 'sync_settings', 'sync_last', 'sync_conflicts'];
+  static const syncMetaKeys = ['sync_cursor', 'sync_settings', 'sync_last', 'sync_conflicts', 'cloud_config'];
 
   static Future<void> tombstoneAll(Box box) async {
     final now = DateTime.now().toUtc();

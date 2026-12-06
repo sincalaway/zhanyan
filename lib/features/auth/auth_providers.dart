@@ -5,12 +5,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 
 import '../../core/config/app_config.dart';
+import '../../core/services/cloud_config_service.dart';
 import 'data/auth_repository.dart';
 import 'domain/app_user.dart';
 
 /// 已配置 Supabase 时用 Supabase，否则本地模式（main.dart 中负责 Supabase.initialize）。
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
-  if (AppConfig.cloudEnabled) return SupabaseAuthRepository(Supabase.instance.client);
+  ref.watch(cloudConfigVersionProvider);
+  if (AppConfig.cloudEnabled && CloudConfigService.ready) return SupabaseAuthRepository(Supabase.instance.client);
   return const UnconfiguredAuthRepository();
 });
 

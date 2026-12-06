@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.zhanyan.zhanyan"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37 // permission_handler_android 需要 ≥ 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

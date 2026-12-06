@@ -18,6 +18,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 
 import '../../core/config/app_config.dart';
 import '../../core/providers.dart';
+import '../../core/services/cloud_config_service.dart';
 import '../auth/auth_providers.dart';
 import '../speech_evaluation/speech_providers.dart';
 import 'data/sync_engine.dart';
@@ -26,7 +27,8 @@ import 'domain/sync_models.dart';
 
 /// 云端实现（未配置 Supabase 时为 null）。测试中可 override 为假实现。
 final syncRemoteProvider = Provider<SyncRemote?>((ref) {
-  if (!AppConfig.cloudEnabled) return null;
+  ref.watch(cloudConfigVersionProvider);
+  if (!AppConfig.cloudEnabled || !CloudConfigService.ready) return null;
   return SupabaseSyncRemote(Supabase.instance.client);
 });
 
@@ -135,7 +137,7 @@ class SyncController extends Notifier<SyncState> {
   Future<String?> syncNow({bool manual = true}) async {
     final engine = _engine;
     final userId = _userId;
-    if (engine == null) return '云端服务未配置';
+    if (engine == null) return '云端服务未配置（设置 → 云服务配置）';
     if (userId == null) return '请先登录';
     if (_running) return null;
 

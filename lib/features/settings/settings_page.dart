@@ -4,7 +4,9 @@ library;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/config/app_config.dart';
 import '../../core/models/accent.dart';
+import '../../core/services/cloud_config_service.dart';
 import '../../core/providers.dart';
 import '../../core/services/reminder_service.dart';
 import '../../core/widgets/common.dart';
@@ -18,6 +20,7 @@ class SettingsPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(cloudConfigVersionProvider); // 云服务配置变更后刷新副标题
     final s = ref.watch(settingsProvider);
     final n = ref.read(settingsProvider.notifier);
     final theme = Theme.of(context);
@@ -121,6 +124,15 @@ class SettingsPage extends ConsumerWidget {
                   subtitle: Text(ref.watch(currentUserProvider)?.email ?? '未登录'),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => context.push(ref.read(currentUserProvider) == null ? '/login' : '/account'),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.dns_outlined),
+                  title: const Text('云服务配置'),
+                  subtitle: Text(AppConfig.hasOverride
+                      ? 'App 内配置'
+                      : (AppConfig.cloudEnabled ? '安装包内置' : '未配置 · 本地模式')),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push('/cloud-config'),
                 ),
                 ListTile(
                   leading: const Icon(Icons.cloud_sync_outlined),

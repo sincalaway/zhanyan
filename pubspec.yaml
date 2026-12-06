@@ -1,7 +1,7 @@
 name: zhanyan
 description: "斩言 · 图背单词 + 自然拼读 + 无限口语测评 + 分级阅读，完全免费、无广告的英语学习 App。"
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ^3.6.0

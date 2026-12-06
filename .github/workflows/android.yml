@@ -1,0 +1,70 @@
+# 在 GitHub 云端构建 Android APK。
+# - 推送 v* 标签：构建并发布到 Releases（可直接下载安装）
+# - 手动运行（Actions → Build Android APK → Run workflow）：构建并上传为 Artifact
+# 可选仓库 Secrets：SUPABASE_URL、SUPABASE_ANON_KEY、AUTH_REDIRECT_URL（不填则为本地模式，云同步不可用）
+name: Build Android APK
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.2'
+          channel: stable
+          cache: true
+
+      - name: 依赖
+        run: flutter pub get
+
+      - name: 测试
+        run: flutter test test/core_logic_test.dart test/sync_test.dart test/ai_chat_test.dart test/phase3_test.dart
+
+      - name: 构建 APK
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          AUTH_REDIRECT_URL: ${{ secrets.AUTH_REDIRECT_URL }}
+        run: |
+          DEFINES="--dart-define=SUPABASE_URL=$SUPABASE_URL --dart-define=SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY --dart-define=AUTH_REDIRECT_URL=$AUTH_REDIRECT_URL"
+          flutter build apk --release $DEFINES
+          flutter build apk --release --split-per-abi $DEFINES
+          mkdir -p dist
+          V="${GITHUB_REF_NAME#v}"
+          [ "$GITHUB_REF_TYPE" = "tag" ] || V="dev-${GITHUB_SHA::7}"
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/zhanyan-$V-universal.apk"
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "dist/zhanyan-$V-arm64-v8a.apk"
+          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk "dist/zhanyan-$V-armeabi-v7a.apk"
+          ls -lh dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zhanyan-apk
+          path: dist/*.apk
+
+      - name: 发布到 Releases
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.apk
+          body: |
+            斩言 Android 安装包。
+            - 大多数手机下载 **arm64-v8a**；不确定就下 **universal**（体积大一些，所有设备通用）。
+            - 安装时如提示「未知来源」，在系统设置里允许浏览器 / 文件管理器安装应用即可。
+            - 本版本使用调试签名，仅供自用测试；上架应用商店需换成正式签名。

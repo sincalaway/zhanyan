@@ -50,6 +50,16 @@ flutter run            # 连接 Android / iOS 设备或模拟器
 
 https://sincalaway.github.io/zhanyan/ （由 `tool/deploy_web.sh` 构建发布到 gh-pages）
 
+## Android 安装包
+
+到 [Releases](https://github.com/sincalaway/zhanyan/releases) 下载最新 APK：大多数手机选 `arm64-v8a`，不确定就选 `universal`。
+
+APK 由 GitHub Actions（`.github/workflows/android.yml`）在云端构建：
+- 推送 `v*` 标签（如 `git tag v1.1.0 && git push origin v1.1.0`）自动构建并发布到 Releases；
+- 也可在 Actions 页手动运行，产物在该次运行的 Artifacts 里；
+- 在仓库 Settings → Secrets 配置 `SUPABASE_URL`、`SUPABASE_ANON_KEY`（可选 `AUTH_REDIRECT_URL`）后，APK 会启用账号与云同步；
+- 当前使用调试签名，仅供自用；上架需在 `android/app/build.gradle.kts` 配置正式签名。
+
 ## 离线词典与发音
 
 - 查词页 / 阅读点词使用离线词典 `assets/data/dict.tsv`：约 2.7 万词 + 2.7 万词形映射（built → build），

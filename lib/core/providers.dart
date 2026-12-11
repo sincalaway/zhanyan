@@ -11,6 +11,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hive/hive.dart';
 
 import 'models/accent.dart';
 import 'models/app_settings.dart';
@@ -53,7 +54,8 @@ final resolveWordProvider = Provider<Future<({Word? word, DictEntry? entry})> Fu
   };
 });
 
-final srsEngineProvider = Provider<SrsEngine>((ref) => const SrsEngine());
+final srsEngineProvider = Provider<SrsEngine>(
+    (ref) => SrsEngine(desiredRetention: ref.watch(settingsProvider.select((s) => s.desiredRetention))));
 final phonicsProvider = Provider<PhonicsService>((ref) => const PhonicsService());
 
 // ───────────────────────── 设置 ─────────────────────────
@@ -224,9 +226,10 @@ final wordLookupProvider = Provider<Word? Function(String id)>((ref) {
 class ProgressNotifier extends Notifier<Map<String, UserProgress>> {
   @override
   Map<String, UserProgress> build() {
-    final box = ref.read(localStoreProvider).progress;
+    final store = ref.read(localStoreProvider);
+    migrateProgressToFsrs(store.progress, store.meta);
     return {
-      for (final v in box.values.whereType<Map>())
+      for (final v in store.progress.values.whereType<Map>())
         if (v['is_deleted'] != true) (v['wordId'] as String): UserProgress.fromJson(v),
     };
   }
@@ -263,6 +266,29 @@ class ProgressNotifier extends Notifier<Map<String, UserProgress>> {
 
   void clearAll() => state = {};
 }
+
+/// 把旧版（九档艾宾浩斯）进度一次性写成带 FSRS 卡片的格式。
+///
+/// 换算是确定性的（见 `legacyCard`），不刷新 updated_at：本机与其它设备各自迁移得到同样的结果，
+/// 不会因此产生同步冲突。可重入：已有 `fsrs` 字段的记录跳过，中途中断下次继续。
+/// 返回本次迁移的条数。
+int migrateProgressToFsrs(Box progress, Box meta) {
+  if (meta.get(kFsrsMigratedKey) == true) return 0;
+  var n = 0;
+  for (final key in progress.keys.toList()) {
+    final v = progress.get(key);
+    if (v is! Map || v['fsrs'] is Map) continue;
+    progress.put(key, UserProgress.fromJson(v).toJson());
+    n++;
+  }
+  meta.put(kFsrsMigratedKey, true);
+  return n;
+}
+
+const kFsrsMigratedKey = 'fsrs_migrated_v1';
+
+/// 复习预测：今天（含逾期）起 7 天每天到期的单词数。
+final reviewForecastProvider = Provider<List<int>>((ref) => reviewForecast(ref.watch(progressProvider).values));
 
 final progressProvider =
     NotifierProvider<ProgressNotifier, Map<String, UserProgress>>(ProgressNotifier.new);

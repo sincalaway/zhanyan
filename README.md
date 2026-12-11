@@ -58,7 +58,9 @@ APK 由 GitHub Actions（`.github/workflows/android.yml`）在云端构建：
 - 推送 `v*` 标签（如 `git tag v1.1.0 && git push origin v1.1.0`）自动构建并发布到 Releases；
 - 也可在 Actions 页手动运行，产物在该次运行的 Artifacts 里；
 - 在仓库 Settings → Secrets 配置 `SUPABASE_URL`、`SUPABASE_ANON_KEY`（可选 `AUTH_REDIRECT_URL`）后，APK 会内置云服务配置；不配也行，装好后在「设置 → 云服务配置」里填写即可；
-- 当前使用调试签名，仅供自用；上架需在 `android/app/build.gradle.kts` 配置正式签名。
+- 从 v1.2.0 起使用固定的 release 签名，新版可直接覆盖安装。证书 SHA-256：`02:B4:57:F3:94:F8:58:55:20:EB:14:96:FA:4F:18:53:9D:44:31:C7:97:FF:CC:52:04:3D:B5:DD:42:68:2F:BF`（有效期至 2056 年）。
+- 签名密钥不在仓库里：CI 从 Secrets `ANDROID_KEYSTORE_BASE64` / `ANDROID_KEYSTORE_PASSWORD` / `ANDROID_KEY_ALIAS` / `ANDROID_KEY_PASSWORD` 还原到 `android/key.properties` + `android/release.jks`（均已 gitignore）；本地没有 `key.properties` 时自动退回 debug 签名。
+- 旧版（v1.1.x 及之前，debug 签名）升级到 v1.2.0 需卸载一次：先在「设置 → 导出数据」保存 JSON，装新版后「导入数据」。
 
 ## 离线词典与发音
 
@@ -138,8 +140,10 @@ App 里选「llama.cpp」，填地址、模型路径（用于展示）与上下�
 - **真人发音**：有网时播放有道真人发音，离线自动回退系统 TTS；美音 / 英音一键切换。
 
 ### 2. 科学记忆系统
-- 基于**艾宾浩斯遗忘曲线**的 9 级间隔：5 分钟 → 1 → 2 → 4 → 7 → 15 → 30 → 60 → 120 天（见 `core/services/srs_engine.dart`）。
-- 答对升级、答错回退 2 级并记遗忘次数；天级复习统一安排在当天凌晨 4 点到期。
+- 复习排期使用 **FSRS**（官方 Dart 包 `fsrs`，见 `core/services/srs_engine.dart`）：每个词一张卡片（stability / difficulty / due），随进度存入 Hive 并参与云同步；作答映射 Again（答错）/ Hard（慢）/ Good / Easy（3 秒内答对）；「设置 → 目标记忆保持率」默认 90%。
+- 旧版九档艾宾浩斯进度在启动时一次性、确定性地换算为 FSRS 卡片：保留原到期时间（不会突然一批到期），按原排定间隔推 stability、按遗忘次数和错题率推 difficulty；可重入，不刷新 updated_at，多设备各自迁移结果一致。
+- 统计页「复习预测」显示今天起 7 天每天到期的单词数。
+- 天级复习统一对齐到到期日当地凌晨 4 点；fsrs 内部一律用 UTC，展示时转本地。
 - **今日计划** = 当前词书未学新词（按每日目标）+ 所有到期复习词，首页实时刷新。
 - 单词状态：**新词 / 学习中 / 熟悉 / 掌握**；词书内可按状态筛选。
 - 可视化：本周打卡条、月度打卡日历、连续 / 最长连续天数、掌握率、近 14 天学习量柱状图。
@@ -216,7 +220,7 @@ lib/
 ├── core/                         # 公共层（无业务页面）
 │   ├── models/                   # Word / WordBook / UserProgress / ReviewPlan / DailyRecord / Article / AppSettings
 │   ├── services/
-│   │   ├── srs_engine.dart       # ★ 艾宾浩斯间隔复习算法（纯函数，可单测）
+│   │   ├── srs_engine.dart       # ★ FSRS 复习排期 + 旧进度迁移（纯函数，可单测）
 │   │   ├── phonics_service.dart  # ★ 自然拼读音节拆分 + 规则标注
 │   │   ├── audio_service.dart    # 真人发音 / TTS / 顺序朗读
 │   │   └── reminder_service.dart # 学习提醒接口（默认空实现）
@@ -287,7 +291,7 @@ test/                             # 单元测试 + 端到端冒烟测试 + 截�
 2. **系统学习提醒**：实现 `ReminderService`（`flutter_local_notifications` + `timezone`）每日定时推送，UI 已就绪。
 3. **完整词库**：用同样的 JSON 结构导入完整考纲词表（数千至上万词），配合按需加载与索引；配图可接入插画 CDN（`Word.imageUrl`）。
 4. **云端同步**：已完成增量同步与冲突处理；后续可加实时订阅（Supabase Realtime）、AI 对话历史上云。
-5. **更强的记忆算法**：`SrsEngine` 为纯函数，可替换为 SM-2 / FSRS，并用个人作答数据拟合遗忘曲线。
+5. **个性化记忆参数**：已切换到 FSRS，下一步可用个人复习记录优化 FSRS 参数。
 6. **AI 能力**：AI 对话陪练已完成；后续可做 AI 生成例句与联想记忆、按生词自动生成分级短文、作文批改，以及在手机上直接运行小模型（llama.cpp 移动端绑定）。
 7. **内容运营**：每日时文接入 RSS / 后台；名著扩展为整书阅读与进度书签。
 8. **更多学习形式**：词根词缀树、单词 PK、听力精听、错题本。

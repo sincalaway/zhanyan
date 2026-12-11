@@ -7,17 +7,19 @@
 ///  │ ② 检验：对本组每个词出一道题（模式轮换）│  看图选义 / 听音选义 / 拼写 / 例句填空 / 看义选图
 ///  │ ③ 答错：立即回看单词卡 → 题目排到队尾   │  直到答对为止
 ///  └───────────────────────────────────────┘
-///  全部答对 → 写入进度：一次答对 = stage 1（明天复习）；出过错 = stage 0（稍后复习）
+///  全部答对 → 写入 FSRS 进度：一次答对 = Good / Easy（快）/ Hard（慢）；出过错 = Again（稍后再复习）
 /// ```
 ///
 /// ## 复习（SessionType.review）
-/// 对所有到期单词直接出题：答对 → stage+1；首次答错 → 记遗忘（stage-2），
+/// 对所有到期单词直接出题：答对 → FSRS Good/Easy/Hard；首次答错 → Again（记遗忘），
 /// 回看单词卡并在本轮内重新练习直到答对（重练不再重复扣分）。
 ///
 /// 所有作答同时写入当日记录（正确率、学习量），驱动首页进度与统计页。
 library;
 
 import 'dart:math';
+
+import 'package:flutter/foundation.dart' show visibleForTesting;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -187,7 +189,11 @@ class LearnSession extends Notifier<LearnSessionState> {
   }
 
   /// 浏览完本组，开始检验。
+  /// 当前题目出现的时间（用于判断「很快答对」→ Easy）。
+  DateTime _stepStartedAt = DateTime.now();
+
   void startQuiz() {
+    _stepStartedAt = DateTime.now();
     final group = state.browseGroup.where((w) => !state.slashed.contains(w.id)).toList()
       ..shuffle(_random);
     state = state.copyWith(phase: SessionPhase.quiz, queue: group.map(_makeQuiz).toList());
@@ -195,6 +201,17 @@ class LearnSession extends Notifier<LearnSessionState> {
   }
 
   // ───────────── 检验阶段 ─────────────
+
+  /// 自动判分 → FSRS 评分：答错 / 新词本轮出过错 → Again（10 分钟后再见）；
+  /// 一次答对但犹豫很久（≥ 10 秒）→ Hard；一次答对 → Good；3 秒内答对 → Easy。
+  /// （复习词首次答错时已记 Again，之后重练答对不再重复记分。）
+  @visibleForTesting
+  static RecallResult recallFor({required bool wasMistaken, required Duration elapsed, required bool learning}) {
+    if (wasMistaken) return learning ? RecallResult.forgot : RecallResult.hard;
+    if (elapsed < const Duration(seconds: 3)) return RecallResult.easy;
+    if (elapsed >= const Duration(seconds: 10)) return RecallResult.hard;
+    return RecallResult.good;
+  }
 
   /// 提交当前题目的作答结果。
   void answer(bool isCorrect) {
@@ -206,13 +223,16 @@ class LearnSession extends Notifier<LearnSessionState> {
     records.addAnswer(correct: isCorrect);
 
     final rest = state.queue.sublist(1);
+    final elapsed = DateTime.now().difference(_stepStartedAt);
+    _stepStartedAt = DateTime.now();
     if (isCorrect) {
       final wasMistaken = state.mistaken.contains(w.id);
+      final rating = recallFor(wasMistaken: wasMistaken, elapsed: elapsed, learning: type == SessionType.learn);
       if (type == SessionType.learn) {
-        progress.learnNew(w.id, wasMistaken ? RecallResult.forgot : RecallResult.good);
+        progress.learnNew(w.id, rating);
         records.addNewLearned();
       } else if (!wasMistaken) {
-        progress.review(w.id, RecallResult.good);
+        progress.review(w.id, rating);
         records.addReviewed();
       }
       state = state.copyWith(

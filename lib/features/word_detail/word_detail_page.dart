@@ -35,7 +35,15 @@ class WordDetailPage extends ConsumerWidget {
           if (p == null)
             const Text('还没有学过这个词')
           else ...[
-            Text(p.slashed ? '已斩 ✂️ 不再安排复习' : '记忆阶段 ${p.stage} · 下次复习 ${_fmt(p.nextReviewAt)}'),
+            Text(p.slashed ? '已斩 ✂️ 不再安排复习' : '下次复习 ${_fmt(p.nextReviewAt)}'),
+            if (!p.slashed && p.card.stability != null) ...[
+              const SizedBox(height: 4),
+              Text(
+                '记忆稳定性 ${p.card.stability!.toStringAsFixed(1)} 天 · 难度 ${(p.card.difficulty ?? 5).toStringAsFixed(1)} · '
+                '当前记忆概率 ${(ref.watch(srsEngineProvider).retrievability(p) * 100).round()}%',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
             const SizedBox(height: 4),
             Text('答对 ${p.correctCount} 次 · 答错 ${p.wrongCount} 次 · 遗忘 ${p.lapses} 次',
                 style: Theme.of(context).textTheme.bodySmall),

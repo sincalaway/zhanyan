@@ -17,6 +17,7 @@ class AppSettings {
     this.reminderMinute = 0,
     this.readingFontSize = 18,
     this.speechRate = 0.45,
+    this.desiredRetention = 0.9,
   });
 
   final Accent accent;
@@ -36,6 +37,9 @@ class AppSettings {
   /// TTS 语速（0~1）。
   final double speechRate;
 
+  /// FSRS 目标记忆保持率（0.70~0.97，默认 0.9）：越高复习越频繁。
+  final double desiredRetention;
+
   AppSettings copyWith({
     Accent? accent,
     int? dailyGoal,
@@ -47,6 +51,7 @@ class AppSettings {
     int? reminderMinute,
     double? readingFontSize,
     double? speechRate,
+    double? desiredRetention,
   }) =>
       AppSettings(
         accent: accent ?? this.accent,
@@ -59,6 +64,7 @@ class AppSettings {
         reminderMinute: reminderMinute ?? this.reminderMinute,
         readingFontSize: readingFontSize ?? this.readingFontSize,
         speechRate: speechRate ?? this.speechRate,
+        desiredRetention: desiredRetention ?? this.desiredRetention,
       );
 
   factory AppSettings.fromJson(Map<dynamic, dynamic> j) => AppSettings(
@@ -72,6 +78,7 @@ class AppSettings {
         reminderMinute: (j['reminderMinute'] ?? 0) as int,
         readingFontSize: ((j['readingFontSize'] ?? 18) as num).toDouble(),
         speechRate: ((j['speechRate'] ?? 0.45) as num).toDouble(),
+        desiredRetention: ((j['desiredRetention'] ?? 0.9) as num).toDouble().clamp(0.7, 0.97),
       );
 
   Map<String, dynamic> toJson() => {
@@ -85,5 +92,6 @@ class AppSettings {
         'reminderMinute': reminderMinute,
         'readingFontSize': readingFontSize,
         'speechRate': speechRate,
+        'desiredRetention': desiredRetention,
       };
 }

@@ -51,6 +51,23 @@ class SettingsPage extends ConsumerWidget {
                     ),
                   ),
                   ListTile(
+                    title: Text('目标记忆保持率 ${(s.desiredRetention * 100).round()}%'),
+                    subtitle: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Slider(
+                          min: 0.70,
+                          max: 0.97,
+                          divisions: 27,
+                          value: s.desiredRetention,
+                          label: '${(s.desiredRetention * 100).round()}%',
+                          onChanged: (v) => n.update((x) => x.copyWith(desiredRetention: v)),
+                        ),
+                        const Text('FSRS 复习排期：越高记得越牢，但每天复习更多；默认 90%'),
+                      ],
+                    ),
+                  ),
+                  ListTile(
                     title: const Text('朗读语速'),
                     subtitle: Slider(
                       min: 0.2,

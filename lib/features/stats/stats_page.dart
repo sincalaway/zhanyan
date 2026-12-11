@@ -48,6 +48,12 @@ class StatsPage extends ConsumerWidget {
     );
 
     final distribution = SectionCard(title: '单词状态分布', child: _StatusBar(count: s.statusCount));
+    final forecast = ref.watch(reviewForecastProvider);
+    final forecastCard = SectionCard(
+      title: '复习预测',
+      trailing: Text('今天到期 ${forecast.first}'),
+      child: _ForecastChart(counts: forecast),
+    );
     final chart = SectionCard(title: '近 14 天学习量', child: _BarChart(records: records));
     final calendar = SectionCard(title: '打卡日历', child: _MonthCalendar(checked: s.checkedDays));
     final wall = SectionCard(
@@ -108,7 +114,7 @@ class StatsPage extends ConsumerWidget {
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Expanded(child: Column(children: [overview, gap, distribution, gap, chart])),
                 gap,
-                Expanded(child: Column(children: [calendar, gap, wall])),
+                Expanded(child: Column(children: [forecastCard, gap, calendar, gap, wall])),
               ]),
             ],
           );
@@ -116,10 +122,64 @@ class StatsPage extends ConsumerWidget {
         return ContentConstraint(
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-            children: [overview, gap, distribution, gap, chart, gap, calendar, gap, wall],
+            children: [overview, gap, forecastCard, gap, distribution, gap, chart, gap, calendar, gap, wall],
           ),
         );
       }),
+    );
+  }
+}
+
+/// 未来 7 天每天到期的单词数（FSRS 排期）。
+class _ForecastChart extends StatelessWidget {
+  const _ForecastChart({required this.counts});
+  final List<int> counts;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final maxV = counts.fold<int>(1, (m, v) => v > m ? v : m);
+    const labels = ['今天', '明天', '后天'];
+    final now = DateTime.now();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          height: 110,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              for (var i = 0; i < counts.length; i++)
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Text('${counts[i]}', style: theme.textTheme.labelSmall),
+                        const SizedBox(height: 2),
+                        Container(
+                          height: 70 * counts[i] / maxV + 2,
+                          decoration: BoxDecoration(
+                            color: i == 0 ? AppColors.warm : theme.colorScheme.primary.withValues(alpha: 0.7),
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          i < labels.length ? labels[i] : '${now.add(Duration(days: i)).month}/${now.add(Duration(days: i)).day}',
+                          style: theme.textTheme.labelSmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text('按 FSRS 记忆模型排期，目标保持率可在设置中调整', style: theme.textTheme.bodySmall),
+      ],
     );
   }
 }

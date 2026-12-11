@@ -1,7 +1,7 @@
 /// 单词学习进度（每个单词一条）。
 ///
-/// 记忆阶段 [stage] 与艾宾浩斯复习间隔一一对应（见 `SrsEngine.intervals`）：
-/// stage 越高，下次复习间隔越长。单词状态 [status] 由 stage 推导：
+/// 复习排期由 FSRS 卡片 [card] 决定（见 `SrsEngine`）。[stage] 由卡片的 stability 推出
+/// （对应旧版九档间隔），用于展示状态并兼容旧版本数据。单词状态 [status] 由 stage 推导：
 ///
 /// | 状态     | 条件                          |
 /// |----------|-------------------------------|
@@ -11,6 +11,9 @@
 /// | 掌握     | stage ≥ 5，或被用户「斩」掉    |
 library;
 
+import 'package:fsrs/fsrs.dart' as fsrs;
+
+import '../services/srs_engine.dart' show legacyCard, cardFromJson, cardToJson;
 import 'sync_meta.dart';
 
 enum WordStatus {
@@ -34,15 +37,32 @@ class UserProgress {
     this.correctCount = 0,
     this.wrongCount = 0,
     this.lapses = 0,
+    fsrs.Card? card,
     SyncMeta? meta,
   })  : meta = meta ?? SyncMeta.now(),
         firstLearnedAt = firstLearnedAt ?? DateTime.now(),
         lastReviewedAt = lastReviewedAt ?? DateTime.now(),
-        nextReviewAt = nextReviewAt ?? DateTime.now();
+        nextReviewAt = nextReviewAt ?? DateTime.now() {
+    // 没有卡片（旧版数据）时按旧阶段确定性地换算一张
+    this.card = card ??
+        legacyCard(
+          stage: stage,
+          slashed: slashed,
+          firstLearnedAt: this.firstLearnedAt,
+          lastReviewedAt: this.lastReviewedAt,
+          nextReviewAt: this.nextReviewAt,
+          correctCount: correctCount,
+          wrongCount: wrongCount,
+          lapses: lapses,
+        );
+  }
+
+  /// FSRS 卡片状态（stability / difficulty / due / state …），随进度一起存储与同步。
+  late final fsrs.Card card;
 
   final String wordId;
 
-  /// 记忆阶段，0 表示刚接触，最高为 `SrsEngine.maxStage`。
+  /// 记忆阶段 0~8（由 FSRS stability 推出），0 表示刚接触。
   final int stage;
 
   /// 是否被「斩」（用户认为太简单，直接标记为掌握，不再安排复习）。
@@ -80,6 +100,7 @@ class UserProgress {
     int? correctCount,
     int? wrongCount,
     int? lapses,
+    fsrs.Card? card,
   }) =>
       UserProgress(
         wordId: wordId,
@@ -91,6 +112,7 @@ class UserProgress {
         correctCount: correctCount ?? this.correctCount,
         wrongCount: wrongCount ?? this.wrongCount,
         lapses: lapses ?? this.lapses,
+        card: card ?? this.card,
         meta: meta,
       );
 
@@ -110,6 +132,7 @@ class UserProgress {
         correctCount: correctCount,
         wrongCount: wrongCount,
         lapses: lapses,
+        card: card,
         meta: m,
       );
 
@@ -123,6 +146,7 @@ class UserProgress {
         correctCount: (j['correct'] ?? 0) as int,
         wrongCount: (j['wrong'] ?? 0) as int,
         lapses: (j['lapses'] ?? 0) as int,
+        card: j['fsrs'] is Map ? cardFromJson(j['fsrs'] as Map) : null,
         meta: SyncMeta.fromJson(j),
       );
 
@@ -136,6 +160,7 @@ class UserProgress {
         'correct': correctCount,
         'wrong': wrongCount,
         'lapses': lapses,
+        'fsrs': cardToJson(card),
         ...meta.toJson(),
       };
 }

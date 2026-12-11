@@ -7,40 +7,45 @@ import 'package:zhanyan/core/services/srs_engine.dart';
 import 'package:zhanyan/core/utils/date_utils.dart';
 
 void main() {
-  group('SrsEngine', () {
-    const srs = SrsEngine();
+  group('SrsEngine（FSRS）', () {
+    final srs = SrsEngine(enableFuzzing: false);
     final t0 = DateTime(2026, 1, 1, 10);
 
-    test('一次答对的新词进入 stage 1，明天复习', () {
+    test('一次答对的新词进入复习，几天后到期（对齐当地 4 点）', () {
       final p = srs.learnNew('apple', RecallResult.good, now: t0);
-      expect(p.stage, 1);
-      expect(p.status, WordStatus.learning);
-      expect(p.nextReviewAt, DateTime(2026, 1, 2, 4));
+      expect(p.card.state.name, 'review');
+      expect(p.nextReviewAt.hour, 4);
+      expect(p.nextReviewAt.isAfter(t0.add(const Duration(hours: 12))), isTrue);
       expect(p.isDue(t0), isFalse);
+      expect(p.status, WordStatus.learning);
     });
 
-    test('出错的新词进入 stage 0，5 分钟后复习', () {
+    test('出错的新词 10 分钟后再复习', () {
       final p = srs.learnNew('apple', RecallResult.forgot, now: t0);
       expect(p.stage, 0);
-      expect(p.nextReviewAt, t0.add(const Duration(minutes: 5)));
+      expect(p.nextReviewAt, t0.add(const Duration(minutes: 10)));
     });
 
-    test('连续答对逐级升阶，最终掌握', () {
+    test('按时复习答对，间隔越来越长，最终掌握', () {
       var p = srs.learnNew('apple', RecallResult.good, now: t0);
+      var lastGap = Duration.zero;
       for (var i = 0; i < 4; i++) {
-        p = srs.review(p, RecallResult.good, now: t0);
+        final t = p.nextReviewAt;
+        p = srs.review(p, RecallResult.good, now: t);
+        final gap = p.nextReviewAt.difference(t);
+        expect(gap > lastGap, isTrue);
+        lastGap = gap;
       }
-      expect(p.stage, 5);
       expect(p.status, WordStatus.mastered);
     });
 
-    test('答错回退两级并记遗忘', () {
+    test('复习答错记遗忘、稳定性下降', () {
       var p = srs.learnNew('apple', RecallResult.good, now: t0);
-      p = srs.review(p, RecallResult.good, now: t0);
-      p = srs.review(p, RecallResult.good, now: t0); // stage 3
-      p = srs.review(p, RecallResult.forgot, now: t0);
-      expect(p.stage, 1);
+      p = srs.review(p, RecallResult.good, now: p.nextReviewAt);
+      final before = p.card.stability!;
+      p = srs.review(p, RecallResult.forgot, now: p.nextReviewAt);
       expect(p.lapses, 1);
+      expect(p.card.stability! < before, isTrue);
     });
 
     test('斩：直接掌握且永不到期', () {

@@ -1,0 +1,343 @@
+[
+ {
+  "id": "g1",
+  "title": "My Cat Mimi",
+  "titleCn": "我的猫咪咪",
+  "category": "graded",
+  "level": "beginner",
+  "source": "斩言原创",
+  "emoji": "🐱",
+  "paragraphs": [
+   {
+    "en": "I have a little cat. Her name is Mimi. She is white and very soft.",
+    "cn": "我有一只小猫，她叫咪咪。她是白色的，非常柔软。"
+   },
+   {
+    "en": "Mimi likes to sleep in the sun. She also likes to play with a red ball.",
+    "cn": "咪咪喜欢在阳光下睡觉，也喜欢玩一个红色的球。"
+   },
+   {
+    "en": "Every morning, she sits by the window and watches the birds. I think she wants to be their friend.",
+    "cn": "每天早上，她坐在窗边看鸟。我想她是想和它们交朋友。"
+   }
+  ]
+ },
+ {
+  "id": "g2",
+  "title": "A Rainy Day",
+  "titleCn": "下雨天",
+  "category": "graded",
+  "level": "beginner",
+  "source": "斩言原创",
+  "emoji": "🌧️",
+  "paragraphs": [
+   {
+    "en": "It is raining today. I cannot go to the park, so I stay at home.",
+    "cn": "今天下雨了。我不能去公园，所以待在家里。"
+   },
+   {
+    "en": "I read a book about the sea and drink a cup of hot milk.",
+    "cn": "我读了一本关于大海的书，喝了一杯热牛奶。"
+   },
+   {
+    "en": "In the afternoon, the rain stops and I see a rainbow. It is so beautiful!",
+    "cn": "下午雨停了，我看到了一道彩虹，真美！"
+   }
+  ]
+ },
+ {
+  "id": "g3",
+  "title": "The Best Breakfast",
+  "titleCn": "最棒的早餐",
+  "category": "graded",
+  "level": "beginner",
+  "source": "斩言原创",
+  "emoji": "🍳",
+  "paragraphs": [
+   {
+    "en": "My mother gets up early every day. She makes breakfast for the family.",
+    "cn": "妈妈每天都起得很早，为全家做早餐。"
+   },
+   {
+    "en": "We have eggs, bread and fruit. My little brother always wants a banana.",
+    "cn": "我们吃鸡蛋、面包和水果。我弟弟总是想要一根香蕉。"
+   },
+   {
+    "en": "Breakfast gives us energy. It is the most important meal of the day.",
+    "cn": "早餐给我们能量，它是一天中最重要的一餐。"
+   }
+  ]
+ },
+ {
+  "id": "g4",
+  "title": "Why We Forget",
+  "titleCn": "我们为什么会遗忘",
+  "category": "graded",
+  "level": "intermediate",
+  "source": "斩言原创",
+  "emoji": "🧠",
+  "paragraphs": [
+   {
+    "en": "In the 1880s, a German scientist named Hermann Ebbinghaus studied how quickly people forget new information.",
+    "cn": "19 世纪 80 年代，德国科学家艾宾浩斯研究了人们遗忘新信息的速度。"
+   },
+   {
+    "en": "He found that we lose most of what we learn within the first day. This pattern is now called the forgetting curve.",
+    "cn": "他发现，我们学到的大部分内容在第一天内就会遗忘。这种规律如今被称为遗忘曲线。"
+   },
+   {
+    "en": "The good news is that each review makes the memory stronger and the curve flatter. That is why spaced review works so well.",
+    "cn": "好消息是，每一次复习都会让记忆更牢固，曲线更平缓。这就是间隔复习如此有效的原因。"
+   }
+  ]
+ },
+ {
+  "id": "g5",
+  "title": "The Secret Life of Bees",
+  "titleCn": "蜜蜂的秘密生活",
+  "category": "graded",
+  "level": "intermediate",
+  "source": "斩言原创",
+  "emoji": "🐝",
+  "paragraphs": [
+   {
+    "en": "A single bee colony can contain up to sixty thousand bees, and every one of them has a job.",
+    "cn": "一个蜂群可以有多达六万只蜜蜂，每一只都有自己的工作。"
+   },
+   {
+    "en": "Worker bees collect nectar, build wax cells and protect the hive, while the queen lays eggs.",
+    "cn": "工蜂采集花蜜、建造蜂巢、保卫蜂房，而蜂王负责产卵。"
+   },
+   {
+    "en": "Bees also pollinate many of the crops we eat. Without them, our supermarkets would look very different.",
+    "cn": "蜜蜂还为我们吃的许多农作物授粉。没有它们，超市会变得大不一样。"
+   }
+  ]
+ },
+ {
+  "id": "g6",
+  "title": "Learning a Language Online",
+  "titleCn": "在线学语言",
+  "category": "graded",
+  "level": "intermediate",
+  "source": "斩言原创",
+  "emoji": "📱",
+  "paragraphs": [
+   {
+    "en": "More and more people are learning languages with apps on their phones.",
+    "cn": "越来越多的人用手机应用学习语言。"
+   },
+   {
+    "en": "Short daily practice is more effective than one long lesson a week, because the brain needs regular review.",
+    "cn": "每天短时练习比每周上一次长课更有效，因为大脑需要规律的复习。"
+   },
+   {
+    "en": "However, apps work best when learners also speak with real people and read things they enjoy.",
+    "cn": "不过，学习者若同时与真人交流、阅读自己喜欢的内容，应用的效果才最好。"
+   }
+  ]
+ },
+ {
+  "id": "g7",
+  "title": "The Paradox of Choice",
+  "titleCn": "选择的悖论",
+  "category": "graded",
+  "level": "advanced",
+  "source": "斩言原创",
+  "emoji": "🔀",
+  "paragraphs": [
+   {
+    "en": "Conventional wisdom holds that more options lead to greater satisfaction, yet psychologists have found a surprising paradox.",
+    "cn": "传统观念认为，选择越多满意度越高，但心理学家发现了一个令人意外的悖论。"
+   },
+   {
+    "en": "When confronted with an overwhelming number of alternatives, people often experience anxiety, delay their decisions, or regret the choices they eventually make.",
+    "cn": "面对数量多到难以招架的选项时，人们常常感到焦虑、拖延决定，或对最终的选择感到后悔。"
+   },
+   {
+    "en": "Some researchers therefore argue that deliberately limiting our options can be a legitimate strategy for improving well-being.",
+    "cn": "因此一些研究者认为，有意限制自己的选择，可以成为提升幸福感的正当策略。"
+   }
+  ]
+ },
+ {
+  "id": "g8",
+  "title": "Cities and Climate",
+  "titleCn": "城市与气候",
+  "category": "graded",
+  "level": "advanced",
+  "source": "斩言原创",
+  "emoji": "🌆",
+  "paragraphs": [
+   {
+    "en": "Urbanization is one of the defining trends of our century: more than half of humanity now lives in cities.",
+    "cn": "城市化是本世纪最具标志性的趋势之一：如今超过一半的人类居住在城市。"
+   },
+   {
+    "en": "Dense cities can be remarkably efficient, since public transport and shared infrastructure reduce energy consumption per person.",
+    "cn": "高密度城市可能非常高效，因为公共交通和共享基础设施降低了人均能耗。"
+   },
+   {
+    "en": "Yet poorly planned growth undermines these benefits, producing traffic congestion, pollution and the so-called urban heat island effect.",
+    "cn": "然而缺乏规划的扩张会削弱这些优势，带来交通拥堵、污染以及所谓的城市热岛效应。"
+   }
+  ]
+ },
+ {
+  "id": "g9",
+  "title": "The Science of Sleep",
+  "titleCn": "睡眠的科学",
+  "category": "graded",
+  "level": "advanced",
+  "source": "斩言原创",
+  "emoji": "😴",
+  "paragraphs": [
+   {
+    "en": "Far from being a passive state, sleep is a period of intense neurological activity that is indispensable for cognitive function.",
+    "cn": "睡眠远非一种被动状态，而是神经活动十分活跃的时期，对认知功能不可或缺。"
+   },
+   {
+    "en": "During deep sleep, the brain consolidates memories, transferring them from short-term to long-term storage.",
+    "cn": "在深度睡眠中，大脑会巩固记忆，把它们从短期存储转入长期存储。"
+   },
+   {
+    "en": "Chronic sleep deprivation, by contrast, impairs attention and judgement and has been linked to a range of health problems.",
+    "cn": "相反，长期睡眠不足会损害注意力和判断力，并与一系列健康问题相关。"
+   }
+  ]
+ },
+ {
+  "id": "c1",
+  "title": "Pride and Prejudice (Chapter 1)",
+  "titleCn": "傲慢与偏见（第一章）",
+  "category": "classic",
+  "level": "advanced",
+  "source": "Jane Austen, 1813",
+  "emoji": "💍",
+  "paragraphs": [
+   {
+    "en": "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.",
+    "cn": "凡是有钱的单身汉，总想娶位太太，这已经成了一条举世公认的真理。"
+   },
+   {
+    "en": "However little known the feelings or views of such a man may be on his first entering a neighbourhood, this truth is so well fixed in the minds of the surrounding families, that he is considered the rightful property of some one or other of their daughters.",
+    "cn": "这样的单身汉，每逢新搬到一个地方，四邻八舍虽然完全不了解他的性情如何、见解如何，可是，既然这样的一条真理早已在人们心目中根深蒂固，因此人们总是把他看作自己某一个女儿理所应得的一笔财产。"
+   }
+  ]
+ },
+ {
+  "id": "c2",
+  "title": "Alice's Adventures in Wonderland (Chapter 1)",
+  "titleCn": "爱丽丝梦游仙境（第一章）",
+  "category": "classic",
+  "level": "intermediate",
+  "source": "Lewis Carroll, 1865",
+  "emoji": "🐇",
+  "paragraphs": [
+   {
+    "en": "Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do.",
+    "cn": "爱丽丝和姐姐坐在河岸上，无所事事，开始觉得非常厌倦。"
+   },
+   {
+    "en": "Once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, 'and what is the use of a book,' thought Alice, 'without pictures or conversations?'",
+    "cn": "她朝姐姐正在读的书瞄了一两眼，可书里既没有插图也没有对话。“一本书没有插图也没有对话，”爱丽丝想，“那有什么用呢？”"
+   },
+   {
+    "en": "Suddenly a White Rabbit with pink eyes ran close by her.",
+    "cn": "突然，一只粉红眼睛的白兔从她身边跑过。"
+   }
+  ]
+ },
+ {
+  "id": "c3",
+  "title": "A Scandal in Bohemia",
+  "titleCn": "波西米亚丑闻",
+  "category": "classic",
+  "level": "advanced",
+  "source": "Arthur Conan Doyle, 1891",
+  "emoji": "🕵️",
+  "paragraphs": [
+   {
+    "en": "To Sherlock Holmes she is always the woman. I have seldom heard him mention her under any other name.",
+    "cn": "对夏洛克·福尔摩斯来说，她永远是“那位女士”。我很少听他用别的称呼提起她。"
+   },
+   {
+    "en": "In his eyes she eclipses and predominates the whole of her sex.",
+    "cn": "在他眼中，她的光彩盖过了所有女性。"
+   },
+   {
+    "en": "'You see, but you do not observe,' said Holmes. 'The distinction is clear.'",
+    "cn": "“你是在看，但你没有观察，”福尔摩斯说，“这两者区别很明显。”"
+   }
+  ]
+ },
+ {
+  "id": "d1",
+  "title": "Robots Learn to Fold Laundry",
+  "titleCn": "机器人学会叠衣服",
+  "category": "daily",
+  "level": "intermediate",
+  "source": "斩言每日时文 · 科技",
+  "emoji": "🤖",
+  "paragraphs": [
+   {
+    "en": "Engineers have built a robot that can fold a basket of laundry in about ten minutes.",
+    "cn": "工程师们造出了一台机器人，大约十分钟就能叠好一篮衣服。"
+   },
+   {
+    "en": "The robot uses cameras and artificial intelligence to recognize shirts, towels and socks.",
+    "cn": "这台机器人借助摄像头和人工智能识别衬衫、毛巾和袜子。"
+   },
+   {
+    "en": "Its makers hope it will one day help elderly people with daily chores.",
+    "cn": "研发者希望它有朝一日能帮助老年人完成日常家务。"
+   }
+  ]
+ },
+ {
+  "id": "d2",
+  "title": "Green Roofs Cool Down Cities",
+  "titleCn": "屋顶绿化为城市降温",
+  "category": "daily",
+  "level": "advanced",
+  "source": "斩言每日时文 · 环境",
+  "emoji": "🌿",
+  "paragraphs": [
+   {
+    "en": "A growing number of cities are covering rooftops with plants to fight rising summer temperatures.",
+    "cn": "越来越多的城市在屋顶种上植物，以应对日益升高的夏季气温。"
+   },
+   {
+    "en": "Green roofs absorb rainwater, provide habitat for insects and can lower indoor temperatures by several degrees.",
+    "cn": "屋顶绿化能吸收雨水、为昆虫提供栖息地，还能让室内温度降低几度。"
+   },
+   {
+    "en": "Experts say the approach is a sustainable and relatively cheap way to make urban life more comfortable.",
+    "cn": "专家表示，这是一种可持续且相对低成本的方法，能让城市生活更舒适。"
+   }
+  ]
+ },
+ {
+  "id": "d3",
+  "title": "Students Swap Phones for Books",
+  "titleCn": "学生用书本换下手机",
+  "category": "daily",
+  "level": "beginner",
+  "source": "斩言每日时文 · 校园",
+  "emoji": "📚",
+  "paragraphs": [
+   {
+    "en": "A school in Spain asked students to leave their phones at home for one month.",
+    "cn": "西班牙一所学校让学生们把手机留在家里一个月。"
+   },
+   {
+    "en": "Instead, the library opened every lunch break, and many students started reading novels.",
+    "cn": "取而代之的是，图书馆每个午休都开放，许多学生开始读小说。"
+   },
+   {
+    "en": "\"I read four books this month,\" said one student. \"I did not know reading could be so fun.\"",
+    "cn": "“这个月我读了四本书，”一名学生说，“我以前不知道读书这么有趣。”"
+   }
+  ]
+ }
+]

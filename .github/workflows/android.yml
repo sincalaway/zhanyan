@@ -1,6 +1,7 @@
 # 在 GitHub 云端构建 Android APK。
 # - 推送 v* 标签：构建并发布到 Releases（可直接下载安装）
 # - 手动运行（Actions → Build Android APK → Run workflow）：构建并上传为 Artifact
+# 签名 Secrets：ANDROID_KEYSTORE_BASE64、ANDROID_KEYSTORE_PASSWORD、ANDROID_KEY_ALIAS、ANDROID_KEY_PASSWORD（缺失时退回 debug 签名）
 # 可选仓库 Secrets：SUPABASE_URL、SUPABASE_ANON_KEY、AUTH_REDIRECT_URL（不填则为本地模式，云同步不可用）
 name: Build Android APK
 
@@ -39,6 +40,17 @@ jobs:
       - name: 安装 Android SDK 37
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" > /dev/null || true
 
+      - name: 还原签名密钥
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PW: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PW: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then echo "未配置签名 Secrets，使用 debug 签名"; exit 0; fi
+          echo "$KEYSTORE_B64" | base64 -d > android/release.jks
+          printf 'storeFile=release.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\nstoreType=pkcs12\n' "$STORE_PW" "$KEY_ALIAS" "$KEY_PW" > android/key.properties
+
       - name: 构建 APK
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
@@ -55,6 +67,10 @@ jobs:
           cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "dist/zhanyan-$V-arm64-v8a.apk"
           cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk "dist/zhanyan-$V-armeabi-v7a.apk"
           ls -lh dist
+          # 打印签名证书指纹（应与 README 中公布的 SHA-256 一致）
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          for f in dist/*.apk; do echo "== $f"; "$APKSIGNER" verify --print-certs "$f" | grep -i "SHA-256"; done
+          rm -f android/release.jks android/key.properties
 
       - uses: actions/upload-artifact@v4
         with:
@@ -70,4 +86,6 @@ jobs:
             斩言 Android 安装包。
             - 大多数手机下载 **arm64-v8a**；不确定就下 **universal**（体积大一些，所有设备通用）。
             - 安装时如提示「未知来源」，在系统设置里允许浏览器 / 文件管理器安装应用即可。
-            - 本版本使用调试签名，仅供自用测试；上架应用商店需换成正式签名。
+            - 从 v1.2.0 起使用固定的 release 签名，以后的新版可直接覆盖安装。
+            - ⚠️ 若手机上装的是 v1.2.0 之前的版本（调试签名），需要先卸载一次：卸载前请在 App「设置 → 导出数据」保存 JSON 备份，装好新版后用「导入数据」恢复。
+            - 签名证书 SHA-256：02:B4:57:F3:94:F8:58:55:20:EB:14:96:FA:4F:18:53:9D:44:31:C7:97:FF:CC:52:04:3D:B5:DD:42:68:2F:BF

@@ -224,7 +224,8 @@ void main() {
       expect(last.first.role, ChatRole.system);
       expect(last.first.content, contains('waiter'));
       expect(last.length, 1 + 4); // system + historyLimit
-      await pumpEventQueue();
+      // 历史写入是异步的（CI 上磁盘较慢），等到写完再断言
+      await _waitFor(() => c.read(chatHistoryProvider).singleOrNull?.userTurns == 4);
       expect(c.read(chatHistoryProvider).single.userTurns, 4);
       expect(c.read(recordsProvider.notifier).today.speaking, 1);
 
@@ -324,4 +325,11 @@ void main() {
       expect(words, ['apple', 'menu']);
     });
   });
+}
+
+/// 轮询直到条件成立（最多 3 秒），用于等待异步落盘。
+Future<void> _waitFor(bool Function() ok) async {
+  for (var i = 0; i < 60 && !ok(); i++) {
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+  }
 }

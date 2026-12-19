@@ -13,6 +13,7 @@ import '../../core/providers.dart';
 import '../../core/services/dictionary_service.dart';
 import '../../core/widgets/common.dart';
 import '../speech_evaluation/presentation/widgets/shadow_panel.dart';
+import 'tappable_text.dart';
 
 class WordResultView extends ConsumerWidget {
   const WordResultView({
@@ -87,7 +88,7 @@ class WordResultView extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(w.example, style: theme.textTheme.bodyMedium),
+                    TappableText(w.example, style: theme.textTheme.bodyMedium, highlight: w.word),
                     Text(w.exampleCn, style: theme.textTheme.bodySmall),
                   ],
                 ),
@@ -144,9 +145,15 @@ class WordResultView extends ConsumerWidget {
   }
 }
 
-/// 阅读页点词：弹出底部释义卡（先显示加载，再显示结果）。
-Future<void> showWordLookupSheet(BuildContext context, WidgetRef ref, String token) {
+/// 点词：弹出底部释义卡（音标 + 中文释义 + 发音按钮；先显示加载，再显示结果）。
+/// [speak] 为 true 时查到后自动朗读一次该词（句子里点词时使用）。
+Future<void> showWordLookupSheet(BuildContext context, WidgetRef ref, String token, {bool speak = false}) {
   final future = ref.read(resolveWordProvider)(token);
+  if (speak) {
+    final audio = ref.read(audioServiceProvider);
+    final accent = ref.read(settingsProvider).accent;
+    future.then((r) => audio.speakWord(r.word?.word ?? token, accent)).catchError((_) {});
+  }
   return showModalBottomSheet(
     context: context,
     showDragHandle: true,

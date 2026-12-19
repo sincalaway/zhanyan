@@ -21,6 +21,7 @@ import '../../domain/speech_evaluation_models.dart';
 import '../../speech_providers.dart';
 import '../evaluation_session.dart';
 import 'score_card.dart';
+import '../../../dictionary/tappable_text.dart';
 import 'waveform.dart';
 
 class ShadowPanel extends ConsumerStatefulWidget {
@@ -195,7 +196,7 @@ class _ReferenceText extends StatelessWidget {
     if (r == null) {
       return isWord
           ? Center(child: FittedBox(fit: BoxFit.scaleDown, child: Text(reference, style: base)))
-          : Text(reference, textAlign: TextAlign.center, style: base);
+          : TappableText(reference, textAlign: TextAlign.center, style: base);
     }
     return Wrap(
       alignment: WrapAlignment.center,

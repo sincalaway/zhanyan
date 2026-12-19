@@ -13,6 +13,7 @@ import '../../../core/models/word.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
+import '../../dictionary/tappable_text.dart';
 import '../../../core/widgets/phonics_view.dart';
 
 class WordCard extends ConsumerWidget {
@@ -196,28 +197,16 @@ class _Details extends ConsumerWidget {
   }
 }
 
-/// 例句中高亮目标词。
+/// 例句：高亮目标词，句中每个词都可点查（读音 + 音标 + 释义）。
 class _HighlightedExample extends StatelessWidget {
   const _HighlightedExample({required this.example, required this.word});
   final String example;
   final String word;
 
   @override
-  Widget build(BuildContext context) {
-    final base = Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.5);
-    final stem = word.length > 4 && word.endsWith('e') ? word.substring(0, word.length - 1) : word;
-    final re = RegExp('\\b${RegExp.escape(stem)}[a-z]*\\b', caseSensitive: false);
-    final spans = <TextSpan>[];
-    var last = 0;
-    for (final m in re.allMatches(example)) {
-      spans.add(TextSpan(text: example.substring(last, m.start)));
-      spans.add(TextSpan(
-        text: m.group(0),
-        style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700),
-      ));
-      last = m.end;
-    }
-    spans.add(TextSpan(text: example.substring(last)));
-    return Text.rich(TextSpan(style: base, children: spans));
-  }
+  Widget build(BuildContext context) => TappableText(
+        example,
+        style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.5),
+        highlight: word,
+      );
 }

@@ -77,7 +77,7 @@ class _ArticlePageState extends ConsumerState<ArticlePage> {
     if (mounted) setState(() => _isPlaying = false);
   }
 
-  void _showWord(String token) => showWordLookupSheet(context, ref, token);
+  void _showWord(String token) => showWordLookupSheet(context, ref, token, speak: true);
 
   void _showSentences(Paragraph p) {
     final sentences = p.sentences;

@@ -9,6 +9,7 @@ import '../../../../core/providers.dart';
 import '../../../../core/models/word.dart';
 import '../../../../core/models/word_book.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../dictionary/tappable_text.dart';
 import '../../../speech_evaluation/data/speech_recognizer.dart';
 import '../../../speech_evaluation/speech_providers.dart';
 import '../../ai_providers.dart';
@@ -216,10 +217,16 @@ class _Bubble extends ConsumerWidget {
       ),
       child: text.isEmpty && streaming
           ? const _TypingDots()
-          : SelectableText(
-              streaming ? '$text▍' : text,
-              style: TextStyle(color: isUser ? Colors.white : theme.colorScheme.onSurface, height: 1.45, fontSize: 15),
-            ),
+          : (isUser || streaming)
+              ? SelectableText(
+                  streaming ? '$text▍' : text,
+                  style: TextStyle(color: isUser ? Colors.white : theme.colorScheme.onSurface, height: 1.45, fontSize: 15),
+                )
+              // AI 回复：句中单词可点查
+              : TappableText(
+                  text,
+                  style: TextStyle(color: theme.colorScheme.onSurface, height: 1.45, fontSize: 15),
+                ),
     );
 
     return Column(

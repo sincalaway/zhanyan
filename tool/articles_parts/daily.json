@@ -1,0 +1,460 @@
+[
+ {
+  "id": "d1",
+  "title": "Robots Learn to Fold Laundry",
+  "titleCn": "机器人学会叠衣服",
+  "category": "daily",
+  "level": "intermediate",
+  "source": "斩言每日时文 · 科技",
+  "emoji": "🤖",
+  "paragraphs": [
+   {
+    "en": "Engineers have built a robot that can fold a full basket of laundry in about ten minutes, a task that has long been one of the hardest challenges in home robotics.",
+    "cn": "工程师们造出了一台机器人，大约十分钟就能叠好满满一篮衣服——这项任务长期以来一直是家用机器人领域最难攻克的挑战之一。"
+   },
+   {
+    "en": "Folding clothes may look simple to us, but for a machine it is surprisingly difficult. Unlike a box or a cup, a shirt has no fixed shape. It can be twisted, inside out or tangled with a pair of trousers.",
+    "cn": "叠衣服在我们看来也许很简单，但对机器来说却出奇地难。衬衫不像盒子或杯子那样有固定的形状，它可能被拧成一团、里外翻转，或者和一条裤子缠在一起。"
+   },
+   {
+    "en": "To solve this problem, the robot uses several cameras and a type of artificial intelligence that has been trained on thousands of examples. It first lifts an item, shakes it gently and studies it from different angles to recognize whether it is a shirt, a towel or a sock.",
+    "cn": "为了解决这个问题，这台机器人使用了多个摄像头，以及一种经过成千上万个示例训练的人工智能。它会先拿起一件衣物，轻轻抖一抖，再从不同角度观察，判断那是衬衫、毛巾还是袜子。"
+   },
+   {
+    "en": "Once it knows what it is holding, the machine lays the item flat on a table and uses two soft arms to smooth out wrinkles. Then it folds the clothing step by step, much like a careful shop assistant.",
+    "cn": "一旦弄清手里拿的是什么，机器人就会把衣物平铺在桌上，用两只柔软的机械臂抚平褶皱，然后像一位细心的店员那样，一步一步把衣服叠好。"
+   },
+   {
+    "en": "\"The hardest part was teaching it to deal with mistakes,\" said one of the engineers on the team. \"If a sleeve falls off the table, the robot has to notice and try again, just as a person would.\"",
+    "cn": "“最难的部分是教它应对失误，”团队中的一位工程师说，“如果袖子从桌边滑落，机器人必须注意到并重新再来，就像人一样。”"
+   },
+   {
+    "en": "The robot is still slower than most people, and it sometimes struggles with very thin or slippery fabrics. It is also too large and too expensive for an ordinary family at the moment.",
+    "cn": "这台机器人目前仍比大多数人慢，处理很薄或很滑的面料时有时也会力不从心。而且就目前而言，它对普通家庭来说体积太大、价格也太高。"
+   },
+   {
+    "en": "Even so, its makers believe the technology will become smaller and cheaper over time. They hope it will one day help elderly people and people with disabilities, who may find daily chores tiring or painful.",
+    "cn": "尽管如此，研发者相信这项技术会随着时间推移变得更小巧、更便宜。他们希望它有朝一日能帮助老年人和残障人士，因为对他们来说，日常家务可能既累人又吃力。"
+   },
+   {
+    "en": "Some experts point out that the same skills could be useful in hotels, hospitals and clothing factories, where huge amounts of fabric are handled every day.",
+    "cn": "一些专家指出，同样的技能还可以用在酒店、医院和服装厂，这些地方每天都要处理大量布料。"
+   },
+   {
+    "en": "For now, though, the robot has one clear fan club: the engineers themselves. \"We have not folded our own laundry for weeks,\" one of them joked.",
+    "cn": "不过眼下，这台机器人已经有了一批铁杆粉丝——工程师们自己。“我们已经好几周没亲手叠过衣服了，”其中一人开玩笑说。"
+   }
+  ]
+ },
+ {
+  "id": "d2",
+  "title": "Green Roofs Cool Down Cities",
+  "titleCn": "屋顶绿化为城市降温",
+  "category": "daily",
+  "level": "advanced",
+  "source": "斩言每日时文 · 环境",
+  "emoji": "🌿",
+  "paragraphs": [
+   {
+    "en": "A growing number of cities around the world are covering their rooftops with grass, flowers and small shrubs, betting that a layer of green can help them cope with increasingly intense summer heat.",
+    "cn": "世界各地越来越多的城市正在屋顶上铺种草坪、花卉和低矮灌木，它们相信，一层绿色能帮助城市应对日益酷烈的夏季高温。"
+   },
+   {
+    "en": "The idea responds to a well-known problem called the urban heat island effect. Concrete, asphalt and dark roofs absorb sunlight during the day and release it slowly at night, which means city centres are often noticeably warmer than the surrounding countryside.",
+    "cn": "这一做法针对的是一个众所周知的问题——城市热岛效应。混凝土、沥青和深色屋顶在白天吸收阳光，夜间再缓慢释放热量，因此市中心的气温往往明显高于周边乡村。"
+   },
+   {
+    "en": "Plants work against this in two ways. Their leaves provide shade, preventing the roof surface from heating up, and they release water vapour through a process called evapotranspiration, which cools the air in much the same way that sweat cools the human body. On a hot afternoon, the difference between a bare dark roof and a planted one can be striking to the touch.",
+    "cn": "植物从两方面对抗这一效应。叶片提供遮荫，防止屋顶表面升温；同时它们通过一种叫作“蒸散作用”的过程释放水汽，给空气降温，其原理与汗水为人体降温大致相同。在炎热的午后，裸露的深色屋顶与绿化屋顶摸上去的差别可能十分明显。"
+   },
+   {
+    "en": "The benefits reach inside the building too. Studies have generally found that a planted roof can lower indoor temperatures on the top floor by several degrees, reducing the need for air conditioning and, with it, electricity bills and emissions. The layer of soil also works as insulation in winter, helping to keep warmth inside.",
+    "cn": "好处也延伸到了建筑内部。研究普遍发现，绿化屋顶能让顶层室内温度降低几度，从而减少对空调的依赖，电费和排放也随之下降。到了冬天，这层土壤还能起到保温作用，帮助留住室内的热量。"
+   },
+   {
+    "en": "Green roofs also act like sponges during heavy rain. The soil and roots hold back a large share of the water and release it gradually, easing pressure on drainage systems that can overflow during sudden storms.",
+    "cn": "在暴雨期间，绿化屋顶还能像海绵一样发挥作用。土壤和根系截留了相当一部分雨水，再将其缓慢释放，从而减轻排水系统的压力——这些系统在突发暴雨中很容易漫溢。"
+   },
+   {
+    "en": "Ecologists, meanwhile, welcome the habitat they create. Bees, butterflies and small birds quickly discover these rooftop meadows, turning patches of bare concrete into stepping stones for wildlife across the city.",
+    "cn": "与此同时，生态学家也对它们创造的栖息地表示欢迎。蜜蜂、蝴蝶和小型鸟类很快就会发现这些屋顶草甸，让一块块光秃秃的混凝土变成野生动物穿越城市的“踏脚石”。"
+   },
+   {
+    "en": "\"People are often surprised by how quickly life arrives,\" said a landscape designer who has worked on several projects. \"Within one season you hear insects where there used to be only the sound of ventilation fans.\"",
+    "cn": "“人们常常惊讶于生命来得有多快，”一位参与过多个项目的景观设计师说，“只要一个季节，原本只有通风扇声音的地方，就能听到虫鸣。”"
+   },
+   {
+    "en": "The approach is not without challenges. Older buildings may need to be strengthened to carry the extra weight of wet soil, and roofs must be carefully waterproofed to prevent leaks. Plants also need regular care, especially during dry spells. Choosing the wrong species can mean a roof that turns brown by midsummer, so designers often favour hardy, drought-tolerant plants such as sedum and native grasses.",
+    "cn": "这一方法也并非没有挑战。老旧建筑可能需要加固，才能承受湿润土壤带来的额外重量；屋顶必须做好细致的防水处理以防渗漏；植物也需要定期养护，干旱时期尤其如此。如果选错了植物品种，屋顶到盛夏可能就一片枯黄，因此设计师往往偏爱景天、本地草种等耐旱的强健植物。"
+   },
+   {
+    "en": "Even so, experts describe green roofs as a sustainable and relatively affordable tool, particularly when they are included in a building's design from the start rather than added later. Some cities now offer subsidies or require them on certain new developments. Others are experimenting with combining plants and solar panels, since the cooler air around the vegetation can help panels work a little more efficiently.",
+    "cn": "尽管如此，专家们仍认为屋顶绿化是一种可持续且相对经济的手段，尤其是在建筑设计之初就将其纳入，而不是事后加装的时候。如今，一些城市提供补贴，或要求部分新建项目必须配备绿化屋顶。还有一些城市在尝试把植物和太阳能板结合起来，因为植被周围较凉爽的空气能让太阳能板的效率略有提升。"
+   },
+   {
+    "en": "No single solution will keep cities cool as summers grow hotter. But as one urban planner put it, \"Every roof that turns green is a small piece of the city learning to breathe again.\"",
+    "cn": "随着夏天越来越热，没有哪一种办法能单独让城市保持凉爽。但正如一位城市规划师所说：“每多一片变绿的屋顶，就是城市重新学会呼吸的一小步。”"
+   }
+  ]
+ },
+ {
+  "id": "d3",
+  "title": "Students Swap Phones for Books",
+  "titleCn": "学生用书本换下手机",
+  "category": "daily",
+  "level": "beginner",
+  "source": "斩言每日时文 · 校园",
+  "emoji": "📚",
+  "paragraphs": [
+   {
+    "en": "A school in Spain asked its students to leave their phones at home for one whole month. The result surprised everyone.",
+    "cn": "西班牙一所学校让学生们把手机留在家里整整一个月，结果让所有人都感到意外。"
+   },
+   {
+    "en": "Teachers said that students were often tired and could not focus in class. Many spent every break looking at their screens.",
+    "cn": "老师们说，学生们常常很疲惫，上课无法集中注意力。许多人每个课间都盯着屏幕。"
+   },
+   {
+    "en": "So the school tried a simple plan. Instead of phones, the library opened every lunch break, with soft chairs and new books on the shelves.",
+    "cn": "于是学校尝试了一个简单的办法：不用手机，图书馆在每个午休时间开放，里面摆着舒适的椅子，书架上放满了新书。"
+   },
+   {
+    "en": "At first, some students were bored and unhappy. \"The first week was hard,\" said one girl. \"I kept reaching for my pocket.\"",
+    "cn": "起初，一些学生觉得无聊，也不开心。“第一周很难熬，”一个女孩说，“我总是忍不住去摸口袋。”"
+   },
+   {
+    "en": "But soon, the library became busy. Many students started reading novels, comics and books about science and animals.",
+    "cn": "但很快，图书馆就热闹了起来。许多学生开始读小说、漫画，以及关于科学和动物的书。"
+   },
+   {
+    "en": "\"I read four books this month,\" said one boy. \"I did not know reading could be so much fun.\"",
+    "cn": "“这个月我读了四本书，”一个男孩说，“我以前不知道读书这么有趣。”"
+   },
+   {
+    "en": "Teachers also noticed changes. Students talked to each other more, and the playground was louder and happier.",
+    "cn": "老师们也注意到了变化：学生们彼此交谈得更多了，操场上也更热闹、更欢乐了。"
+   },
+   {
+    "en": "Now the school plans to keep the library open every day. Phones are still allowed, but many students say they will keep reading too.",
+    "cn": "现在，学校计划让图书馆每天都开放。手机仍然可以带，但许多学生说，他们也会继续读书。"
+   }
+  ]
+ },
+ {
+  "id": "d4",
+  "title": "Why Teenagers Need More Sleep",
+  "titleCn": "青少年为什么需要更多睡眠",
+  "category": "daily",
+  "level": "beginner",
+  "source": "斩言每日时文 · 健康",
+  "emoji": "😴",
+  "paragraphs": [
+   {
+    "en": "Many parents think their teenage children are lazy because they stay up late and sleep in. Doctors say the truth is different.",
+    "cn": "许多家长觉得自家的青少年孩子很懒，因为他们晚睡晚起。医生们却说，事实并非如此。"
+   },
+   {
+    "en": "When children become teenagers, their body clock changes. They start to feel sleepy later at night, often around eleven o'clock or even later.",
+    "cn": "孩子进入青春期后，体内的生物钟会发生变化。他们开始在夜里更晚的时候才感到困，常常是十一点左右，甚至更晚。"
+   },
+   {
+    "en": "But school usually starts early in the morning. This means many teenagers do not get enough sleep on school days.",
+    "cn": "但学校通常一大早就开始上课。这意味着许多青少年在上学日睡眠不足。"
+   },
+   {
+    "en": "Experts say teenagers need about eight to ten hours of sleep every night. Without it, they may feel tired, grumpy and find it hard to learn.",
+    "cn": "专家表示，青少年每晚需要大约八到十个小时的睡眠。睡眠不足时，他们可能会感到疲倦、烦躁，学习起来也很吃力。"
+   },
+   {
+    "en": "Phones can make the problem worse. The bright light from screens tells the brain that it is still daytime.",
+    "cn": "手机可能让问题变得更糟。屏幕发出的亮光会告诉大脑：现在还是白天。"
+   },
+   {
+    "en": "\"I used to watch videos in bed until midnight,\" said one student. \"Now I put my phone in the kitchen, and I fall asleep much faster.\"",
+    "cn": "“我以前常常躺在床上看视频到半夜，”一名学生说，“现在我把手机放在厨房，入睡快多了。”"
+   },
+   {
+    "en": "Doctors have some simple tips: go to bed at the same time every day, keep the bedroom dark and quiet, and avoid big meals late at night.",
+    "cn": "医生给出了一些简单的建议：每天在同一时间上床睡觉，保持卧室黑暗安静，深夜不要吃得太饱。"
+   },
+   {
+    "en": "A good night's sleep, they say, is like a free gift for the body and the mind.",
+    "cn": "他们说，一夜好眠就像是送给身体和大脑的一份免费礼物。"
+   }
+  ]
+ },
+ {
+  "id": "d5",
+  "title": "More People Ride Bikes to Work",
+  "titleCn": "越来越多的人骑车上班",
+  "category": "daily",
+  "level": "beginner",
+  "source": "斩言每日时文 · 社会",
+  "emoji": "🚲",
+  "paragraphs": [
+   {
+    "en": "In many cities around the world, more and more people are riding bicycles to work. Some do it to save money, and others do it to stay healthy.",
+    "cn": "在世界上的许多城市，越来越多的人骑自行车上班。有的人是为了省钱，有的人是为了保持健康。"
+   },
+   {
+    "en": "Cycling is cheap. You do not need to buy petrol or pay for parking, and a good bike can last for many years.",
+    "cn": "骑车很便宜：不用买汽油，也不用付停车费，一辆好自行车能骑很多年。"
+   },
+   {
+    "en": "It is also good exercise. Riding for half an hour a day can make your heart stronger and help you feel happier.",
+    "cn": "骑车也是很好的锻炼。每天骑半个小时，能让心脏更强壮，也能让人心情更好。"
+   },
+   {
+    "en": "Many cities are building new bike lanes to keep riders safe. Some also have shared bikes that people can rent with a phone.",
+    "cn": "许多城市正在修建新的自行车道，保障骑行者的安全。有些城市还提供共享单车，人们用手机就能租用。"
+   },
+   {
+    "en": "\"I used to sit in traffic every morning,\" said one office worker. \"Now I ride past the cars, and I get to work with a smile.\"",
+    "cn": "“我以前每天早上都堵在路上，”一位上班族说，“现在我骑车从汽车旁边经过，每天都笑着到公司。”"
+   },
+   {
+    "en": "Cycling helps the environment too. Bikes do not make smoke or much noise, so the air can be cleaner and the streets quieter.",
+    "cn": "骑车对环境也有好处。自行车不排放尾气，也几乎没有噪音，空气能更干净，街道也能更安静。"
+   },
+   {
+    "en": "Of course, riding in rain or snow is not always fun. Riders should wear a helmet, use lights at night and follow traffic rules.",
+    "cn": "当然，在雨雪天骑车并不总是那么愉快。骑行者应该戴好头盔，夜里打开车灯，并遵守交通规则。"
+   },
+   {
+    "en": "Still, for many people, two wheels have become the best way to start the day.",
+    "cn": "尽管如此，对许多人来说，两个轮子已经成了开启一天的最佳方式。"
+   }
+  ]
+ },
+ {
+  "id": "d6",
+  "title": "The Long Story of Tea",
+  "titleCn": "茶的悠长故事",
+  "category": "daily",
+  "level": "intermediate",
+  "source": "斩言每日时文 · 文化",
+  "emoji": "🍵",
+  "paragraphs": [
+   {
+    "en": "It is one of the most popular drinks on Earth, enjoyed in palaces and train stations alike. Yet behind every cup of tea lies a story that stretches back thousands of years.",
+    "cn": "它是地球上最受欢迎的饮品之一，无论在宫殿还是火车站都有人享用。然而，每一杯茶的背后，都有一段可以追溯到几千年前的故事。"
+   },
+   {
+    "en": "According to an old Chinese legend, tea was discovered by accident when a few leaves fell into a pot of boiling water. Whether or not the story is true, historians agree that tea drinking began in China, where the tea plant grows naturally in the south-west.",
+    "cn": "根据一个古老的中国传说，茶是在几片叶子偶然落入一锅沸水时被发现的。无论这个故事是否属实，历史学家都认同饮茶起源于中国——茶树原本就生长在中国西南地区。"
+   },
+   {
+    "en": "At first, tea was used mainly as a medicine. Over time it became an everyday drink, and by the Tang dynasty it was so important that a scholar named Lu Yu wrote an entire book about it, The Classic of Tea, describing how to grow, prepare and serve it.",
+    "cn": "起初，茶主要被当作药物使用。随着时间推移，它成了日常饮品。到了唐代，茶已十分重要，一位名叫陆羽的学者专门为它写了一整本书——《茶经》，记述了茶的种植、制作与品饮之道。"
+   },
+   {
+    "en": "From China, tea travelled along trade routes to neighbouring lands. In Japan, monks turned it into a calm and careful ceremony, where every movement, from cleaning the bowl to whisking the green powder, has meaning.",
+    "cn": "茶从中国沿着贸易路线传到周边地区。在日本，僧侣们把饮茶发展成一种宁静而讲究的仪式，从清洁茶碗到搅打绿色茶粉，每一个动作都有其含义。"
+   },
+   {
+    "en": "Much later, sailing ships carried tea to Europe. In Britain it became a national habit, giving rise to the tradition of afternoon tea with sandwiches and cakes. Across Central Asia and the Middle East, sweet tea is often a sign of welcome to guests.",
+    "cn": "很久以后，帆船把茶叶运到了欧洲。在英国，饮茶成了全民习惯，并由此衍生出搭配三明治和蛋糕的下午茶传统。在中亚和中东各地，一杯甜茶常常代表着对客人的欢迎。"
+   },
+   {
+    "en": "Today, people drink tea in countless ways: with milk, with lemon, with spices, or plain. Yet green, black, white and oolong teas all come from the same plant. The difference lies in how the leaves are dried and processed.",
+    "cn": "如今，人们喝茶的方式数不胜数：加奶、加柠檬、加香料，或者什么都不加。然而，绿茶、红茶、白茶和乌龙茶其实都来自同一种植物，区别只在于叶片的干燥和加工方式。"
+   },
+   {
+    "en": "\"For me, tea is not just a drink, it is a pause in a busy day,\" said a tea shop owner. \"When you make it slowly, you start to notice small things again.\"",
+    "cn": "“对我来说，茶不只是一种饮料，而是忙碌一天中的片刻停歇，”一位茶馆老板说，“当你慢慢泡茶时，就会重新注意到那些细小的事物。”"
+   },
+   {
+    "en": "Young people are also giving tea a new life, from bubble tea shops to cold-brew bottles. The forms keep changing, but the simple pleasure of sharing a cup remains the same.",
+    "cn": "年轻人也在赋予茶新的生命，从奶茶店到冷泡瓶装茶，形式不断变化，但与人共饮一杯的简单乐趣始终未变。"
+   }
+  ]
+ },
+ {
+  "id": "d7",
+  "title": "Walking Football Wins New Fans",
+  "titleCn": "健步足球赢得新粉丝",
+  "category": "daily",
+  "level": "intermediate",
+  "source": "斩言每日时文 · 体育",
+  "emoji": "⚽",
+  "paragraphs": [
+   {
+    "en": "On a quiet Tuesday morning, a group of players in their sixties and seventies are chasing a ball around a small pitch. There is laughter, shouting and plenty of skill, but nobody is running. This is walking football, and it is quickly winning new fans.",
+    "cn": "一个安静的周二早晨，一群六七十岁的球员正在一块小球场上追着足球跑——确切地说，是走。场上有欢笑、有呼喊，也不乏精彩的技术，但没有一个人在奔跑。这就是健步足球，它正迅速赢得新的拥趸。"
+   },
+   {
+    "en": "The rules are similar to normal football, with one big difference: players must always keep one foot on the ground. Running, even a short jog, gives a free kick to the other team. Heavy tackles are not allowed, and the ball usually has to stay below head height.",
+    "cn": "它的规则和普通足球相似，但有一个很大的不同：球员必须始终有一只脚着地。奔跑——哪怕只是小跑几步——都会判给对方一个任意球。比赛不允许激烈铲抢，球通常也必须保持在头部高度以下。"
+   },
+   {
+    "en": "The game was first designed for older people who loved football but could no longer play the fast, physical version. Today, it also attracts people recovering from injuries and those who simply want gentle exercise. Most sessions are friendly, but leagues and tournaments exist for players who still enjoy competition.",
+    "cn": "这项运动最初是为那些热爱足球、却已无法再踢快节奏高强度比赛的老年人设计的。如今，它也吸引了伤后康复的人，以及只想做些温和运动的人。大多数活动都以友谊为主，不过对于仍然享受竞技的球员，也有联赛和锦标赛可以参加。"
+   },
+   {
+    "en": "Doctors say the benefits go far beyond the body. Walking football improves balance, strength and heart health, but it also gives players something just as valuable: a reason to leave the house and spend time with other people.",
+    "cn": "医生们说，它的好处远不止于身体。健步足球能改善平衡能力、增强体力、有益心脏健康，同时还给了球员们一样同样宝贵的东西：一个走出家门、与他人相处的理由。"
+   },
+   {
+    "en": "\"After I retired, I hardly spoke to anyone some days,\" said one player. \"Now I have a team. We play, then we have a cup of tea and argue about who scored the best goal.\"",
+    "cn": "“退休以后，我有时一整天都几乎不跟人说话，”一位球员说，“现在我有了一支球队。我们踢完球就一起喝杯茶，争论谁进的球最漂亮。”"
+   },
+   {
+    "en": "Loneliness is widely recognized as a serious problem among older adults, and team sports offer a natural way to build friendships. Many clubs now include both men and women, and some even welcome players of different generations.",
+    "cn": "孤独被普遍认为是老年人面临的一个严重问题，而团队运动为建立友谊提供了一种自然的途径。如今许多俱乐部男女都可以参加，有些甚至欢迎不同年龄段的人一起踢。"
+   },
+   {
+    "en": "The slower pace does not mean the games are easy. Without running, players must think carefully about passing and positioning. \"It is more like chess than people expect,\" said a coach. \"The smartest player on the pitch usually wins, not the fastest.\"",
+    "cn": "节奏慢并不意味着比赛轻松。不能奔跑，球员就必须仔细考虑传球和站位。“它比人们想象的更像下棋，”一位教练说，“通常赢球的是场上最聪明的人，而不是跑得最快的人。”"
+   },
+   {
+    "en": "As more clubs open, organisers hope walking football will remind people that it is never too late to join a team, and that sport can be for everyone.",
+    "cn": "随着越来越多的俱乐部成立，组织者希望健步足球能提醒人们：加入一支球队永远不嫌晚，运动属于每一个人。"
+   }
+  ]
+ },
+ {
+  "id": "d8",
+  "title": "Second-Hand Shopping Goes Mainstream",
+  "titleCn": "二手购物走进主流",
+  "category": "daily",
+  "level": "intermediate",
+  "source": "斩言每日时文 · 经济",
+  "emoji": "👕",
+  "paragraphs": [
+   {
+    "en": "Not long ago, buying second-hand clothes was something many people did quietly, or not at all. Today, it has become a fashionable choice, especially among young shoppers who are looking for bargains and want to waste less. Charity shops, vintage markets and phone apps are all busier than they used to be.",
+    "cn": "不久之前，购买二手衣服还是许多人悄悄去做、甚至根本不会去做的事。如今，它已成为一种时髦的选择，尤其受到那些既想淘到便宜货、又希望减少浪费的年轻消费者青睐。慈善商店、古着市集和手机应用都比以往热闹了许多。"
+   },
+   {
+    "en": "Online platforms have made the change much easier. With a few photos and a short description, anyone can sell a jacket they no longer wear, and buyers can search for exactly the size, colour and brand they want.",
+    "cn": "网络平台让这一转变容易了许多。只需几张照片和一段简短描述，任何人都能把一件不再穿的夹克卖掉；买家也可以精准搜索自己想要的尺码、颜色和品牌。"
+   },
+   {
+    "en": "Money is an important reason. When prices rise, a good-quality coat at half the original price is hard to refuse. Some sellers also see it as a way to earn a little extra income from things that would otherwise sit in a cupboard.",
+    "cn": "钱是一个重要原因。在物价上涨时，一件只要原价一半的优质大衣很难让人拒绝。一些卖家也把它看作一种赚点外快的方式，不然那些东西就只能闲置在衣柜里。"
+   },
+   {
+    "en": "The environment is another. Making new clothes uses large amounts of water and energy, and the fashion industry is often criticised for producing too much. Wearing an item for longer is one of the simplest ways to reduce that impact.",
+    "cn": "环保是另一个原因。生产新衣服需要消耗大量的水和能源，时尚产业也常因产量过剩而饱受批评。把一件衣服穿得更久，是减轻这种影响最简单的方法之一。"
+   },
+   {
+    "en": "\"I like knowing that my clothes already have a story,\" said a university student who buys most of her wardrobe second-hand. \"And nobody else at my school has the same outfit.\"",
+    "cn": "“我喜欢知道自己的衣服已经有过一段故事，”一位大部分衣服都买二手的大学生说，“而且学校里没有人和我撞衫。”"
+   },
+   {
+    "en": "Big retailers have noticed the trend. Some now run their own resale programmes, buying back old items from customers and selling them again in store or online. Repair services are growing as well, as more people choose to fix a broken zip or a worn heel instead of throwing the item away.",
+    "cn": "大型零售商也注意到了这一趋势。有些商家如今开设了自己的转售项目，从顾客手中回购旧衣，再通过门店或网上重新出售。维修服务也在增加，越来越多的人选择修好坏掉的拉链或磨损的鞋跟，而不是把东西扔掉。"
+   },
+   {
+    "en": "There are concerns, however. Critics warn that cheap second-hand deals can encourage people to buy even more, simply because it feels guilt-free. Others say that sorting, cleaning and shipping used goods also has costs.",
+    "cn": "不过，也存在一些担忧。批评者提醒，便宜的二手交易可能会让人买得更多，只因为这样做似乎不会有负罪感。也有人指出，旧物的分拣、清洗和运输同样有成本。"
+   },
+   {
+    "en": "Still, economists say the rise of resale shows how shopping habits can change quickly when convenience, price and values point in the same direction. For many shoppers, the question is no longer whether to buy second-hand, but where to find the best pieces.",
+    "cn": "尽管如此，经济学家表示，转售的兴起说明，当便利、价格和价值观指向同一方向时，购物习惯可以很快发生改变。对许多消费者来说，问题已不再是要不要买二手，而是去哪里淘到最好的东西。"
+   }
+  ]
+ },
+ {
+  "id": "d9",
+  "title": "New Eyes on the Early Universe",
+  "titleCn": "凝望早期宇宙的新“眼睛”",
+  "category": "daily",
+  "level": "advanced",
+  "source": "斩言每日时文 · 科学",
+  "emoji": "🔭",
+  "paragraphs": [
+   {
+    "en": "Far above the clouds, a new generation of space telescopes is allowing astronomers to look further back in time than ever before, and the pictures they are sending home are changing what scientists thought they knew about the young universe.",
+    "cn": "在云层之上的遥远太空，新一代空间望远镜正让天文学家比以往任何时候都更深地回望过去，它们传回的图像正在改变科学家对年轻宇宙的既有认识。"
+   },
+   {
+    "en": "The idea of looking back in time sounds like science fiction, but it follows from a simple fact: light travels at a finite speed. When we observe a galaxy that is extremely far away, we see it not as it is today but as it was when that light set out, sometimes billions of years ago. In this sense, a powerful telescope is also a kind of time machine.",
+    "cn": "“回望过去”听起来像科幻小说，但它源于一个简单的事实：光的传播速度是有限的。当我们观测一个极其遥远的星系时，看到的并不是它今天的样子，而是那束光出发时的样子——有时是几十亿年前。从这个意义上说，一台强大的望远镜也是一台时光机。"
+   },
+   {
+    "en": "Telescopes on the ground have to peer through Earth's atmosphere, which blurs images and blocks certain kinds of light. Placing an instrument in space removes that obstacle, producing sharper views and opening windows that are otherwise closed.",
+    "cn": "地面上的望远镜必须透过地球大气层进行观测，而大气会让图像模糊，还会阻挡某些种类的光。把仪器送入太空就消除了这一障碍，既能获得更清晰的图像，也能打开在地面上无法开启的观测窗口。"
+   },
+   {
+    "en": "Many of the newest observatories are designed to detect infrared light. As the universe expands, light from the most distant objects is stretched to longer wavelengths, so the earliest galaxies glow most brightly in infrared rather than in visible colours.",
+    "cn": "许多最新的天文台都专为探测红外光而设计。随着宇宙膨胀，来自最遥远天体的光被拉伸到更长的波长，因此最早的星系在红外波段最为明亮，而不是在可见光波段。"
+   },
+   {
+    "en": "Building such machines is extraordinarily difficult. Infrared detectors must be kept intensely cold so that the telescope's own heat does not drown out faint signals, and large mirrors often have to be folded to fit inside a rocket before unfolding perfectly in space. Once launched, most of these telescopes are too far away to be repaired, so every part must work the first time.",
+    "cn": "建造这样的设备极其困难。红外探测器必须保持极低的温度，以免望远镜自身的热量淹没微弱的信号；大型镜面往往还需要先折叠起来装进火箭，再在太空中精准展开。而且这类望远镜大多一经发射就远到无法维修，因此每一个部件都必须一次成功。"
+   },
+   {
+    "en": "The effort appears to be paying off. Researchers have reported galaxies that seem to have formed surprisingly early and grown surprisingly quickly, prompting lively debate about how the first stars and galaxies came together. Some existing models may need to be adjusted, although scientists stress that more observations are needed before firm conclusions can be drawn.",
+    "cn": "这些努力似乎正在得到回报。研究人员报告称，他们发现了一些似乎形成得出奇地早、成长得出奇地快的星系，由此引发了关于最初的恒星和星系如何形成的热烈讨论。一些现有模型或许需要调整，不过科学家们强调，在得出确切结论之前还需要更多观测。"
+   },
+   {
+    "en": "\"Every time we think we understand the story, the universe adds a new chapter,\" said an astronomer who studies distant galaxies. \"That is frustrating for about a day, and then it becomes the most exciting part of the job.\"",
+    "cn": "“每当我们以为自己读懂了这个故事，宇宙就又添上新的一章，”一位研究遥远星系的天文学家说，“这会让人沮丧大概一天，然后它就成了这份工作中最令人兴奋的部分。”"
+   },
+   {
+    "en": "Space telescopes are not only about distant galaxies. They also study the atmospheres of planets orbiting other stars, searching for gases such as water vapour and carbon dioxide that could reveal what those worlds are like.",
+    "cn": "空间望远镜关注的不只是遥远的星系。它们还研究环绕其他恒星运行的行星的大气，寻找水蒸气和二氧化碳等气体，从而揭示那些世界的面貌。"
+   },
+   {
+    "en": "These projects take decades to plan and require cooperation between scientists and engineers from many countries. Their images, often shared freely online, have also inspired millions of people with no scientific training to look up and wonder.",
+    "cn": "这些项目需要几十年的规划，也需要众多国家的科学家和工程师通力合作。它们拍摄的图像常常在网上免费公开，也激励着数以百万计没有受过科学训练的人仰望星空、心生好奇。"
+   },
+   {
+    "en": "As one teacher put it after showing the latest pictures to her class, \"For a few minutes, nobody looked at their phones. They were all looking at the beginning of everything.\"",
+    "cn": "正如一位老师在向班级展示最新图像后所说：“有那么几分钟，没有人看手机，他们都在凝望万物的起点。”"
+   }
+  ]
+ },
+ {
+  "id": "d10",
+  "title": "AI Translation Enters the Classroom",
+  "titleCn": "AI翻译走进课堂",
+  "category": "daily",
+  "level": "advanced",
+  "source": "斩言每日时文 · 科技",
+  "emoji": "🌐",
+  "paragraphs": [
+   {
+    "en": "In a growing number of schools, a student who arrives without speaking the local language can now follow a lesson almost from the first day, thanks to translation tools powered by artificial intelligence. The technology is opening doors, but it is also raising difficult questions about how languages should be learned.",
+    "cn": "在越来越多的学校里，一名不会说当地语言的新生，借助人工智能驱动的翻译工具，几乎从第一天起就能跟上课堂。这项技术正在打开一扇扇大门，但也引发了关于语言该如何学习的棘手问题。"
+   },
+   {
+    "en": "The tools take many forms. Some display live subtitles of what the teacher is saying, others translate worksheets in seconds, and a few allow students and parents to hold a spoken conversation through a phone or tablet.",
+    "cn": "这些工具形式多样：有的能为老师的讲话实时显示字幕，有的能在几秒钟内翻译练习卷，还有一些能让学生和家长通过手机或平板电脑进行口头对话。"
+   },
+   {
+    "en": "For newcomers, the effect can be dramatic. Instead of sitting silently for months, they can take part in discussions, ask questions and show what they already know in subjects such as maths and science. Their confidence often grows quickly, and so do their friendships with classmates.",
+    "cn": "对新来的学生而言，效果可能非常显著。他们不必再沉默地坐上好几个月，而是可以参与讨论、提出问题，并在数学、科学等科目中展示自己原有的知识。他们的自信心往往增长很快，与同学之间的友谊也是如此。"
+   },
+   {
+    "en": "\"One boy had been top of his class back home, but here he looked lost,\" said a secondary school teacher. \"Once he could read the questions in his own language, he was solving problems faster than anyone.\"",
+    "cn": "“有个男孩在家乡时是班里的尖子生，可到了这里却显得很迷茫，”一位中学老师说，“一旦他能用自己的母语读题，解题速度比谁都快。”"
+   },
+   {
+    "en": "Teachers also value the tools for communicating with families. Messages about homework, health or school trips can be translated instantly, helping parents who might otherwise feel shut out of their children's education. Parent evenings, once a source of anxiety for families who did not share the school's language, can become real conversations.",
+    "cn": "教师们也看重这些工具在与家庭沟通方面的作用。关于作业、健康或学校出游的通知可以即时翻译，帮助那些原本可能被排除在孩子教育之外的家长。对于不懂学校所用语言的家庭来说，家长会曾经令人焦虑，如今却可以成为真正的交流。"
+   },
+   {
+    "en": "Yet many language educators are cautious. Learning a language, they argue, depends on struggle: guessing meanings, making mistakes and slowly building understanding. If a machine always provides the answer, students may never develop the skills they need to live and work in a new country.",
+    "cn": "然而，许多语言教育者持谨慎态度。他们认为，学习语言离不开“挣扎”：猜测词义、犯错，再慢慢建立理解。如果机器总是直接给出答案，学生可能永远无法培养出在新国家生活和工作所需的能力。"
+   },
+   {
+    "en": "Accuracy is another concern. Automatic translation has improved remarkably, but it can still miss humour, cultural references or subject-specific vocabulary, and errors are not always obvious to someone who cannot read the original. A small mistake in a science instruction or a medical note could have real consequences.",
+    "cn": "准确性是另一个顾虑。自动翻译已有了显著进步，但仍可能漏掉幽默、文化典故或学科专用词汇，而对于看不懂原文的人来说，这些错误并不总是显而易见。科学实验说明或医疗通知中的一个小错误，就可能造成实际后果。"
+   },
+   {
+    "en": "There are also questions about privacy, since some tools send recordings of classroom speech to remote servers, and about fairness, since not every school can afford the latest devices.",
+    "cn": "此外还有隐私问题——一些工具会把课堂语音录音发送到远程服务器；也有公平问题——并非每所学校都负担得起最新的设备。"
+   },
+   {
+    "en": "Many schools are therefore searching for a middle path. Some use translation heavily in the first weeks and then gradually reduce it. Others encourage students to compare the machine's version with their own, turning the tool into a learning exercise rather than a shortcut. Teachers in these schools say the key is to agree on clear goals with each student, so that everyone knows when the support will be reduced.",
+    "cn": "因此，许多学校正在寻找一条折中之路。有的学校在最初几周大量使用翻译工具，之后逐步减少；有的则鼓励学生把机器的译文和自己的译文进行比较，让工具成为一种学习练习，而非捷径。这些学校的老师说，关键在于和每个学生约定清晰的目标，让大家都知道辅助何时会逐步减少。"
+   },
+   {
+    "en": "\"Translation should be a bridge, not a place to live,\" said a language coordinator. \"Our job is to help students cross it, and eventually not need it at all.\"",
+    "cn": "“翻译应当是一座桥，而不是一个住处，”一位语言教学协调员说，“我们的任务是帮助学生走过这座桥，并最终不再需要它。”"
+   }
+  ]
+ }
+]

@@ -103,8 +103,24 @@ art('d3', 'Students Swap Phones for Books', '学生用书本换下手机', 'dail
     ('"I read four books this month," said one student. "I did not know reading could be so fun."', '“这个月我读了四本书，”一名学生说，“我以前不知道读书这么有趣。”'),
 ], '📚')
 
+def merge_parts(root):
+    """tool/articles_parts/<category>.json 存在时整体替换该分类（长篇版本）。"""
+    global A
+    parts = os.path.join(root, 'tool', 'articles_parts')
+    for cat in ('graded', 'classic', 'daily'):
+        f = os.path.join(parts, cat + '.json')
+        if not os.path.exists(f):
+            continue
+        items = json.load(open(f, encoding='utf-8'))
+        assert all(i['category'] == cat and i['paragraphs'] for i in items), f
+        A = [a for a in A if a['category'] != cat] + items
+    order = {'graded': 0, 'classic': 1, 'daily': 2}
+    A.sort(key=lambda a: (order[a['category']], int(a['id'][1:])))
+
+
 if __name__ == '__main__':
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    merge_parts(root)
     out = os.path.join(root, 'assets', 'data', 'articles.json')
     with open(out, 'w', encoding='utf-8') as f:
         json.dump(A, f, ensure_ascii=False, indent=1)

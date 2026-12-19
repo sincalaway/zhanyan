@@ -1,0 +1,556 @@
+[
+ {
+  "id": "c1",
+  "title": "Pride and Prejudice (Chapter 1)",
+  "titleCn": "傲慢与偏见（第一章）",
+  "category": "classic",
+  "level": "advanced",
+  "source": "Jane Austen, 1813",
+  "emoji": "💍",
+  "paragraphs": [
+   {
+    "en": "It is a truth universally acknowledged, that a single man in possession of a good fortune must be in want of a wife.",
+    "cn": "凡是家财丰厚的单身男子，必定想要娶一位太太，这是举世公认的真理。"
+   },
+   {
+    "en": "However little known the feelings or views of such a man may be on his first entering a neighbourhood, this truth is so well fixed in the minds of the surrounding families, that he is considered as the rightful property of some one or other of their daughters.",
+    "cn": "这样的男子初到一个地方，不管他本人的心思和打算如何鲜为人知，四邻八舍的人家却对这条真理深信不疑，早就把他看作自家某个女儿理所应得的财产了。"
+   },
+   {
+    "en": "“My dear Mr. Bennet,” said his lady to him one day, “have you heard that Netherfield Park is let at last?”",
+    "cn": "有一天，班纳特太太对丈夫说：“亲爱的班纳特先生，你听说了吗？尼日斐花园终于租出去了。”"
+   },
+   {
+    "en": "Mr. Bennet replied that he had not.",
+    "cn": "班纳特先生回答说没听说。"
+   },
+   {
+    "en": "“But it is,” returned she; “for Mrs. Long has just been here, and she told me all about it.”",
+    "cn": "“可确实租出去了，”她说，“朗太太刚刚来过，原原本本都告诉我了。”"
+   },
+   {
+    "en": "Mr. Bennet made no answer.",
+    "cn": "班纳特先生没有搭腔。"
+   },
+   {
+    "en": "“Do not you want to know who has taken it?” cried his wife, impatiently.",
+    "cn": "“你难道不想知道是谁租了吗？”他太太不耐烦地嚷道。"
+   },
+   {
+    "en": "“You want to tell me, and I have no objection to hearing it.”",
+    "cn": "“是你想告诉我，我也不反对听一听。”"
+   },
+   {
+    "en": "This was invitation enough.",
+    "cn": "这句话就足以让她说下去了。"
+   },
+   {
+    "en": "“Why, my dear, you must know, Mrs. Long says that Netherfield is taken by a young man of large fortune from the north of England; that he came down on Monday in a chaise and four to see the place, and was so much delighted with it that he agreed with Mr. Morris immediately; that he is to take possession before Michaelmas, and some of his servants are to be in the house by the end of next week.”",
+    "cn": "“哎呀，亲爱的，你得知道，朗太太说，租下尼日斐花园的是英格兰北部一位很有钱的年轻人；他星期一坐着一辆四匹马拉的轻便马车来看房子，看得非常满意，当场就和莫里斯先生谈妥了；他要在米迦勒节以前搬进来，下周末就会有几个仆人先住进去。”"
+   },
+   {
+    "en": "“What is his name?”",
+    "cn": "“他叫什么名字？”"
+   },
+   {
+    "en": "“Bingley.”",
+    "cn": "“彬格莱。”"
+   },
+   {
+    "en": "“Is he married or single?”",
+    "cn": "“结婚了还是单身？”"
+   },
+   {
+    "en": "“Oh, single, my dear, to be sure! A single man of large fortune; four or five thousand a year. What a fine thing for our girls!”",
+    "cn": "“哦，当然是单身，亲爱的！一个有钱的单身汉，每年有四五千镑的收入。这对我们的女儿们是多大的好事啊！”"
+   },
+   {
+    "en": "“How so? how can it affect them?”",
+    "cn": "“怎么说？这跟她们有什么关系？”"
+   },
+   {
+    "en": "“My dear Mr. Bennet,” replied his wife, “how can you be so tiresome? You must know that I am thinking of his marrying one of them.”",
+    "cn": "“亲爱的班纳特先生，”他太太答道，“你怎么这么讨厌！你该明白，我是在盘算让他娶我们的一个女儿。”"
+   },
+   {
+    "en": "“Is that his design in settling here?”",
+    "cn": "“他搬到这儿来住，就是打着这个主意吗？”"
+   },
+   {
+    "en": "“Design? Nonsense, how can you talk so! But it is very likely that he may fall in love with one of them, and therefore you must visit him as soon as he comes.”",
+    "cn": "“主意？胡扯，你怎么能这么说！不过他很可能会爱上她们当中的一个，所以他一来，你就得去拜访他。”"
+   },
+   {
+    "en": "“I see no occasion for that. You and the girls may go--or you may send them by themselves, which perhaps will be still better; for as you are as handsome as any of them, Mr. Bingley might like you the best of the party.”",
+    "cn": "“我看没那个必要。你和女儿们去就行了——或者你干脆让她们自己去，那样也许更好；因为你和她们一样漂亮，彬格莱先生说不定会在你们一群人里最中意你呢。”"
+   },
+   {
+    "en": "“My dear, you flatter me. I certainly have had my share of beauty, but I do not pretend to be anything extraordinary now. When a woman has five grown-up daughters, she ought to give over thinking of her own beauty.”",
+    "cn": "“亲爱的，你过奖了。我当年确实也算有几分姿色，可现在不敢自称有什么出众的了。一个女人有了五个成年的女儿，就不该再去想自己的美貌了。”"
+   },
+   {
+    "en": "“In such cases, a woman has not often much beauty to think of.”",
+    "cn": "“这样的女人，往往也没剩多少美貌可想了。”"
+   },
+   {
+    "en": "“But, my dear, you must indeed go and see Mr. Bingley when he comes into the neighbourhood.”",
+    "cn": "“不过，亲爱的，彬格莱先生搬到这一带来以后，你真的得去看看他。”"
+   },
+   {
+    "en": "“It is more than I engage for, I assure you.”",
+    "cn": "“我跟你说实话吧，这可不是我能答应的事。”"
+   },
+   {
+    "en": "“But consider your daughters. Only think what an establishment it would be for one of them. Sir William and Lady Lucas are determined to go, merely on that account; for in general, you know, they visit no new comers. Indeed you must go, for it will be impossible for us to visit him, if you do not.”",
+    "cn": "“可你得替女儿们想想。想想看，她们当中要是有一个能嫁过去，那是多好的归宿。威廉爵士和卢卡斯夫人就打定主意要去，就是为了这个缘故；你知道，他们平常是从不拜访新搬来的人的。你真的非去不可，因为你要是不去，我们就没法去拜访他了。”"
+   },
+   {
+    "en": "“You are over scrupulous, surely. I dare say Mr. Bingley will be very glad to see you; and I will send a few lines by you to assure him of my hearty consent to his marrying whichever he chooses of the girls--though I must throw in a good word for my little Lizzy.”",
+    "cn": "“你未免太拘泥了吧。我敢说彬格莱先生一定很乐意见到你们；我还可以写几句话托你们带去，告诉他不管他挑中我哪个女儿，我都衷心同意这门亲事——不过我得替我的小丽萃美言几句。”"
+   },
+   {
+    "en": "“I desire you will do no such thing. Lizzy is not a bit better than the others: and I am sure she is not half so handsome as Jane, nor half so good-humoured as Lydia. But you are always giving her the preference.”",
+    "cn": "“我希望你别做这种事。丽萃一点也不比别的女儿强；论模样，她连吉英的一半都比不上；论脾气，她连莉迪亚的一半都不如。可你总是偏爱她。”"
+   },
+   {
+    "en": "“They have none of them much to recommend them,” replied he: “they are all silly and ignorant like other girls; but Lizzy has something more of quickness than her sisters.”",
+    "cn": "“她们哪一个都没什么值得夸的，”他答道，“她们跟别的姑娘一样，又傻又无知；倒是丽萃比她的姐妹们机灵一些。”"
+   },
+   {
+    "en": "“Mr. Bennet, how can you abuse your own children in such a way? You take delight in vexing me. You have no compassion on my poor nerves.”",
+    "cn": "“班纳特先生，你怎么能这样糟蹋自己的孩子？你就是存心气我。你一点也不体谅我这可怜的神经。”"
+   },
+   {
+    "en": "“You mistake me, my dear. I have a high respect for your nerves. They are my old friends. I have heard you mention them with consideration these twenty years at least.”",
+    "cn": "“你误会我了，亲爱的。我对你的神经非常尊重。它们是我的老朋友了。至少这二十年来，我一直听你郑重其事地提起它们。”"
+   },
+   {
+    "en": "“Ah, you do not know what I suffer.”",
+    "cn": "“唉，你不知道我受的是什么罪。”"
+   },
+   {
+    "en": "“But I hope you will get over it, and live to see many young men of four thousand a year come into the neighbourhood.”",
+    "cn": "“不过我希望你能熬过去，活着看到许多年收入四千镑的年轻人搬到这一带来。”"
+   },
+   {
+    "en": "“It will be no use to us, if twenty such should come, since you will not visit them.”",
+    "cn": "“就算来了二十个这样的人，对我们也没用，因为你不肯去拜访他们。”"
+   },
+   {
+    "en": "“Depend upon it, my dear, that when there are twenty, I will visit them all.”",
+    "cn": "“放心吧，亲爱的，等来了二十个，我一定个个都去拜访。”"
+   },
+   {
+    "en": "Mr. Bennet was so odd a mixture of quick parts, sarcastic humour, reserve, and caprice, that the experience of three-and-twenty years had been insufficient to make his wife understand his character. Her mind was less difficult to develope. She was a woman of mean understanding, little information, and uncertain temper. When she was discontented, she fancied herself nervous. The business of her life was to get her daughters married: its solace was visiting and news.",
+    "cn": "班纳特先生是个古怪的人，既头脑敏捷，又爱挖苦人，既矜持寡言，又反复无常，以至于他太太和他相处了二十三年，还是摸不透他的性情。她的心思倒不难看透。她是个见识浅薄、孤陋寡闻、喜怒无常的女人。一不称心，她就以为自己神经出了毛病。她生活中的头等大事就是把女儿们嫁出去；她的消遣就是串门和打听新闻。"
+   }
+  ]
+ },
+ {
+  "id": "c2",
+  "title": "Alice's Adventures in Wonderland (Chapter 1)",
+  "titleCn": "爱丽丝梦游仙境（第一章）",
+  "category": "classic",
+  "level": "intermediate",
+  "source": "Lewis Carroll, 1865",
+  "emoji": "🐇",
+  "paragraphs": [
+   {
+    "en": "Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, “and what is the use of a book,” thought Alice “without pictures or conversations?”",
+    "cn": "爱丽丝陪姐姐坐在河岸上，无事可做，渐渐觉得非常厌烦：她朝姐姐正在读的书偷看了一两眼，可书里既没有图画，也没有对话。“一本书没有图画也没有对话，”爱丽丝心想，“那有什么用呢？”"
+   },
+   {
+    "en": "So she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her.",
+    "cn": "于是她在心里盘算着（尽量盘算着，因为天气炎热，她觉得昏昏欲睡，脑子也迟钝了）：编一串雏菊花环固然有趣，可值不值得为此起身去采雏菊呢？就在这时，一只粉红眼睛的白兔忽然从她身边跑了过去。"
+   },
+   {
+    "en": "There was nothing so very remarkable in that; nor did Alice think it so very much out of the way to hear the Rabbit say to itself, “Oh dear! Oh dear! I shall be late!” (when she thought it over afterwards, it occurred to her that she ought to have wondered at this, but at the time it all seemed quite natural); but when the Rabbit actually took a watch out of its waistcoat-pocket, and looked at it, and then hurried on, Alice started to her feet, for it flashed across her mind that she had never before seen a rabbit with either a waistcoat-pocket, or a watch to take out of it, and burning with curiosity, she ran across the field after it, and fortunately was just in time to see it pop down a large rabbit-hole under the hedge.",
+    "cn": "这件事本身并没有什么特别稀奇的；听见兔子自言自语地说“哎呀！哎呀！我要迟到了！”，爱丽丝也没觉得有多么离谱（后来她回想起来，才觉得当时本该对此感到惊奇，可在那时，一切似乎都再自然不过了）；可是，当兔子真的从背心口袋里掏出一块怀表，看了看，又急匆匆地往前跑时，爱丽丝一下子跳了起来，因为她脑子里猛地闪过一个念头：她从来没见过穿着带口袋的背心、还能从口袋里掏出怀表的兔子。她好奇得不得了，便穿过田野追了上去，幸好正赶上看见它扑通一声钻进了树篱下面一个大兔子洞里。"
+   },
+   {
+    "en": "In another moment down went Alice after it, never once considering how in the world she was to get out again.",
+    "cn": "转眼间，爱丽丝也跟着钻了下去，压根儿没想过自己究竟要怎样才能再出来。"
+   },
+   {
+    "en": "The rabbit-hole went straight on like a tunnel for some way, and then dipped suddenly down, so suddenly that Alice had not a moment to think about stopping herself before she found herself falling down a very deep well.",
+    "cn": "兔子洞先像隧道一样笔直地往前延伸了一段，然后突然向下一沉，沉得那么突然，爱丽丝还没来得及想到要停下来，就发现自己正掉进一口很深很深的井里。"
+   },
+   {
+    "en": "Either the well was very deep, or she fell very slowly, for she had plenty of time as she went down to look about her and to wonder what was going to happen next. First, she tried to look down and make out what she was coming to, but it was too dark to see anything; then she looked at the sides of the well, and noticed that they were filled with cupboards and book-shelves; here and there she saw maps and pictures hung upon pegs. She took down a jar from one of the shelves as she passed; it was labelled “ORANGE MARMALADE”, but to her great disappointment it was empty: she did not like to drop the jar for fear of killing somebody underneath, so managed to put it into one of the cupboards as she fell past it.",
+    "cn": "要么是这口井太深，要么是她掉得太慢，因为她一边往下掉，一边还有足够的时间四处张望，猜想接下来会发生什么事。起先，她想往下看看自己会掉到什么地方，可是下面太黑，什么也看不见；接着她又去看井壁，发现上面摆满了碗柜和书架；这里那里还有挂在钉子上的地图和图画。经过一个架子时，她顺手拿下一只罐子，上面贴着“橘子酱”的标签，可让她大失所望的是，罐子是空的。她不想把罐子扔下去，生怕砸死下面的什么人，于是在往下掉经过一个碗柜时，设法把它放了进去。"
+   },
+   {
+    "en": "“Well!” thought Alice to herself, “after such a fall as this, I shall think nothing of tumbling down stairs! How brave they’ll all think me at home! Why, I wouldn’t say anything about it, even if I fell off the top of the house!” (Which was very likely true.)",
+    "cn": "“哎呀！”爱丽丝心想，“摔了这么一跤以后，从楼梯上滚下去我都不当回事了！家里人会觉得我多勇敢啊！哼，就算我从屋顶上摔下来，我也一声不吭！”（这话多半倒是真的。）"
+   }
+  ]
+ },
+ {
+  "id": "c3",
+  "title": "A Scandal in Bohemia",
+  "titleCn": "波西米亚丑闻",
+  "category": "classic",
+  "level": "advanced",
+  "source": "Arthur Conan Doyle, 1891",
+  "emoji": "🕵️",
+  "paragraphs": [
+   {
+    "en": "To Sherlock Holmes she is always the woman. I have seldom heard him mention her under any other name. In his eyes she eclipses and predominates the whole of her sex. It was not that he felt any emotion akin to love for Irene Adler. All emotions, and that one particularly, were abhorrent to his cold, precise but admirably balanced mind. He was, I take it, the most perfect reasoning and observing machine that the world has seen, but as a lover he would have placed himself in a false position. He never spoke of the softer passions, save with a gibe and a sneer. They were admirable things for the observer—excellent for drawing the veil from men’s motives and actions. But for the trained reasoner to admit such intrusions into his own delicate and finely adjusted temperament was to introduce a distracting factor which might throw a doubt upon all his mental results. Grit in a sensitive instrument, or a crack in one of his own high-power lenses, would not be more disturbing than a strong emotion in a nature such as his. And yet there was but one woman to him, and that woman was the late Irene Adler, of dubious and questionable memory.",
+    "cn": "在夏洛克·福尔摩斯心中，她永远是“那位女人”。我很少听他用别的称呼提起她。在他眼里，她的光彩盖过了所有女性，无人能及。这倒不是说他对艾琳·艾德勒怀有什么近乎爱情的感情。一切情感，尤其是爱情，都为他那冷静、精确却又极其平衡的头脑所厌恶。依我看，他是世上前所未有的最完美的推理和观察机器，可要是做个情人，他就会把自己置于尴尬的境地。他谈起儿女私情时，总免不了冷嘲热讽。对观察者来说，这些情感是极好的东西——最适合用来揭开人们动机和行为的面纱。可是对于一个训练有素的推理者来说，让这类东西侵入自己那细腻而精密的气质，就等于引入了一个干扰因素，可能使他所有的思考结论都受到怀疑。对于他这样的人来说，一种强烈的情感所造成的扰乱，比精密仪器里掉进一粒沙子，或他那高倍放大镜裂了一道缝，还要厉害。然而，确实有一个女人在他心中与众不同，那就是已故的艾琳·艾德勒，一位身世可疑、来历不明的女人。"
+   },
+   {
+    "en": "I had seen little of Holmes lately. My marriage had drifted us away from each other. My own complete happiness, and the home-centred interests which rise up around the man who first finds himself master of his own establishment, were sufficient to absorb all my attention, while Holmes, who loathed every form of society with his whole Bohemian soul, remained in our lodgings in Baker Street, buried among his old books, and alternating from week to week between cocaine and ambition, the drowsiness of the drug, and the fierce energy of his own keen nature. He was still, as ever, deeply attracted by the study of crime, and occupied his immense faculties and extraordinary powers of observation in following out those clues, and clearing up those mysteries which had been abandoned as hopeless by the official police. From time to time I heard some vague account of his doings: of his summons to Odessa in the case of the Trepoff murder, of his clearing up of the singular tragedy of the Atkinson brothers at Trincomalee, and finally of the mission which he had accomplished so delicately and successfully for the reigning family of Holland. Beyond these signs of his activity, however, which I merely shared with all the readers of the daily press, I knew little of my former friend and companion.",
+    "cn": "近来我很少见到福尔摩斯。我结了婚，我们俩也就渐渐疏远了。我自己的美满幸福，以及一个人初次成为一家之主时随之而来的种种家庭琐事，足以占去我全部的心思；而福尔摩斯呢，他那放荡不羁的灵魂厌恶一切社交应酬，依旧住在我们贝克街的寓所里，埋头于他的旧书堆中，一周又一周地在可卡因和雄心之间轮换——时而是药物带来的昏沉，时而是他那敏锐天性所迸发的旺盛精力。他仍像以往一样，深深迷恋于研究犯罪，把他过人的才智和非凡的观察力都用在追查线索上，去侦破那些被官方警察认为毫无希望而放弃了的疑案。我时不时听到一些有关他活动的零星传闻：他应召前往敖德萨，侦办特雷波夫谋杀案；他在亭可马里查明了阿特金森兄弟离奇的惨案；最后，他又为荷兰王室圆满而巧妙地完成了一项使命。不过，除了这些我和所有报纸读者同样知晓的活动迹象之外，我对这位昔日的朋友和伙伴就知之甚少了。"
+   },
+   {
+    "en": "One night—it was on the twentieth of March, 1888—I was returning from a journey to a patient (for I had now returned to civil practice), when my way led me through Baker Street. As I passed the well-remembered door, which must always be associated in my mind with my wooing, and with the dark incidents of the Study in Scarlet, I was seized with a keen desire to see Holmes again, and to know how he was employing his extraordinary powers. His rooms were brilliantly lit, and, even as I looked up, I saw his tall, spare figure pass twice in a dark silhouette against the blind. He was pacing the room swiftly, eagerly, with his head sunk upon his chest and his hands clasped behind him. To me, who knew his every mood and habit, his attitude and manner told their own story. He was at work again. He had risen out of his drug-created dreams and was hot upon the scent of some new problem. I rang the bell and was shown up to the chamber which had formerly been in part my own.",
+    "cn": "一天晚上——那是1888年3月20日——我出诊归来（那时我已重新开业行医），途经贝克街。走过那扇记忆犹新的大门时——在我心里，它永远和我的求婚，以及“血字的研究”中那些阴暗的事件联系在一起——我忽然非常想再见见福尔摩斯，想知道他正把他非凡的才能用在什么上。他的房间灯火通明，就在我抬头张望的时候，我看见他那瘦高的身影在窗帘上投下黑色的剪影，来回走过了两次。他在屋里急促而迫切地踱着步，头垂在胸前，双手背在身后。我熟悉他的每一种情绪和习惯，他的姿态和举止已经说明了一切。他又在工作了。他已从药物制造的梦境中清醒过来，正紧紧追踪着某个新难题的线索。我按了门铃，被领到了那间曾经有一部分属于我的屋子。"
+   }
+  ]
+ },
+ {
+  "id": "c4",
+  "title": "The Gift of the Magi",
+  "titleCn": "麦琪的礼物",
+  "category": "classic",
+  "level": "intermediate",
+  "source": "O. Henry, 1905",
+  "emoji": "🎁",
+  "paragraphs": [
+   {
+    "en": "One dollar and eighty-seven cents. That was all. And sixty cents of it was in pennies. Pennies saved one and two at a time by bulldozing the grocer and the vegetable man and the butcher until one’s cheeks burned with the silent imputation of parsimony that such close dealing implied. Three times Della counted it. One dollar and eighty-seven cents. And the next day would be Christmas.",
+    "cn": "一块八毛七分钱。就这么多。其中六毛还是一分一分的硬币。这些硬币是一次省一分、两分攒下来的——靠的是跟杂货店老板、菜贩子和肉铺老板软磨硬泡地讨价还价，直磨得自己脸上发烧，因为这样斤斤计较，分明就是在无声地告诉人家：我很小气。德拉数了三遍。一块八毛七分钱。而第二天就是圣诞节了。"
+   },
+   {
+    "en": "There was clearly nothing to do but flop down on the shabby little couch and howl. So Della did it. Which instigates the moral reflection that life is made up of sobs, sniffles, and smiles, with sniffles predominating.",
+    "cn": "显然，除了扑倒在那张破旧的小沙发上号啕大哭，再也没有别的办法了。德拉就这么做了。这不禁使人生出一番道德上的感慨：人生是由抽泣、抽噎和微笑组成的，而抽噎占了其中大部分。"
+   },
+   {
+    "en": "While the mistress of the home is gradually subsiding from the first stage to the second, take a look at the home. A furnished flat at $8 per week. It did not exactly beggar description, but it certainly had that word on the lookout for the mendicancy squad.",
+    "cn": "趁这家的女主人从第一阶段渐渐过渡到第二阶段的时候，我们来看看这个家吧。一套带家具的公寓，每周房租八美元。虽说还不至于穷得难以形容，可离“乞丐”这个词也就差那么一点了，叫人担心随时会被收容乞丐的警察盯上。"
+   },
+   {
+    "en": "In the vestibule below was a letter-box into which no letter would go, and an electric button from which no mortal finger could coax a ring. Also appertaining thereunto was a card bearing the name “Mr. James Dillingham Young.”",
+    "cn": "楼下门廊里有个信箱，可没有一封信塞得进去；还有一个电铃按钮，凡人的手指怎么按也按不响。旁边还有一张名片，上面写着“詹姆斯·迪林厄姆·杨先生”。"
+   },
+   {
+    "en": "The “Dillingham” had been flung to the breeze during a former period of prosperity when its possessor was being paid $30 per week. Now, when the income was shrunk to $20, though, they were thinking seriously of contracting to a modest and unassuming D. But whenever Mr. James Dillingham Young came home and reached his flat above he was called “Jim” and greatly hugged by Mrs. James Dillingham Young, already introduced to you as Della. Which is all very good.",
+    "cn": "“迪林厄姆”这几个字，是从前家境宽裕、名片主人每周能挣三十美元的时候，被得意地亮出来的。如今收入缩水到了二十美元，他们正郑重考虑要把它缩减成一个谦逊低调的“D”。不过，每当詹姆斯·迪林厄姆·杨先生回到家、走进楼上的公寓时，詹姆斯·迪林厄姆·杨太太——也就是前面向你们介绍过的德拉——总会叫他一声“吉姆”，并紧紧地拥抱他。这一切都非常美好。"
+   },
+   {
+    "en": "Della finished her cry and attended to her cheeks with the powder rag. She stood by the window and looked out dully at a gray cat walking a gray fence in a gray backyard. Tomorrow would be Christmas Day, and she had only $1.87 with which to buy Jim a present. She had been saving every penny she could for months, with this result. Twenty dollars a week doesn’t go far. Expenses had been greater than she had calculated. They always are. Only $1.87 to buy a present for Jim. Her Jim. Many a happy hour she had spent planning for something nice for him. Something fine and rare and sterling—something just a little bit near to being worthy of the honor of being owned by Jim.",
+    "cn": "德拉哭完了，用粉扑在脸颊上扑了扑粉。她站在窗前，呆呆地望着外面一只灰猫在灰色后院里的灰色篱笆上走着。明天就是圣诞节了，她只有一块八毛七分钱给吉姆买礼物。她好几个月来能省一分是一分，结果就攒下这么一点。一周二十美元不经花。开销总比她预算的要大。向来如此。只有一块八毛七分钱给吉姆买礼物。她的吉姆。她曾花了许多快乐的时光，盘算着给他买样好东西。一件精致、稀罕、货真价实的东西——一件多少配得上归吉姆所有这份荣耀的东西。"
+   },
+   {
+    "en": "There was a pier glass between the windows of the room. Perhaps you have seen a pier glass in an $8 flat. A very thin and very agile person may, by observing his reflection in a rapid sequence of longitudinal strips, obtain a fairly accurate conception of his looks. Della, being slender, had mastered the art.",
+    "cn": "房间的两扇窗户之间有一面窄长的穿衣镜。也许你在八美元一周的公寓里见过这种镜子。一个非常瘦削、非常灵活的人，从镜子里一连串纵向窄条的映像中观察自己，或许能对自己的容貌得出一个相当准确的印象。德拉身材苗条，已经掌握了这门技巧。"
+   },
+   {
+    "en": "Suddenly she whirled from the window and stood before the glass. Her eyes were shining brilliantly, but her face had lost its color within twenty seconds. Rapidly she pulled down her hair and let it fall to its full length.",
+    "cn": "突然，她从窗前转过身来，站到了镜子前。她的眼睛闪闪发亮，可是不到二十秒钟，她的脸色就变得苍白了。她飞快地把头发解开，让它完全披散下来。"
+   },
+   {
+    "en": "Now, there were two possessions of the James Dillingham Youngs in which they both took a mighty pride. One was Jim’s gold watch that had been his father’s and his grandfather’s. The other was Della’s hair. Had the queen of Sheba lived in the flat across the airshaft, Della would have let her hair hang out the window some day to dry just to depreciate Her Majesty’s jewels and gifts. Had King Solomon been the janitor, with all his treasures piled up in the basement, Jim would have pulled out his watch every time he passed, just to see him pluck at his beard from envy.",
+    "cn": "要知道，詹姆斯·迪林厄姆·杨夫妇有两样东西，是他们俩都引以为傲的。一样是吉姆的金表，那是他父亲传给他的，原先又是他祖父的。另一样就是德拉的头发。假如示巴女王住在天井对面的公寓里，德拉总有一天会把头发垂到窗外去晾干，只为了让女王陛下的珠宝和礼物黯然失色。假如所罗门王是这里的看门人，把他所有的财宝都堆在地下室里，吉姆每次经过都会掏出他的金表看看，只为了看他嫉妒得直揪胡子。"
+   }
+  ]
+ },
+ {
+  "id": "c5",
+  "title": "The Happy Prince",
+  "titleCn": "快乐王子",
+  "category": "classic",
+  "level": "intermediate",
+  "source": "Oscar Wilde, 1888",
+  "emoji": "🕊️",
+  "paragraphs": [
+   {
+    "en": "High above the city, on a tall column, stood the statue of the Happy Prince. He was gilded all over with thin leaves of fine gold, for eyes he had two bright sapphires, and a large red ruby glowed on his sword-hilt.",
+    "cn": "在城市的高处，一根高高的石柱上，矗立着快乐王子的雕像。他全身贴满了薄薄的纯金叶片，一双眼睛是两颗明亮的蓝宝石，剑柄上还镶着一颗闪闪发光的大红宝石。"
+   },
+   {
+    "en": "He was very much admired indeed. “He is as beautiful as a weathercock,” remarked one of the Town Councillors who wished to gain a reputation for having artistic tastes; “only not quite so useful,” he added, fearing lest people should think him unpractical, which he really was not.",
+    "cn": "他确实深受人们的赞美。“他像风向标一样漂亮，”一位想博得艺术品位名声的市议员说；“只是没那么实用，”他又补充道，生怕别人以为他不切实际——其实他倒真不是那样的人。"
+   },
+   {
+    "en": "“Why can’t you be like the Happy Prince?” asked a sensible mother of her little boy who was crying for the moon. “The Happy Prince never dreams of crying for anything.”",
+    "cn": "“你为什么不能像快乐王子那样呢？”一位明事理的母亲问她那哭着要月亮的小儿子，“快乐王子从来不会想到为了什么东西哭闹。”"
+   },
+   {
+    "en": "“I am glad there is some one in the world who is quite happy,” muttered a disappointed man as he gazed at the wonderful statue.",
+    "cn": "“我很高兴世上还有一个人是十分快乐的，”一个失意的人凝视着这座美妙的雕像，喃喃地说。"
+   },
+   {
+    "en": "“He looks just like an angel,” said the Charity Children as they came out of the cathedral in their bright scarlet cloaks and their clean white pinafores.",
+    "cn": "“他看起来就像一位天使，”孤儿院的孩子们说。他们身披鲜红的斗篷，系着干净的白围裙，正从大教堂里走出来。"
+   },
+   {
+    "en": "“How do you know?” said the Mathematical Master, “you have never seen one.”",
+    "cn": "“你们怎么知道？”数学老师说，“你们又没见过天使。”"
+   },
+   {
+    "en": "“Ah! but we have, in our dreams,” answered the children; and the Mathematical Master frowned and looked very severe, for he did not approve of children dreaming.",
+    "cn": "“啊！可我们见过，在梦里，”孩子们回答。数学老师皱起眉头，脸色变得十分严厉，因为他不赞成孩子们做梦。"
+   },
+   {
+    "en": "One night there flew over the city a little Swallow. His friends had gone away to Egypt six weeks before, but he had stayed behind, for he was in love with the most beautiful Reed. He had met her early in the spring as he was flying down the river after a big yellow moth, and had been so attracted by her slender waist that he had stopped to talk to her.",
+    "cn": "一天夜里，一只小燕子飞过这座城市。他的朋友们六个星期前就飞去埃及了，可他却留了下来，因为他爱上了一株最美丽的芦苇。早春时节，他沿着河追一只黄色的大飞蛾时遇见了她，她那纤细的腰肢深深吸引了他，于是他停下来和她说话。"
+   },
+   {
+    "en": "“Shall I love you?” said the Swallow, who liked to come to the point at once, and the Reed made him a low bow. So he flew round and round her, touching the water with his wings, and making silver ripples. This was his courtship, and it lasted all through the summer.",
+    "cn": "“我可以爱你吗？”燕子说，他喜欢开门见山。芦苇向他深深地鞠了一躬。于是他绕着她飞了一圈又一圈，翅膀轻点水面，激起一道道银色的涟漪。这就是他的求爱，整整持续了一个夏天。"
+   },
+   {
+    "en": "“It is a ridiculous attachment,” twittered the other Swallows; “she has no money, and far too many relations”; and indeed the river was quite full of Reeds. Then, when the autumn came they all flew away.",
+    "cn": "“这种爱恋真可笑，”别的燕子叽叽喳喳地说，“她没有钱，亲戚又太多。”的确，河里长满了芦苇。后来，秋天一到，它们就全都飞走了。"
+   },
+   {
+    "en": "After they had gone he felt lonely, and began to tire of his lady-love. “She has no conversation,” he said, “and I am afraid that she is a coquette, for she is always flirting with the wind.” And certainly, whenever the wind blew, the Reed made the most graceful curtseys. “I admit that she is domestic,” he continued, “but I love travelling, and my wife, consequently, should love travelling also.”",
+    "cn": "它们走后，他感到孤单，也开始厌倦他的心上人了。“她不会聊天，”他说，“而且我怕她是个轻浮的姑娘，因为她总在和风调情。”确实，每当风吹过，芦苇就会行一个最优雅的屈膝礼。“我承认她很恋家，”他接着说，“可我喜欢旅行，所以我的妻子也应该喜欢旅行才对。”"
+   },
+   {
+    "en": "“Will you come away with me?” he said finally to her; but the Reed shook her head, she was so attached to her home.",
+    "cn": "“你愿意跟我一起走吗？”他最后问她。可芦苇摇了摇头，她太眷恋自己的家了。"
+   },
+   {
+    "en": "“You have been trifling with me,” he cried. “I am off to the Pyramids. Good-bye!” and he flew away.",
+    "cn": "“你一直在戏弄我，”他喊道，“我要去金字塔了。再见！”说完他就飞走了。"
+   },
+   {
+    "en": "All day long he flew, and at night-time he arrived at the city. “Where shall I put up?” he said; “I hope the town has made preparations.”",
+    "cn": "他飞了一整天，夜里到了这座城市。“我在哪儿过夜呢？”他说，“希望城里已经为我做好了准备。”"
+   },
+   {
+    "en": "Then he saw the statue on the tall column.",
+    "cn": "接着他看见了高高石柱上的那座雕像。"
+   },
+   {
+    "en": "“I will put up there,” he cried; “it is a fine position, with plenty of fresh air.” So he alighted just between the feet of the Happy Prince.",
+    "cn": "“我就在那儿过夜吧，”他叫道，“那个位置很好，空气也新鲜。”于是他落在了快乐王子的两脚之间。"
+   }
+  ]
+ },
+ {
+  "id": "c6",
+  "title": "A Christmas Carol (Stave 1)",
+  "titleCn": "圣诞颂歌（第一节）",
+  "category": "classic",
+  "level": "advanced",
+  "source": "Charles Dickens, 1843",
+  "emoji": "👻",
+  "paragraphs": [
+   {
+    "en": "Marley was dead: to begin with. There is no doubt whatever about that. The register of his burial was signed by the clergyman, the clerk, the undertaker, and the chief mourner. Scrooge signed it: and Scrooge's name was good upon 'Change, for anything he chose to put his hand to. Old Marley was as dead as a door-nail.",
+    "cn": "首先要说的是，马利已经死了。这一点毫无疑问。他的葬礼登记簿上，有牧师、教堂执事、殡葬承办人和主祭人的签名。斯克鲁奇也签了名：而斯克鲁奇的名字在交易所里是很有信用的，无论他签在什么东西上都管用。老马利死得像门钉一样，死透了。"
+   },
+   {
+    "en": "Mind! I don't mean to say that I know, of my own knowledge, what there is particularly dead about a door-nail. I might have been inclined, myself, to regard a coffin-nail as the deadest piece of ironmongery in the trade. But the wisdom of our ancestors is in the simile; and my unhallowed hands shall not disturb it, or the Country's done for. You will therefore permit me to repeat, emphatically, that Marley was as dead as a door-nail.",
+    "cn": "请注意！我并不是说我自己知道门钉到底有什么特别“死”的地方。要我说，我倒倾向于认为棺材钉才是五金行里最“死”的东西。可是这个比喻里蕴含着我们祖先的智慧，我这双凡俗的手可不能乱动它，否则国家就要完蛋了。因此，请允许我再郑重地重复一遍：马利死得像门钉一样，死透了。"
+   },
+   {
+    "en": "Scrooge knew he was dead? Of course he did. How could it be otherwise? Scrooge and he were partners for I don't know how many years. Scrooge was his sole executor, his sole administrator, his sole assign, his sole residuary legatee, his sole friend, and sole mourner. And even Scrooge was not so dreadfully cut up by the sad event, but that he was an excellent man of business on the very day of the funeral, and solemnised it with an undoubted bargain.",
+    "cn": "斯克鲁奇知道他死了吗？当然知道。怎么会不知道呢？斯克鲁奇和他合伙做生意，也不知道有多少年了。斯克鲁奇是他唯一的遗嘱执行人、唯一的遗产管理人、唯一的受让人、唯一的剩余遗产继承人、唯一的朋友，也是唯一为他送葬的人。可即便是斯克鲁奇，也并没有因为这件伤心事而悲痛欲绝；就在葬礼当天，他仍然是个精明能干的生意人，还做成了一笔稳赚不赔的买卖来“隆重纪念”这个日子。"
+   },
+   {
+    "en": "The mention of Marley's funeral brings me back to the point I started from. There is no doubt that Marley was dead. This must be distinctly understood, or nothing wonderful can come of the story I am going to relate. If we were not perfectly convinced that Hamlet's Father died before the play began, there would be nothing more remarkable in his taking a stroll at night, in an easterly wind, upon his own ramparts, than there would be in any other middle-aged gentleman rashly turning out after dark in a breezy spot--say Saint Paul's Churchyard for instance-- literally to astonish his son's weak mind.",
+    "cn": "提到马利的葬礼，我又回到了开头说的那一点上。马利死了，这毫无疑问。这一点必须清楚明白，否则我要讲的这个故事就不会有什么奇妙之处了。如果我们不是确信无疑地知道哈姆雷特的父亲在戏开场之前就已经死了，那么他在夜里顶着东风，到自己的城墙上去散步，就和任何一位中年绅士天黑后冒冒失失地跑到某个风大的地方——比方说圣保罗教堂墓地——只为了吓唬他那胆小的儿子一样，没有什么值得大惊小怪的了。"
+   },
+   {
+    "en": "Scrooge never painted out Old Marley's name. There it stood, years afterwards, above the warehouse door: Scrooge and Marley. The firm was known as Scrooge and Marley. Sometimes people new to the business called Scrooge Scrooge, and sometimes Marley, but he answered to both names. It was all the same to him.",
+    "cn": "斯克鲁奇始终没有把老马利的名字涂掉。好多年以后，这名字依然写在货栈门上：斯克鲁奇与马利。这家商号就叫“斯克鲁奇与马利”。有时候，初来打交道的人叫斯克鲁奇“斯克鲁奇”，有时候叫他“马利”，他两个名字都答应。对他来说都一样。"
+   },
+   {
+    "en": "Oh! But he was a tight-fisted hand at the grind-stone, Scrooge! a squeezing, wrenching, grasping, scraping, clutching, covetous, old sinner! Hard and sharp as flint, from which no steel had ever struck out generous fire; secret, and self-contained, and solitary as an oyster. The cold within him froze his old features, nipped his pointed nose, shrivelled his cheek, stiffened his gait; made his eyes red, his thin lips blue; and spoke out shrewdly in his grating voice. A frosty rime was on his head, and on his eyebrows, and his wiry chin. He carried his own low temperature always about with him; he iced his office in the dog-days; and didn't thaw it one degree at Christmas.",
+    "cn": "哦！斯克鲁奇可真是个一毛不拔、刻薄成性的家伙！一个压榨、拧绞、攫取、搜刮、紧抓不放、贪得无厌的老罪人！他又硬又尖，像块燧石，从来没有哪块钢能从他身上敲出慷慨的火花；他行事诡秘，沉默寡言，孤僻得像只牡蛎。他内心的冷酷冻僵了他那苍老的面容，冻尖了他的鼻子，冻皱了他的面颊，冻僵了他的步态；使他两眼发红，薄薄的嘴唇发青；也在他那刺耳的声音里尖刻地流露出来。他的头上、眉毛上和硬邦邦的下巴上都结着一层白霜。他走到哪里，就把他那份低温带到哪里；三伏天里，他的办公室冷若冰窖；到了圣诞节，也不肯让它回暖一度。"
+   },
+   {
+    "en": "External heat and cold had little influence on Scrooge. No warmth could warm, no wintry weather chill him. No wind that blew was bitterer than he, no falling snow was more intent upon its purpose, no pelting rain less open to entreaty. Foul weather didn't know where to have him. The heaviest rain, and snow, and hail, and sleet, could boast of the advantage over him in only one respect. They often \"came down\" handsomely, and Scrooge never did.",
+    "cn": "外界的冷热对斯克鲁奇几乎没有影响。再暖和的天气也暖不了他，再寒冷的冬天也冻不着他。没有哪一阵风比他更刺骨，没有哪一场雪比他更执着，没有哪一场暴雨比他更不听人恳求。坏天气都拿他没办法。最大的雨、雪、冰雹和雨夹雪，只有在一点上胜过他：它们常常慷慨地“降下来”，而斯克鲁奇却从来不肯“降尊纡贵”。"
+   }
+  ]
+ },
+ {
+  "id": "c7",
+  "title": "Treasure Island (Chapter 1)",
+  "titleCn": "金银岛（第一章）",
+  "category": "classic",
+  "level": "intermediate",
+  "source": "Robert Louis Stevenson, 1883",
+  "emoji": "🏴‍☠️",
+  "paragraphs": [
+   {
+    "en": "Squire Trelawney, Dr. Livesey, and the rest of these gentlemen having asked me to write down the whole particulars about Treasure Island, from the beginning to the end, keeping nothing back but the bearings of the island, and that only because there is still treasure not yet lifted, I take up my pen in the year of grace 17—, and go back to the time when my father kept the Admiral Benbow inn and the brown old seaman with the sabre cut first took up his lodging under our roof.",
+    "cn": "特里劳尼乡绅、利弗西医生和其他几位先生要我把金银岛的全部详情从头到尾写下来，什么都不要隐瞒，只是不要写出岛的方位——那也仅仅是因为岛上还有财宝没有运走。于是，在公元17××年，我提起笔来，回到当年我父亲开“本葆将军”旅店、那个脸上带着刀疤的黝黑老水手初次来我们店里投宿的时候。"
+   },
+   {
+    "en": "I remember him as if it were yesterday, as he came plodding to the inn door, his sea-chest following behind him in a hand-barrow--a tall, strong, heavy, nut-brown man, his tarry pigtail falling over the shoulder of his soiled blue coat, his hands ragged and scarred, with black, broken nails, and the sabre cut across one cheek, a dirty, livid white. I remember him looking round the cove and whistling to himself as he did so, and then breaking out in that old sea-song that he sang so often afterwards:",
+    "cn": "我至今记得他，就像是昨天的事一样：他拖着沉重的脚步来到旅店门口，身后有人用一辆手推车推着他的航海箱——他是个高大、结实、魁梧的汉子，皮肤晒成了栗色，一条沾满柏油的辫子垂在他那件脏兮兮的蓝外套肩上，双手粗糙，满是伤疤，指甲又黑又破，一边脸颊上横着一道刀疤，呈现出肮脏的青白色。我记得他一边打量着小海湾，一边自顾自地吹着口哨，接着突然唱起了那首古老的水手歌，这首歌后来他常常唱："
+   },
+   {
+    "en": "“Fifteen men on the dead man’s chest--\nYo-ho-ho, and a bottle of rum!”",
+    "cn": "“死人箱上十五个汉——\n哟嗬嗬，再来一瓶朗姆酒！”"
+   },
+   {
+    "en": "in the high, old tottering voice that seemed to have been tuned and broken at the capstan bars. Then he rapped on the door with a bit of stick like a handspike that he carried, and when my father appeared, called roughly for a glass of rum. This, when it was brought to him, he drank slowly, like a connoisseur, lingering on the taste and still looking about him at the cliffs and up at our signboard.",
+    "cn": "他的嗓音又高又老，颤颤巍巍，仿佛是在绞盘杆旁边喊号子时练成又喊破了的。接着，他用随身带着的一根像绞盘棒似的棍子敲了敲门，等我父亲出来，便粗声粗气地要一杯朗姆酒。酒端来后，他像个行家似的慢慢品着，细细回味，一边仍旧四下打量着周围的悬崖，又抬头看看我们的招牌。"
+   },
+   {
+    "en": "“This is a handy cove,” says he at length; “and a pleasant sittyated grog-shop. Much company, mate?”",
+    "cn": "“这海湾挺方便，”他终于开口说，“这酒馆的位置也挺不赖。客人多吗，伙计？”"
+   },
+   {
+    "en": "My father told him no, very little company, the more was the pity.",
+    "cn": "我父亲告诉他不多，客人很少，真是可惜。"
+   },
+   {
+    "en": "“Well, then,” said he, “this is the berth for me. Here you, matey,” he cried to the man who trundled the barrow; “bring up alongside and help up my chest. I’ll stay here a bit,” he continued. “I’m a plain man; rum and bacon and eggs is what I want, and that head up there for to watch ships off. What you mought call me? You mought call me captain. Oh, I see what you’re at--there”; and he threw down three or four gold pieces on the threshold. “You can tell me when I’ve worked through that,” says he, looking as fierce as a commander.",
+    "cn": "“那好，”他说，“这儿就是我的泊位了。喂，伙计，”他朝推车的人喊道，“靠过来，帮我把箱子抬上去。我要在这儿住些日子，”他接着说，“我是个简单的人，有朗姆酒、熏肉和鸡蛋就行，再有上面那个岬角，好让我看看过往的船。你们该怎么称呼我？就叫我船长吧。哦，我明白你们的意思——拿着”；说着他把三四枚金币扔在门槛上。“等我把这些花完了，你们再告诉我，”他说，那副神气凶得像个司令官。"
+   },
+   {
+    "en": "And indeed bad as his clothes were and coarsely as he spoke, he had none of the appearance of a man who sailed before the mast, but seemed like a mate or skipper accustomed to be obeyed or to strike. The man who came with the barrow told us the mail had set him down the morning before at the Royal George, that he had inquired what inns there were along the coast, and hearing ours well spoken of, I suppose, and described as lonely, had chosen it from the others for his place of residence. And that was all we could learn of our guest.",
+    "cn": "说真的，他虽然衣衫褴褛、言语粗鲁，却一点也不像个普通水手，倒像个惯于发号施令、动辄打人的大副或船长。推车来的人告诉我们，他是前一天早上搭邮车在“乔治国王”旅店下车的，打听了沿海一带有哪些客栈，大概是听人说我们这家口碑不错，又说地方偏僻，就从众多客栈里挑中了这里住下。关于这位房客，我们所能打听到的就只有这些了。"
+   }
+  ]
+ },
+ {
+  "id": "c8",
+  "title": "The Wonderful Wizard of Oz (Chapter 1)",
+  "titleCn": "绿野仙踪（第一章）",
+  "category": "classic",
+  "level": "beginner",
+  "source": "L. Frank Baum, 1900",
+  "emoji": "🌪️",
+  "paragraphs": [
+   {
+    "en": "Dorothy lived in the midst of the great Kansas prairies, with Uncle Henry, who was a farmer, and Aunt Em, who was the farmer’s wife. Their house was small, for the lumber to build it had to be carried by wagon many miles. There were four walls, a floor and a roof, which made one room; and this room contained a rusty looking cookstove, a cupboard for the dishes, a table, three or four chairs, and the beds. Uncle Henry and Aunt Em had a big bed in one corner, and Dorothy a little bed in another corner. There was no garret at all, and no cellar—except a small hole dug in the ground, called a cyclone cellar, where the family could go in case one of those great whirlwinds arose, mighty enough to crush any building in its path. It was reached by a trap door in the middle of the floor, from which a ladder led down into the small, dark hole.",
+    "cn": "多萝西住在堪萨斯大草原的中央，和她一起生活的有亨利叔叔和埃姆婶婶。亨利叔叔是个农夫，埃姆婶婶是农夫的妻子。他们的房子很小，因为盖房子用的木材得用马车从好多英里外运来。房子有四面墙、一层地板和一个屋顶，只有一个房间；房间里有一个锈迹斑斑的炉灶、一个放碗碟的橱柜、一张桌子、三四把椅子，还有几张床。亨利叔叔和埃姆婶婶的大床放在一个角落里，多萝西的小床放在另一个角落里。房子根本没有阁楼，也没有地窖——只在地上挖了一个小坑，叫作“龙卷风地窖”。万一刮起那种能摧毁沿途一切房屋的大旋风，一家人就可以躲进去。地板中央有一扇活板门，从那里顺着梯子下去，就是那个又小又黑的坑。"
+   },
+   {
+    "en": "When Dorothy stood in the doorway and looked around, she could see nothing but the great gray prairie on every side. Not a tree nor a house broke the broad sweep of flat country that reached to the edge of the sky in all directions. The sun had baked the plowed land into a gray mass, with little cracks running through it. Even the grass was not green, for the sun had burned the tops of the long blades until they were the same gray color to be seen everywhere. Once the house had been painted, but the sun blistered the paint and the rains washed it away, and now the house was as dull and gray as everything else.",
+    "cn": "多萝西站在门口向四周望去，除了一望无际的灰色草原，什么也看不见。平坦的大地向四面八方延伸，一直伸到天边，没有一棵树，也没有一座房子。太阳把犁过的土地晒成了灰色的硬块，上面布满了细细的裂缝。连草都不是绿的，因为太阳把长长的草叶尖晒焦了，变成了和四处一样的灰色。这座房子曾经刷过油漆，可是太阳把油漆晒得起了泡，雨水又把它冲掉了，如今房子也和别的一切一样，又暗淡又灰扑扑的。"
+   },
+   {
+    "en": "When Aunt Em came there to live she was a young, pretty wife. The sun and wind had changed her, too. They had taken the sparkle from her eyes and left them a sober gray; they had taken the red from her cheeks and lips, and they were gray also. She was thin and gaunt, and never smiled now. When Dorothy, who was an orphan, first came to her, Aunt Em had been so startled by the child’s laughter that she would scream and press her hand upon her heart whenever Dorothy’s merry voice reached her ears; and she still looked at the little girl with wonder that she could find anything to laugh at.",
+    "cn": "埃姆婶婶刚来这里生活的时候，还是个年轻漂亮的妻子。太阳和风也把她改变了。它们夺走了她眼中的光彩，只留下一片沉闷的灰色；它们夺走了她脸颊和嘴唇上的红润，让它们也变成了灰色。她又瘦又憔悴，现在从来不笑。多萝西是个孤儿，她刚来的时候，埃姆婶婶被这孩子的笑声吓了一跳，每当多萝西欢快的声音传进她的耳朵，她都会尖叫一声，用手按住胸口；直到现在，她看着这个小姑娘时仍然觉得奇怪：她怎么还能找到值得笑的事呢？"
+   },
+   {
+    "en": "Uncle Henry never laughed. He worked hard from morning till night and did not know what joy was. He was gray also, from his long beard to his rough boots, and he looked stern and solemn, and rarely spoke.",
+    "cn": "亨利叔叔从来不笑。他从早到晚辛苦干活，不知道快乐是什么。他也是灰色的，从长长的胡子到粗糙的靴子都是。他看上去严厉又严肃，很少说话。"
+   },
+   {
+    "en": "It was Toto that made Dorothy laugh, and saved her from growing as gray as her other surroundings. Toto was not gray; he was a little black dog, with long silky hair and small black eyes that twinkled merrily on either side of his funny, wee nose. Toto played all day long, and Dorothy played with him, and loved him dearly.",
+    "cn": "是托托让多萝西欢笑，使她没有像周围的一切那样变得灰暗。托托不是灰色的；它是一只小黑狗，长着长长的、丝一样的毛，一对小小的黑眼睛在它那滑稽的小鼻子两边快活地闪着光。托托整天玩耍，多萝西就陪它玩，她非常爱它。"
+   },
+   {
+    "en": "Today, however, they were not playing. Uncle Henry sat upon the doorstep and looked anxiously at the sky, which was even grayer than usual. Dorothy stood in the door with Toto in her arms, and looked at the sky too. Aunt Em was washing the dishes.",
+    "cn": "不过，今天他们没有玩。亨利叔叔坐在门口的台阶上，焦急地望着天空，天色比平时更灰暗。多萝西抱着托托站在门口，也望着天空。埃姆婶婶正在洗碗。"
+   },
+   {
+    "en": "From the far north they heard a low wail of the wind, and Uncle Henry and Dorothy could see where the long grass bowed in waves before the coming storm. There now came a sharp whistling in the air from the south, and as they turned their eyes that way they saw ripples in the grass coming from that direction also.",
+    "cn": "他们听见遥远的北方传来低低的风的呜咽声，亨利叔叔和多萝西看见长长的草在即将到来的风暴前像波浪一样弯下了腰。这时，南边的空中也响起一阵尖厉的呼啸声，他们把目光转向那边，看见那个方向的草也泛起了一道道波纹。"
+   }
+  ]
+ },
+ {
+  "id": "c9",
+  "title": "The Adventures of Tom Sawyer (Chapter 2)",
+  "titleCn": "汤姆·索亚历险记（第二章 刷篱笆）",
+  "category": "classic",
+  "level": "intermediate",
+  "source": "Mark Twain, 1876",
+  "emoji": "🎨",
+  "paragraphs": [
+   {
+    "en": "Saturday morning was come, and all the summer world was bright and fresh, and brimming with life. There was a song in every heart; and if the heart was young the music issued at the lips. There was cheer in every face and a spring in every step. The locust-trees were in bloom and the fragrance of the blossoms filled the air. Cardiff Hill, beyond the village and above it, was green with vegetation and it lay just far enough away to seem a Delectable Land, dreamy, reposeful, and inviting.",
+    "cn": "星期六早晨到了，整个夏日世界明亮而清新，充满了生机。每个人心里都有一支歌；年轻的心更是把歌唱出了口。每张脸上都洋溢着喜悦，每个人的脚步都轻快有力。刺槐树正开着花，空气中弥漫着花香。村子那头高处的卡迪夫山一片葱绿，远近恰到好处，看上去就像一片“乐土”，如梦似幻，宁静安详，引人向往。"
+   },
+   {
+    "en": "Tom appeared on the sidewalk with a bucket of whitewash and a long-handled brush. He surveyed the fence, and all gladness left him and a deep melancholy settled down upon his spirit. Thirty yards of board fence nine feet high. Life to him seemed hollow, and existence but a burden. Sighing, he dipped his brush and passed it along the topmost plank; repeated the operation; did it again; compared the insignificant whitewashed streak with the far-reaching continent of unwhitewashed fence, and sat down on a tree-box discouraged. Jim came skipping out at the gate with a tin pail, and singing Buffalo Gals. Bringing water from the town pump had always been hateful work in Tom’s eyes, before, but now it did not strike him so. He remembered that there was company at the pump. White, mulatto, and negro boys and girls were always there waiting their turns, resting, trading playthings, quarrelling, fighting, skylarking. And he remembered that although the pump was only a hundred and fifty yards off, Jim never got back with a bucket of water under an hour—and even then somebody generally had to go after him. Tom said:",
+    "cn": "汤姆出现在人行道上，提着一桶石灰浆和一把长柄刷子。他打量了一下篱笆，所有的快乐顿时烟消云散，一股深深的忧郁笼罩了他的心头。三十码长、九英尺高的木板篱笆啊。他觉得人生空虚，活着不过是一种负担。他叹着气，把刷子蘸了蘸，沿着最上面那块木板刷过去；又刷了一遍；再刷一遍；然后把刷白的那一小道和还没刷的那一大片“大陆”比了比，泄气地在一个护树木箱上坐了下来。吉姆提着一只铁皮桶，蹦蹦跳跳地从大门里出来，嘴里唱着《水牛城的姑娘们》。从前，到镇上的水泵那儿去打水，在汤姆眼里一向是件讨厌的差事，可现在他却不这么想了。他想起水泵那儿总有许多伙伴。白人、混血儿和黑人孩子，男孩女孩，总在那儿等着排队，歇歇脚，交换玩具，吵嘴，打架，嬉笑胡闹。他还想起，水泵虽然只有一百五十码远，吉姆打一桶水却从来没有不到一个钟头就回来的——就算那样，通常还得有人去把他叫回来。汤姆说："
+   },
+   {
+    "en": "“Say, Jim, I’ll fetch the water if you’ll whitewash some.”",
+    "cn": "“喂，吉姆，你要是肯替我刷一会儿，我就替你去打水。”"
+   },
+   {
+    "en": "Jim shook his head and said:",
+    "cn": "吉姆摇摇头说："
+   },
+   {
+    "en": "“Can’t, Mars Tom. Ole missis, she tole me I got to go an’ git dis water an’ not stop foolin’ roun’ wid anybody. She say she spec’ Mars Tom gwine to ax me to whitewash, an’ so she tole me go ’long an’ ’tend to my own business—she ’lowed she’d ’tend to de whitewashin’.”",
+    "cn": "“不行啊，汤姆少爷。老太太吩咐过我，叫我去打水，不许在路上跟谁瞎胡闹。她说她料到汤姆少爷会叫我刷墙，所以叫我只管干自己的活儿——她说刷墙的事她自己会来管。”"
+   },
+   {
+    "en": "“Oh, never you mind what she said, Jim. That’s the way she always talks. Gimme the bucket—I won’t be gone only a a minute. She won’t ever know.”",
+    "cn": "“哎，别管她说什么，吉姆。她一向就是这么说话的。把桶给我——我一会儿就回来。她永远不会知道的。”"
+   },
+   {
+    "en": "“Oh, I dasn’t, Mars Tom. Ole missis she’d take an’ tar de head off’n me. ’Deed she would.”",
+    "cn": "“哦，我可不敢，汤姆少爷。老太太会把我的脑袋拧下来的。她真会的。”"
+   },
+   {
+    "en": "“She! She never licks anybody—whacks ’em over the head with her thimble—and who cares for that, I’d like to know. She talks awful, but talk don’t hurt—anyways it don’t if she don’t cry. Jim, I’ll give you a marvel. I’ll give you a white alley!”",
+    "cn": "“她！她从来不打人——顶多用顶针敲敲人的脑袋——我倒想知道谁会在乎那个。她说起话来凶得很，可说话又伤不了人——反正只要她不哭就伤不了人。吉姆，我给你一颗弹子。我给你一颗白石弹子！”"
+   },
+   {
+    "en": "Jim began to waver.",
+    "cn": "吉姆开始动摇了。"
+   },
+   {
+    "en": "“White alley, Jim! And it’s a bully taw.”",
+    "cn": "“白石弹子啊，吉姆！这可是一颗顶呱呱的打弹。”"
+   },
+   {
+    "en": "“My! Dat’s a mighty gay marvel, I tell you! But Mars Tom I’s powerful ’fraid ole missis—”",
+    "cn": "“哎呀！我说，这弹子可真漂亮！可是汤姆少爷，我实在怕老太太——”"
+   },
+   {
+    "en": "“And besides, if you will I’ll show you my sore toe.”",
+    "cn": "“还有，你要是肯干，我就让你看看我那只受伤的脚趾头。”"
+   },
+   {
+    "en": "Jim was only human—this attraction was too much for him. He put down his pail, took the white alley, and bent over the toe with absorbing interest while the bandage was being unwound. In another moment he was flying down the street with his pail and a tingling rear, Tom was whitewashing with vigor, and Aunt Polly was retiring from the field with a slipper in her hand and triumph in her eye.",
+    "cn": "吉姆毕竟只是个凡人——这个诱惑对他来说实在太大了。他放下桶，接过白石弹子，在汤姆解开绷带的时候，弯下腰全神贯注地看着那只脚趾。转眼间，他就提着桶、捂着火辣辣的屁股沿街飞奔而去；汤姆则在使劲地刷着篱笆；波莉姨妈手里拿着一只拖鞋，眼里带着胜利的神色，从“战场”上撤了下来。"
+   }
+  ]
+ },
+ {
+  "id": "c10",
+  "title": "Jane Eyre (Chapter 1)",
+  "titleCn": "简·爱（第一章）",
+  "category": "classic",
+  "level": "advanced",
+  "source": "Charlotte Brontë, 1847",
+  "emoji": "🔥",
+  "paragraphs": [
+   {
+    "en": "There was no possibility of taking a walk that day. We had been wandering, indeed, in the leafless shrubbery an hour in the morning; but since dinner (Mrs. Reed, when there was no company, dined early) the cold winter wind had brought with it clouds so sombre, and a rain so penetrating, that further outdoor exercise was now out of the question.",
+    "cn": "那天是不可能出去散步了。其实，早上我们已经在叶子落光的灌木丛中漫步了一个钟头；可是从午饭以后（没有客人的时候，里德太太总是很早吃午饭），凛冽的冬风就带来了阴沉沉的乌云和冷彻骨髓的冷雨，再到户外活动是根本不可能了。"
+   },
+   {
+    "en": "I was glad of it: I never liked long walks, especially on chilly afternoons: dreadful to me was the coming home in the raw twilight, with nipped fingers and toes, and a heart saddened by the chidings of Bessie, the nurse, and humbled by the consciousness of my physical inferiority to Eliza, John, and Georgiana Reed.",
+    "cn": "我倒为此感到高兴：我从来不喜欢走远路，尤其是在寒冷的下午。在阴冷的暮色中回家，手指和脚趾冻得发麻，心里因为保姆贝茜的责骂而难过，又因为意识到自己在体格上不如伊丽莎、约翰和乔治亚娜·里德而感到自卑——这对我来说实在是件可怕的事。"
+   },
+   {
+    "en": "The said Eliza, John, and Georgiana were now clustered round their mama in the drawing-room: she lay reclined on a sofa by the fireside, and with her darlings about her (for the time neither quarrelling nor crying) looked perfectly happy. Me, she had dispensed from joining the group; saying, “She regretted to be under the necessity of keeping me at a distance; but that until she heard from Bessie, and could discover by her own observation, that I was endeavouring in good earnest to acquire a more sociable and childlike disposition, a more attractive and sprightly manner—something lighter, franker, more natural, as it were—she really must exclude me from privileges intended only for contented, happy, little children.”",
+    "cn": "上面说到的伊丽莎、约翰和乔治亚娜，这时正在客厅里围在他们妈妈身边：她斜靠在炉边的沙发上，心肝宝贝们簇拥着她（这会儿他们既不吵也不哭），看上去十分幸福。她却免了我加入他们的行列；她说：“她很遗憾，不得不让我离得远远的；可是，除非她从贝茜那里听说，并且亲眼看出，我确实在认真努力，养成一种更合群、更像孩子的性情，一种更讨人喜欢、更活泼的举止——也就是说，更轻快、更坦率、更自然一些——否则，她实在只能不让我享受那些专为知足快乐的小孩子准备的特权。”"
+   },
+   {
+    "en": "“What does Bessie say I have done?” I asked.",
+    "cn": "“贝茜说我做了什么事？”我问。"
+   },
+   {
+    "en": "“Jane, I don’t like cavillers or questioners; besides, there is something truly forbidding in a child taking up her elders in that manner. Be seated somewhere; and until you can speak pleasantly, remain silent.”",
+    "cn": "“简，我不喜欢爱挑剔、爱追问的人；再说，一个孩子这样顶撞长辈，实在是很讨人嫌的。找个地方坐下；在你能好好说话之前，就闭上嘴吧。”"
+   },
+   {
+    "en": "A breakfast-room adjoined the drawing-room, I slipped in there. It contained a bookcase: I soon possessed myself of a volume, taking care that it should be one stored with pictures. I mounted into the window-seat: gathering up my feet, I sat cross-legged, like a Turk; and, having drawn the red moreen curtain nearly close, I was shrined in double retirement.",
+    "cn": "客厅隔壁是一间早餐室，我悄悄溜了进去。那里有一个书架：我很快就拿到了一本书，特意挑了一本插图很多的。我爬上窗台，把脚缩上来，像土耳其人那样盘腿坐着；再把红色的波纹呢窗帘拉得差不多合拢，这样我就被双重地隐藏了起来。"
+   },
+   {
+    "en": "Folds of scarlet drapery shut in my view to the right hand; to the left were the clear panes of glass, protecting, but not separating me from the drear November day. At intervals, while turning over the leaves of my book, I studied the aspect of that winter afternoon. Afar, it offered a pale blank of mist and cloud; near a scene of wet lawn and storm-beat shrub, with ceaseless rain sweeping away wildly before a long and lamentable blast.",
+    "cn": "右边，一层层猩红色的帷幔挡住了我的视线；左边是明亮的玻璃窗，它保护着我，却又没有把我和十一月阴郁的白天隔开。翻书的间隙，我时而端详这冬日午后的景象。远处是一片苍白空茫的雾霭和云层；近处是湿漉漉的草坪和被风雨摧残的灌木，连绵不断的雨在一阵阵凄厉悠长的狂风前疯狂地横扫而过。"
+   }
+  ]
+ }
+]

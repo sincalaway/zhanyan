@@ -70,20 +70,63 @@ class AudioService {
 
   AudioPlayer? _sentencePlayer;
 
-  /// 在线朗读一段文本，播放完返回 true；加载失败（离线 / 超时 / 太长）返回 false。
+  /// 在线朗读一段文本，播放完返回 true；加载失败（离线 / 超时）返回 false。
+  /// 长段落按句子切成不超过 [maxOnlineChunk] 字符的几段依次播放（接口不接受太长的文本）。
   Future<bool> _playOnline(String text, Accent accent, double rate, int ticket) async {
-    if (!preferOnlineVoice || text.trim().isEmpty || text.length > 600) return false;
+    if (!preferOnlineVoice || text.trim().isEmpty) return false;
     final p = _sentencePlayer ??= AudioPlayer();
-    try {
-      final d = await p.setUrl(sentenceUrl(text, accent, rate)).timeout(const Duration(seconds: 6));
-      if (ticket != _ticket) return true; // 已被新的点击取代，不再回退 TTS
-      if (d != null && d == Duration.zero) return false;
-      await p.play();
-      return true;
-    } catch (e) {
-      debugPrint('online sentence voice failed: $e');
-      return false;
+    var first = true;
+    for (final chunk in splitForOnlineVoice(text)) {
+      if (ticket != _ticket || _stopRequested) return true;
+      try {
+        final d = await p.setUrl(sentenceUrl(chunk, accent, rate)).timeout(const Duration(seconds: 6));
+        if (ticket != _ticket) return true; // 已被新的点击取代，不再回退 TTS
+        if (d != null && d == Duration.zero) return !first;
+        await p.play();
+      } catch (e) {
+        debugPrint('online sentence voice failed: $e');
+        if (first) return false; // 第一段就失败：回退 TTS
+        return true;
+      }
+      first = false;
     }
+    return true;
+  }
+
+  static const maxOnlineChunk = 300;
+
+  /// 按句子把长文本切块（每块 ≤ [maxOnlineChunk] 字符；单句过长时按逗号 / 空格再切）。
+  @visibleForTesting
+  static List<String> splitForOnlineVoice(String text) {
+    final sentences = RegExp(r'[^.!?;:]+[.!?;:]+["\u201d\u2019)]*\s*|[^.!?;:]+$')
+        .allMatches(text.trim())
+        .map((m) => m.group(0)!.trim())
+        .where((e) => e.isNotEmpty);
+    final out = <String>[];
+    var buf = '';
+    void push(String piece) {
+      if (buf.isEmpty) {
+        buf = piece;
+      } else if (buf.length + 1 + piece.length <= maxOnlineChunk) {
+        buf = '$buf $piece';
+      } else {
+        out.add(buf);
+        buf = piece;
+      }
+    }
+
+    for (var sent in sentences) {
+      while (sent.length > maxOnlineChunk) {
+        var cut = sent.lastIndexOf(',', maxOnlineChunk);
+        if (cut < maxOnlineChunk ~/ 3) cut = sent.lastIndexOf(' ', maxOnlineChunk);
+        if (cut <= 0) cut = maxOnlineChunk;
+        push(sent.substring(0, cut + 1).trim());
+        sent = sent.substring(cut + 1).trim();
+      }
+      if (sent.isNotEmpty) push(sent);
+    }
+    if (buf.isNotEmpty) out.add(buf);
+    return out;
   }
 
   String _key(String word, Accent accent) => '${word.trim().toLowerCase()}|${accent.name}';

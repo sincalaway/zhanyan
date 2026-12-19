@@ -23,6 +23,9 @@ class ApiAIProvider implements AIProvider {
           temperature: config.temperature,
           maxTokens: config.maxTokens,
           policy: policy,
+          extraHeaders: Uri.tryParse(config.normalizedBaseUrl)?.host == 'openrouter.ai'
+              ? const {'HTTP-Referer': 'https://sincalaway.github.io/zhanyan/', 'X-Title': 'Zhanyan'}
+              : const {},
           clientFactory: clientFactory,
         );
 
@@ -36,7 +39,7 @@ class ApiAIProvider implements AIProvider {
   @override
   String get name {
     final host = Uri.tryParse(config.normalizedBaseUrl)?.host ?? '';
-    final preset = ApiPreset.all.where((p) => Uri.tryParse(p.baseUrl)?.host == host).firstOrNull;
+    final preset = ApiPreset.forUrl(config.normalizedBaseUrl);
     return '${preset?.name ?? host} · ${config.model}';
   }
 
@@ -44,7 +47,7 @@ class ApiAIProvider implements AIProvider {
     if (config.normalizedBaseUrl.isEmpty || Uri.tryParse(config.normalizedBaseUrl)?.hasScheme != true) {
       throw const AIException(AIErrorType.notConfigured, '请先在「AI 模型配置」里填写接口地址');
     }
-    if (_apiKey == null || _apiKey.isEmpty) {
+    if ((_apiKey == null || _apiKey.isEmpty) && !config.keyOptional) {
       throw const AIException(AIErrorType.notConfigured, '请先在「AI 模型配置」里填写 API Key');
     }
     if (config.model.trim().isEmpty) {
@@ -62,6 +65,17 @@ class ApiAIProvider implements AIProvider {
   Future<String> chat(List<ChatMessage> messages) async {
     _ensureConfigured();
     return _client.complete(messages);
+  }
+
+  /// 列出当前 Key 可用的模型（免费模型排前面）；服务不支持时返回空列表。
+  Future<List<String>> listModels() async {
+    if (config.normalizedBaseUrl.isEmpty) return const [];
+    final models = await _client.listModels() ?? const [];
+    final sorted = [...models]..sort((a, b) {
+        final fa = a.endsWith(':free') ? 0 : 1, fb = b.endsWith(':free') ? 0 : 1;
+        return fa != fb ? fa - fb : a.compareTo(b);
+      });
+    return sorted;
   }
 
   @override

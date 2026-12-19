@@ -22,6 +22,7 @@ class OpenAICompatibleClient {
     this.maxTokens = 800,
     this.policy = HttpPolicy.standard,
     this.extraBody = const {},
+    this.extraHeaders = const {},
     http.Client Function()? clientFactory,
   }) : _clientFactory = clientFactory ?? http.Client.new;
 
@@ -34,6 +35,19 @@ class OpenAICompatibleClient {
 
   /// 后端特有参数（例如 llama-server 的 n_ctx 相关参数）。
   final Map<String, dynamic> extraBody;
+
+  /// 服务商要求的额外请求头（如 OpenRouter 的 HTTP-Referer / X-Title）。
+  final Map<String, String> extraHeaders;
+
+  /// 推理类模型（gpt-5、o 系列等）不接受 temperature / max_tokens：
+  /// 第一次被 400 拒绝后改用 max_completion_tokens 且不传 temperature，之后保持。
+  bool _reasoningCompat = false;
+
+  static bool isParamRejection(AIException e) {
+    if (e.statusCode != 400 && e.statusCode != 422) return false;
+    final m = e.message.toLowerCase();
+    return m.contains('max_tokens') || m.contains('temperature') || m.contains('max_completion_tokens');
+  }
   final http.Client Function() _clientFactory;
 
   Uri get _chatUri => Uri.parse('$baseUrl/chat/completions');
@@ -43,13 +57,16 @@ class OpenAICompatibleClient {
         'Content-Type': 'application/json',
         'Accept': 'application/json, text/event-stream',
         if (apiKey != null && apiKey!.isNotEmpty) 'Authorization': 'Bearer $apiKey',
+        ...extraHeaders,
       };
 
   String _body(List<ChatMessage> messages, {required bool stream, int? maxTokens}) => jsonEncode({
         'model': model,
         'messages': messages.map((m) => m.toOpenAI()).toList(),
-        'temperature': temperature,
-        'max_tokens': maxTokens ?? this.maxTokens,
+        if (!_reasoningCompat) 'temperature': temperature,
+        if (!_reasoningCompat) 'max_tokens': maxTokens ?? this.maxTokens,
+        // 推理模型的思考也计入上限，给足余量
+        if (_reasoningCompat) 'max_completion_tokens': (maxTokens ?? this.maxTokens) * 4,
         'stream': stream,
         ...extraBody,
       });
@@ -116,6 +133,10 @@ class OpenAICompatibleClient {
           cancelOnError: true,
         );
       } catch (e) {
+        if (e is AIException && !_reasoningCompat && isParamRejection(e)) {
+          _reasoningCompat = true;
+          return start();
+        }
         controller.addError(_wrap(e));
         await controller.close();
         client?.close();
@@ -154,6 +175,10 @@ class OpenAICompatibleClient {
         }
       }, shouldRetry: _retryable);
     } catch (e) {
+      if (e is AIException && !_reasoningCompat && isParamRejection(e)) {
+        _reasoningCompat = true;
+        return complete(messages, maxTokens: maxTokens);
+      }
       throw _wrap(e);
     }
   }

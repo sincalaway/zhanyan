@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/widgets/common.dart';
 import '../../ai_providers.dart';
 import '../../data/models/ai_config.dart';
+import '../../data/providers/api_ai_provider.dart';
 import '../../data/providers/ai_provider.dart';
 import '../../data/providers/ollama_ai_provider.dart';
 
@@ -29,6 +30,8 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
   late final _ollamaUrl = TextEditingController(text: _cfg.ollama.baseUrl);
   late final _ollamaModel = TextEditingController(text: _cfg.ollama.model);
   List<String> _ollamaModels = const [];
+  List<String> _apiModels = const [];
+  String _modelFilter = '';
   bool _loadingModels = false;
   // llama.cpp
   late final _llamaUrl = TextEditingController(text: _cfg.llamaCpp.baseUrl);
@@ -88,6 +91,26 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
     }
   }
 
+  Future<void> _fetchApiModels() async {
+    setState(() => _loadingModels = true);
+    try {
+      final key = _keyEdited ? _key.text.trim() : ref.read(aiConfigProvider.notifier).apiKey;
+      final models = await ApiAIProvider(config: _formApi, apiKey: key).listModels();
+      if (!mounted) return;
+      setState(() {
+        _apiModels = models;
+        _modelFilter = '';
+      });
+      if (models.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('该服务没有返回模型列表，请手动填写模型名称')));
+      }
+    } on AIException catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+    } finally {
+      if (mounted) setState(() => _loadingModels = false);
+    }
+  }
+
   Future<void> _save({bool silent = false}) async {
     await ref.read(aiConfigProvider.notifier).save(
           backend: _cfg.backend,
@@ -132,6 +155,7 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
     setState(() {
       _baseUrl.text = p.baseUrl;
       _model.text = p.model;
+      _apiModels = const [];
       _conn = _ConnState.unknown;
     });
   }
@@ -294,6 +318,21 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                   onPressed: () => _applyPreset(p),
                 ),
             ]),
+            Builder(builder: (_) {
+              final p = ApiPreset.forUrl(_baseUrl.text);
+              if (p == null) {
+                return Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text('其他兼容 OpenAI 接口的服务（vLLM、LM Studio、one-api 等）直接填 Base URL 即可',
+                      style: theme.textTheme.bodySmall),
+                );
+              }
+              return Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(p.keyUrl == null ? '${p.name}：${p.note}' : '${p.name}：${p.note}。Key 申请：${p.keyUrl}',
+                    style: theme.textTheme.bodySmall),
+              );
+            }),
             const SizedBox(height: 12),
             TextField(
               controller: _baseUrl,
@@ -307,7 +346,9 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
               obscureText: _obscure,
               decoration: InputDecoration(
                 labelText: 'API Key',
-                hintText: saved.hasApiKey ? '已保存（留空则不修改）' : 'sk-...',
+                hintText: saved.hasApiKey
+                    ? '已保存（留空则不修改）'
+                    : (_formApi.keyOptional ? '本地服务可留空' : 'sk-...'),
                 helperText: '保存在系统安全存储中，不会上传或写入代码',
                 suffixIcon: IconButton(
                   icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
@@ -333,11 +374,47 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                 ),
               ),
             const SizedBox(height: 12),
-            TextField(
-              controller: _model,
-              decoration: const InputDecoration(labelText: '模型名称', hintText: 'deepseek-chat'),
-              onChanged: (_) => setState(() => _conn = _ConnState.unknown),
-            ),
+            Row(children: [
+              Expanded(
+                child: TextField(
+                  controller: _model,
+                  decoration: const InputDecoration(labelText: '模型名称', hintText: 'deepseek-chat'),
+                  onChanged: (_) => setState(() => _conn = _ConnState.unknown),
+                ),
+              ),
+              const SizedBox(width: 8),
+              OutlinedButton(
+                onPressed: _loadingModels ? null : _fetchApiModels,
+                child: _loadingModels
+                    ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                    : const Text('获取模型'),
+              ),
+            ]),
+            if (_apiModels.isNotEmpty) ...[
+              if (_apiModels.length > 12) ...[
+                const SizedBox(height: 8),
+                TextField(
+                  decoration: InputDecoration(
+                    isDense: true,
+                    prefixIcon: const Icon(Icons.search_rounded, size: 20),
+                    hintText: '筛选 ${_apiModels.length} 个模型（如 free、qwen、deepseek）',
+                  ),
+                  onChanged: (v) => setState(() => _modelFilter = v.trim().toLowerCase()),
+                ),
+              ],
+              const SizedBox(height: 8),
+              Wrap(spacing: 6, runSpacing: 6, children: [
+                for (final m in _apiModels.where((m) => m.toLowerCase().contains(_modelFilter)).take(40))
+                  ChoiceChip(
+                    label: Text(m),
+                    selected: _model.text == m,
+                    onSelected: (_) => setState(() {
+                      _model.text = m;
+                      _conn = _ConnState.unknown;
+                    }),
+                  ),
+              ]),
+            ],
             ],
             const SizedBox(height: 16),
             Row(children: [

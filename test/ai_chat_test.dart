@@ -52,6 +52,63 @@ void main() {
   });
 
   group('ApiAIProvider', () {
+    test('预设：OpenRouter / NVIDIA / B.AI / AMD Lemonade', () {
+      expect(ApiPreset.forUrl('https://openrouter.ai/api/v1')?.name, 'OpenRouter');
+      expect(ApiPreset.forUrl('https://integrate.api.nvidia.com/v1/')?.name, '英伟达 NVIDIA');
+      expect(ApiPreset.forUrl('https://api.b.ai/v1')?.name, 'B.AI');
+      expect(ApiPreset.forUrl('http://localhost:13305/api/v1')?.keyOptional, isTrue);
+      expect(isLocalBaseUrl('http://192.168.1.8:13305/api/v1'), isTrue);
+      expect(isLocalBaseUrl('http://172.20.0.2:8000/v1'), isTrue);
+      expect(isLocalBaseUrl('https://api.b.ai/v1'), isFalse);
+      expect(const ApiConfig(baseUrl: 'http://192.168.1.8:13305/api/v1').keyOptional, isTrue);
+      expect(const AIConfig(api: ApiConfig(baseUrl: 'http://localhost:13305/api/v1')).ready, isTrue);
+      expect(const AIConfig(api: ApiConfig(baseUrl: 'https://openrouter.ai/api/v1')).ready, isFalse);
+    });
+
+    test('本地服务无需 Key；OpenRouter 带上来源请求头', () async {
+      http.BaseRequest? seen;
+      final local = ApiAIProvider(
+        config: const ApiConfig(baseUrl: 'http://localhost:13305/api/v1', model: 'Qwen3-4B'),
+        apiKey: null,
+        policy: fastPolicy,
+        clientFactory: streamingClient(sse(['ok']), onRequest: (r) => seen = r),
+      );
+      expect((await local.streamChat(const [ChatMessage.user('hi')]).toList()).join(), 'ok');
+      expect(seen!.url.toString(), 'http://localhost:13305/api/v1/chat/completions');
+      expect(seen!.headers.containsKey('Authorization'), isFalse);
+
+      final or = ApiAIProvider(
+        config: const ApiConfig(baseUrl: 'https://openrouter.ai/api/v1', model: 'openrouter/auto'),
+        apiKey: 'sk-or',
+        policy: fastPolicy,
+        clientFactory: streamingClient(sse(['ok']), onRequest: (r) => seen = r),
+      );
+      await or.streamChat(const [ChatMessage.user('hi')]).toList();
+      expect(seen!.headers['X-Title'], 'Zhanyan');
+    });
+
+    test('推理模型拒绝 max_tokens/temperature 时自动改参数重试', () async {
+      final bodies = <Map>[];
+      final p = ApiAIProvider(
+        config: cfg,
+        apiKey: 'k',
+        policy: fastPolicy,
+        clientFactory: () => MockClient.streaming((req, _) async {
+          final b = jsonDecode((req as http.Request).body) as Map;
+          bodies.add(b);
+          if (b.containsKey('max_tokens')) {
+            return http.StreamedResponse(
+                Stream.value(utf8.encode('{"error":{"message":"Unsupported parameter: max_tokens"}}')), 400);
+          }
+          return http.StreamedResponse(Stream.value(utf8.encode(sse(['ok']))), 200);
+        }),
+      );
+      expect((await p.streamChat(const [ChatMessage.user('hi')]).toList()).join(), 'ok');
+      expect(bodies.length, 2);
+      expect(bodies.last.containsKey('temperature'), isFalse);
+      expect(bodies.last['max_completion_tokens'], isNotNull);
+    });
+
     test('流式输出逐段返回，并带上鉴权与 stream 参数', () async {
       http.BaseRequest? seen;
       final p = ApiAIProvider(

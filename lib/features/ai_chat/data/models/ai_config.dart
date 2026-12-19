@@ -91,19 +91,52 @@ String _trimSlash(String url) {
   return u;
 }
 
+/// 地址是否指向本机 / 局域网（本地推理服务通常不需要 API Key）。
+bool isLocalBaseUrl(String url) {
+  final host = Uri.tryParse(url.trim())?.host.toLowerCase() ?? '';
+  if (host.isEmpty) return false;
+  if (host == 'localhost' || host.endsWith('.local') || host == '::1' || host == '[::1]') return true;
+  final p = host.split('.').map(int.tryParse).toList();
+  if (p.length != 4 || p.any((e) => e == null)) return false;
+  final a = p[0]!, b = p[1]!;
+  return a == 127 || a == 10 || (a == 192 && b == 168) || (a == 172 && b >= 16 && b <= 31) || (a == 169 && b == 254);
+}
+
 /// 云端 API 常用服务商预设（均为 OpenAI 兼容接口）。
 class ApiPreset {
-  const ApiPreset(this.name, this.baseUrl, this.model, this.note);
+  const ApiPreset(this.name, this.baseUrl, this.model, this.note, {this.keyUrl, this.keyOptional = false});
   final String name;
   final String baseUrl;
   final String model;
   final String note;
+
+  /// 申请 API Key 的页面。
+  final String? keyUrl;
+
+  /// 不需要 API Key（本地服务）。
+  final bool keyOptional;
+
+  static ApiPreset? forUrl(String url) {
+    final u = url.trim().replaceAll(RegExp(r'/+$'), '');
+    final host = Uri.tryParse(u)?.host;
+    return all.where((p) => p.baseUrl == u).firstOrNull ??
+        all.where((p) => !p.keyOptional && Uri.tryParse(p.baseUrl)?.host == host).firstOrNull;
+  }
 
   static const all = [
     ApiPreset('DeepSeek', 'https://api.deepseek.com/v1', 'deepseek-chat', '中文好、价格低'),
     ApiPreset('通义千问', 'https://dashscope.aliyuncs.com/compatible-mode/v1', 'qwen-plus', '阿里云百炼，有免费额度'),
     ApiPreset('智谱 GLM', 'https://open.bigmodel.cn/api/paas/v4', 'glm-4-flash', 'glm-4-flash 免费'),
     ApiPreset('硅基流动', 'https://api.siliconflow.cn/v1', 'Qwen/Qwen2.5-7B-Instruct', '部分模型免费'),
+    ApiPreset('OpenRouter', 'https://openrouter.ai/api/v1', 'openrouter/auto',
+        '一个 Key 用几百个模型，含免费模型（名称带 :free），可点「获取模型」挑选', keyUrl: 'https://openrouter.ai/keys'),
+    ApiPreset('英伟达 NVIDIA', 'https://integrate.api.nvidia.com/v1', 'google/gemma-3-12b-it',
+        'NVIDIA NIM，在 build.nvidia.com 申请 Key（nvapi- 开头），有免费额度；接口不支持跨域，网页版无法使用，请用 App', keyUrl: 'https://build.nvidia.com'),
+    ApiPreset('B.AI', 'https://api.b.ai/v1', 'gpt-5-mini', '多模型聚合，可点「获取模型」查看当前 Key 可用的模型',
+        keyUrl: 'https://chat.b.ai/key'),
+    ApiPreset('AMD Lemonade', 'http://localhost:13305/api/v1', '',
+        'AMD Ryzen AI / Radeon 电脑上的本地 Lemonade Server，无需 Key；手机使用时把 localhost 换成电脑的局域网 IP',
+        keyOptional: true),
     ApiPreset('OpenAI', 'https://api.openai.com/v1', 'gpt-4o-mini', '需海外网络'),
   ];
 }
@@ -120,6 +153,9 @@ class ApiConfig {
   final String model;
   final double temperature;
   final int maxTokens;
+
+  /// 本地服务（localhost / 局域网）或预设标明无需 Key。
+  bool get keyOptional => isLocalBaseUrl(baseUrl) || (ApiPreset.forUrl(baseUrl)?.keyOptional ?? false);
 
   /// 规范化：去掉末尾的 `/` 和误填的 `/chat/completions`。
   String get normalizedBaseUrl {
@@ -182,7 +218,7 @@ class AIConfig {
       );
 
   /// 当前后端是否已具备对话所需配置（云端需要 Key，本地只需地址）。
-  bool get ready => backend != AIBackend.api || hasApiKey;
+  bool get ready => backend != AIBackend.api || hasApiKey || api.keyOptional;
 
   Map<String, dynamic> toJson() =>
       {'backend': backend.name, 'api': api.toJson(), 'ollama': ollama.toJson(), 'llamaCpp': llamaCpp.toJson()};

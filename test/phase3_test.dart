@@ -195,6 +195,8 @@ void main() {
       store = await LocalStore.openAt(dir.path);
     });
     tearDown(() async {
+      // 等待控制器里异步的历史写入落盘后再关闭，避免 CI 上 "Box has already been closed"
+      await Future<void>.delayed(const Duration(milliseconds: 300));
       await Hive.close();
       await dir.delete(recursive: true);
     });

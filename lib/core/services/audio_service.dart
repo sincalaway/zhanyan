@@ -6,7 +6,8 @@
 ///   打开单词卡时调用 [preloadWord] 预取，点击即播；切换单词时只暂停上一个，不必重新加载，
 ///   因此连续点不同单词也很顺滑；
 /// - [state]：当前正在加载 / 播放的单词与口音，供发音按钮显示加载圈和播放动效；
-/// - 句子 / 段落：系统 TTS（en-US / en-GB），支持语速；[speakSequence] 用于「边读边听」。
+/// - 句子 / 段落：有网时用百度翻译在线朗读（英音 / 美音，支持语速），失败或离线时回退系统 TTS
+///   （很多国产手机没有英文 TTS 引擎，只靠 TTS 会「点了没声音」）；[speakSequence] 用于「边读边听」。
 library;
 
 import 'dart:async';
@@ -58,6 +59,32 @@ class AudioService {
 
   static String voiceUrl(String word, Accent accent) =>
       'https://dict.youdao.com/dictvoice?audio=${Uri.encodeComponent(word.trim())}&type=${accent == Accent.us ? 2 : 1}';
+
+  /// 句子在线朗读地址（百度翻译 TTS：lan=uk 英音 / en 美音，spd 1~9）。
+  /// 注意：该接口拒绝带外站 Referer 的请求，Web 版在 index.html 设置了 no-referrer。
+  static String sentenceUrl(String text, Accent accent, double rate) {
+    final spd = (rate * 9).round().clamp(2, 7);
+    return 'https://fanyi.baidu.com/gettts?lan=${accent == Accent.us ? 'en' : 'uk'}'
+        '&text=${Uri.encodeComponent(text.trim())}&spd=$spd&source=web';
+  }
+
+  AudioPlayer? _sentencePlayer;
+
+  /// 在线朗读一段文本，播放完返回 true；加载失败（离线 / 超时 / 太长）返回 false。
+  Future<bool> _playOnline(String text, Accent accent, double rate, int ticket) async {
+    if (!preferOnlineVoice || text.trim().isEmpty || text.length > 600) return false;
+    final p = _sentencePlayer ??= AudioPlayer();
+    try {
+      final d = await p.setUrl(sentenceUrl(text, accent, rate)).timeout(const Duration(seconds: 6));
+      if (ticket != _ticket) return true; // 已被新的点击取代，不再回退 TTS
+      if (d != null && d == Duration.zero) return false;
+      await p.play();
+      return true;
+    } catch (e) {
+      debugPrint('online sentence voice failed: $e');
+      return false;
+    }
+  }
 
   String _key(String word, Accent accent) => '${word.trim().toLowerCase()}|${accent.name}';
 
@@ -130,8 +157,10 @@ class AudioService {
   /// 使用 TTS 朗读任意文本，完成后返回。
   Future<void> speakText(String text, Accent accent, {double rate = 0.45, bool track = true}) async {
     if (track) {
-      _ticket++;
+      final ticket = ++_ticket;
       await _pauseAll();
+      if (await _playOnline(text, accent, rate, ticket)) return;
+      if (ticket != _ticket) return;
     }
     await _ensureTts(accent, rate);
     try {
@@ -151,10 +180,13 @@ class AudioService {
   }) async {
     await stop();
     _stopRequested = false;
+    final ticket = _ticket;
     await _ensureTts(accent, rate);
     for (var i = startIndex; i < texts.length; i++) {
       if (_stopRequested) break;
       onIndex(i);
+      if (await _playOnline(texts[i], accent, rate, ticket)) continue;
+      if (_stopRequested) break;
       try {
         await _tts.speak(texts[i]);
       } catch (_) {
@@ -172,6 +204,12 @@ class AudioService {
           await p.player.pause();
         } catch (_) {}
       }
+    }
+    final sp = _sentencePlayer;
+    if (sp != null && sp.playing) {
+      try {
+        await sp.stop();
+      } catch (_) {}
     }
     try {
       await _tts.stop();
@@ -191,6 +229,8 @@ class AudioService {
       p.dispose();
     }
     _pool.clear();
+    await _sentencePlayer?.dispose();
+    _sentencePlayer = null;
   }
 }
 

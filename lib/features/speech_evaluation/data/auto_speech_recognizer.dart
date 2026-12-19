@@ -31,6 +31,10 @@ class AutoSpeechRecognizer implements SpeechRecognizer {
   bool? _systemAvailable;
   SpeechRecognizer? _active;
 
+  /// 系统识别连续「没听清」的次数：连续 2 次就认为系统识别不支持英语，改用离线识别。
+  int _systemNoMatch = 0;
+  static const noMatchSwitchThreshold = 2;
+
   @visibleForTesting
   bool? get systemAvailable => _systemAvailable;
 
@@ -77,8 +81,17 @@ class AutoSpeechRecognizer implements SpeechRecognizer {
           onPartial: onPartial,
         );
     try {
-      return await run(_active!);
+      final text = await run(_active!);
+      if (identical(_active, system)) {
+        if (text.trim().isEmpty) {
+          _noteSystemNoMatch();
+        } else {
+          _systemNoMatch = 0;
+        }
+      }
+      return text;
     } on RecognitionException catch (e) {
+      if (identical(_active, system) && e.type == RecognitionErrorType.noMatch) _noteSystemNoMatch();
       // 系统识别出了说不清的错（unknown）也试一次离线识别，而不是直接报「识别出错了」
       final fallback = identical(_active, system) &&
           (e.type == RecognitionErrorType.offlineUnavailable ||
@@ -99,6 +112,15 @@ class AutoSpeechRecognizer implements SpeechRecognizer {
       }
       return run(offline);
     }
+  }
+
+  /// 系统识别「没听清」计数；达到阈值且离线模型可用时，之后改用离线识别（记住）。
+  void _noteSystemNoMatch() {
+    if (++_systemNoMatch < noMatchSwitchThreshold) return;
+    _systemNoMatch = 0;
+    _systemAvailable = false;
+    _active = offline;
+    onDetected?.call(false);
   }
 
   @override

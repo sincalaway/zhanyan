@@ -113,6 +113,20 @@ class SttSpeechRecognizer implements SpeechRecognizer {
       if (status.isDenied) throw const RecognitionException(RecognitionErrorType.permissionDenied);
       throw const RecognitionException(RecognitionErrorType.notAvailable);
     }
+    // 华为等无谷歌服务的手机：系统识别服务能初始化，但不支持英语，只会一直「没听清」。
+    // 列不出任何英语语言时视为不可用，让「自动」模式改用离线识别。
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+      try {
+        final locales = await _stt.locales();
+        if (locales.isNotEmpty && !hasEnglishLocale(locales.map((l) => l.localeId))) {
+          throw const RecognitionException(RecognitionErrorType.notAvailable, 'no English locale');
+        }
+      } on RecognitionException {
+        rethrow;
+      } catch (e) {
+        debugPrint('stt locales failed: $e');
+      }
+    }
     _initialized = true;
   }
 
@@ -233,3 +247,6 @@ RecognitionErrorType mapSttError(String msg) => switch (msg) {
         RecognitionErrorType.notAvailable,
       _ => RecognitionErrorType.unknown,
     };
+
+/// 系统识别支持的语言里是否有英语（en_US / en-GB / eng …）。
+bool hasEnglishLocale(Iterable<String> ids) => ids.any((id) => id.toLowerCase().startsWith('en'));

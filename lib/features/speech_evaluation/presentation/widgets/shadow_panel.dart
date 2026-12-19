@@ -256,7 +256,11 @@ class _ErrorView extends StatelessWidget {
           '本机没有谷歌语音服务，可下载约 45 MB 的离线英文识别模型（设置 › 语音识别引擎）',
         ),
       RecognitionErrorType.network => (Icons.wifi_off_rounded, '网络不稳定', '语音识别请求失败，请检查网络后再试'),
-      RecognitionErrorType.noMatch => (Icons.hearing_rounded, '没有听清', '请靠近麦克风、在安静的环境中大声朗读'),
+      RecognitionErrorType.noMatch => (
+          Icons.hearing_rounded,
+          '没有听清',
+          kIsWeb ? '请靠近麦克风、在安静的环境中大声朗读' : '请靠近麦克风大声朗读；一直这样的话，多半是手机自带识别不支持英语，可改用离线识别',
+        ),
       RecognitionErrorType.unknown => (Icons.error_outline_rounded, '识别出错了', '请再试一次；反复出现可到「设置 › 语音识别引擎」改用离线识别'),
       RecognitionErrorType.microphone => (
           Icons.mic_external_off_rounded,
@@ -287,6 +291,11 @@ class _ErrorView extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.outline)),
+                if (type == RecognitionErrorType.noMatch && !kIsWeb)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton(onPressed: () => context.push('/asr-settings'), child: const Text('改用离线识别')),
+                  ),
                 if (type == RecognitionErrorType.modelMissing)
                   Align(
                     alignment: Alignment.centerLeft,

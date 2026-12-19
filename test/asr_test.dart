@@ -180,6 +180,25 @@ void main() {
       expect(await auto.recognize(localeId: 'en-US', onDevice: false), 'ok');
     });
 
+    test('系统识别连续两次没听清 → 之后改用离线识别', () async {
+      final system =
+          _FakeRecognizer('sys', recognizeError: const RecognitionException(RecognitionErrorType.noMatch));
+      final offline = _FakeRecognizer('off', text: 'ok');
+      bool? detected;
+      final auto = AutoSpeechRecognizer(system: system, offline: offline, onDetected: (v) => detected = v);
+      for (var i = 0; i < 2; i++) {
+        await expectLater(auto.recognize(localeId: 'en-US', onDevice: false), throwsA(isA<RecognitionException>()));
+      }
+      expect(detected, isFalse);
+      expect(await auto.recognize(localeId: 'en-US', onDevice: false), 'ok');
+      expect(system.calls, 2);
+    });
+
+    test('系统识别语言列表', () {
+      expect(hasEnglishLocale(['zh_CN', 'en_US']), isTrue);
+      expect(hasEnglishLocale(['zh-CN', 'yue-HK']), isFalse);
+    });
+
     test('错误码映射', () {
       expect(mapSttError('error_client'), RecognitionErrorType.notAvailable);
       expect(mapSttError('error_server_disconnected'), RecognitionErrorType.notAvailable);

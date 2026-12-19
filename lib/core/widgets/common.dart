@@ -1,12 +1,14 @@
 /// 通用 UI 组件：响应式容器、配图、发音按钮、状态标签、统计小卡片等。
 library;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/accent.dart';
 import '../models/user_progress.dart';
 import '../services/audio_service.dart';
+import '../services/illustration_service.dart';
 import '../models/word.dart';
 import '../providers.dart';
 import '../theme/app_theme.dart';
@@ -66,6 +68,16 @@ class WordImage extends StatelessWidget {
             ),
     );
     if (word.imageUrl == null) return fallback;
+    if (IllustrationService.isCozyLingo(word.imageUrl)) {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: _CozyIllustration(
+          imageKey: IllustrationService.keyOf(word.imageUrl!),
+          size: size > 120 ? IllustrationSize.full : IllustrationSize.thumb,
+          fallback: fallback,
+        ),
+      );
+    }
     return ClipRRect(
       borderRadius: BorderRadius.circular(radius),
       child: Image.network(
@@ -76,6 +88,50 @@ class WordImage extends StatelessWidget {
       ),
     );
   }
+}
+
+/// CozyLingo 插画：异步取字节（本机缓存优先），加载中 / 失败时显示 emoji 回退图。
+class _CozyIllustration extends ConsumerStatefulWidget {
+  const _CozyIllustration({required this.imageKey, required this.size, required this.fallback});
+  final String imageKey;
+  final IllustrationSize size;
+  final Widget fallback;
+
+  @override
+  ConsumerState<_CozyIllustration> createState() => _CozyIllustrationState();
+}
+
+class _CozyIllustrationState extends ConsumerState<_CozyIllustration> {
+  late Future<Uint8List?> _bytes;
+
+  @override
+  void initState() {
+    super.initState();
+    _bytes = ref.read(illustrationServiceProvider).load(widget.imageKey, widget.size);
+  }
+
+  @override
+  void didUpdateWidget(covariant _CozyIllustration old) {
+    super.didUpdateWidget(old);
+    if (old.imageKey != widget.imageKey || old.size != widget.size) {
+      _bytes = ref.read(illustrationServiceProvider).load(widget.imageKey, widget.size);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<Uint8List?>(
+        future: _bytes,
+        builder: (context, snap) {
+          final data = snap.data;
+          if (data == null) return widget.fallback;
+          return Image.memory(
+            data,
+            fit: BoxFit.cover,
+            gaplessPlayback: true,
+            errorBuilder: (_, __, ___) => widget.fallback,
+          );
+        },
+      );
 }
 
 /// 发音按钮：单词走真人发音（离线回退 TTS），句子走 TTS。

@@ -25,6 +25,7 @@ import 'repositories/content_repository.dart';
 import 'services/audio_service.dart';
 import 'services/dictionary_service.dart';
 import 'services/phonics_service.dart';
+import 'services/illustration_service.dart';
 import 'services/srs_engine.dart';
 import 'storage/local_store.dart';
 import 'utils/date_utils.dart';
@@ -33,6 +34,9 @@ import 'utils/date_utils.dart';
 
 final localStoreProvider = Provider<LocalStore>((ref) => throw UnimplementedError());
 final contentRepositoryProvider = Provider<ContentRepository>((ref) => throw UnimplementedError());
+
+/// 单词插画（CozyLingo，按需下载 + 本机缓存）。
+final illustrationServiceProvider = Provider<IllustrationService>((ref) => IllustrationService());
 
 final audioServiceProvider = Provider<AudioService>((ref) {
   final s = AudioService();

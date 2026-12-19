@@ -8,6 +8,7 @@ import '../../core/config/app_config.dart';
 import '../../core/models/accent.dart';
 import '../../core/services/cloud_config_service.dart';
 import '../../core/providers.dart';
+import '../../core/services/illustration_service.dart' show kCozyLingoAttribution;
 import '../../core/services/reminder_service.dart';
 import '../../core/widgets/common.dart';
 import 'package:go_router/go_router.dart';
@@ -241,6 +242,15 @@ class SettingsPage extends ConsumerWidget {
                 title: Text('斩言 1.0.0'),
                 subtitle: Text('图背单词 · 自然拼读 · 无限口语测评 · 分级阅读\n完全免费，无广告，无内购，核心功能离线可用'),
                 isThreeLine: true,
+              ),
+            ),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.palette_outlined),
+                title: const Text('词库与插画致谢'),
+                subtitle: const Text(kCozyLingoAttribution),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => showLicensePage(context: context, applicationName: '斩言'),
               ),
             ),
           ],

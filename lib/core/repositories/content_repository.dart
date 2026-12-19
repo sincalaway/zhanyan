@@ -11,6 +11,7 @@ import 'package:flutter/services.dart';
 import '../models/article.dart';
 import '../models/word.dart';
 import '../models/word_book.dart';
+import '../services/illustration_service.dart' show kCozyLingoScheme;
 
 class PhoneticCard {
   const PhoneticCard({
@@ -53,12 +54,27 @@ class ContentRepository {
   static Future<ContentRepository> load({AssetBundle? bundle}) async {
     final b = bundle ?? rootBundle;
     final index = jsonDecode(await b.loadString('assets/data/books/index.json')) as List;
+    final cozy = await _loadCozyLingo(b);
+    // 先读全部精选词条，与 CozyLingo 合并成统一词池（同一个词在各词书里是同一份数据）
+    final curatedIds = <String, List<String>>{};
+    final pool = <String, Word>{...cozy.words};
+    for (final meta in index) {
+      final id = (meta as Map)['id'] as String;
+      final list = (jsonDecode(await b.loadString('assets/data/books/$id.json')) as List)
+          .map((e) => Word.fromJson(e as Map))
+          .toList();
+      curatedIds[id] = [for (final w in list) w.id];
+      for (final w in list) {
+        final c = cozy.words[w.id];
+        pool[w.id] = c == null ? w : mergeCurated(w, c);
+      }
+    }
     final books = <WordBook>[];
     for (final meta in index) {
       final m = meta as Map;
-      final words = (jsonDecode(await b.loadString('assets/data/books/${m['id']}.json')) as List)
-          .map((e) => Word.fromJson(e as Map))
-          .toList();
+      final ids = <String>{...curatedIds[m['id']]!};
+      if (m['source'] == 'cozylingo') ids.addAll(cozy.books[m['id']] ?? const <String>[]);
+      final words = [for (final id in ids) if (pool[id] != null) pool[id]!];
       books.add(WordBook.fromJson(m, words: words));
     }
     final articles = (jsonDecode(await b.loadString('assets/data/articles.json')) as List)
@@ -82,6 +98,53 @@ class ContentRepository {
     }).toList();
     return ContentRepository._(books, articles, phonetics);
   }
+
+  /// CozyLingo Open 词库（CC BY 4.0）：紧凑数组 → [Word]，插画以 `cozylingo:<id>` 引用。
+  static Future<({Map<String, Word> words, Map<String, List<String>> books})> _loadCozyLingo(AssetBundle b) async {
+    try {
+      final raw = jsonDecode(await b.loadString('assets/data/cozylingo/words.json')) as Map;
+      final words = <String, Word>{};
+      for (final r in raw['words'] as List) {
+        final w = cozyWordFromRow(r as List);
+        words[w.id] = w;
+      }
+      final books = (jsonDecode(await b.loadString('assets/data/cozylingo/books.json')) as Map)
+          .map((k, v) => MapEntry(k as String, (v as List).cast<String>()));
+      return (words: words, books: books);
+    } catch (_) {
+      return (words: <String, Word>{}, books: <String, List<String>>{});
+    }
+  }
+
+  /// [word, 英音, 美音, 释义, 例句, 例句译文, 记忆法, (插画 id)]
+  static Word cozyWordFromRow(List r) {
+    String at(int i) => i < r.length ? (r[i] as String? ?? '') : '';
+    final word = at(0);
+    final key = r.length > 7 ? at(7) : word.toLowerCase();
+    return Word(
+      word: word,
+      phoneticUk: at(1),
+      phoneticUs: at(2),
+      meaning: at(3),
+      example: at(4),
+      exampleCn: at(5),
+      mnemonic: at(6),
+      imageUrl: '$kCozyLingoScheme$key',
+    );
+  }
+
+  /// 精选词条与 CozyLingo 合并：精选内容优先，补上插画和缺失字段。
+  static Word mergeCurated(Word curated, Word cozy) => Word(
+        word: curated.word,
+        meaning: curated.meaning.isNotEmpty ? curated.meaning : cozy.meaning,
+        phoneticUs: curated.phoneticUs.isNotEmpty ? curated.phoneticUs : cozy.phoneticUs,
+        phoneticUk: curated.phoneticUk.isNotEmpty ? curated.phoneticUk : cozy.phoneticUk,
+        example: curated.example.isNotEmpty ? curated.example : cozy.example,
+        exampleCn: curated.example.isNotEmpty ? curated.exampleCn : cozy.exampleCn,
+        emoji: curated.emoji,
+        mnemonic: curated.mnemonic.isNotEmpty ? curated.mnemonic : cozy.mnemonic,
+        imageUrl: curated.imageUrl ?? cozy.imageUrl,
+      );
 
   /// 查词：精确匹配 → 常见词形还原（复数 / 过去式 / 进行时 / 比较级）。
   Word? lookup(String raw) {

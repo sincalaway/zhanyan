@@ -17,7 +17,8 @@
   "color": "#10AC84",
   "estimatedTotal": 1600,
   "level": 2,
-  "wordCount": 25
+  "wordCount": 1333,
+  "source": "cozylingo"
  },
  {
   "id": "senior",
@@ -27,7 +28,8 @@
   "color": "#2E86DE",
   "estimatedTotal": 3500,
   "level": 3,
-  "wordCount": 25
+  "wordCount": 2761,
+  "source": "cozylingo"
  },
  {
   "id": "cet4",
@@ -37,7 +39,8 @@
   "color": "#5F27CD",
   "estimatedTotal": 4500,
   "level": 4,
-  "wordCount": 25
+  "wordCount": 3581,
+  "source": "cozylingo"
  },
  {
   "id": "cet6",
@@ -47,7 +50,8 @@
   "color": "#EE5253",
   "estimatedTotal": 6000,
   "level": 5,
-  "wordCount": 25
+  "wordCount": 3980,
+  "source": "cozylingo"
  },
  {
   "id": "kaoyan",
@@ -57,7 +61,8 @@
   "color": "#576574",
   "estimatedTotal": 5500,
   "level": 5,
-  "wordCount": 25
+  "wordCount": 4205,
+  "source": "cozylingo"
  },
  {
   "id": "ielts",
@@ -67,7 +72,8 @@
   "color": "#0ABDE3",
   "estimatedTotal": 7000,
   "level": 6,
-  "wordCount": 25
+  "wordCount": 3794,
+  "source": "cozylingo"
  },
  {
   "id": "toefl",
@@ -75,9 +81,32 @@
   "category": "出国",
   "description": "TOEFL 学术高频词",
   "color": "#FF6B6B",
-  "estimatedTotal": 8000,
+  "estimatedTotal": 9169,
   "level": 7,
-  "wordCount": 25
+  "wordCount": 9169,
+  "source": "cozylingo"
+ },
+ {
+  "id": "sat",
+  "name": "SAT 词汇",
+  "category": "出国",
+  "description": "美国本科申请 SAT 核心词",
+  "color": "#5F27CD",
+  "estimatedTotal": 3731,
+  "level": 7,
+  "wordCount": 3731,
+  "source": "cozylingo"
+ },
+ {
+  "id": "gre",
+  "name": "GRE 词汇",
+  "category": "出国",
+  "description": "研究生入学 GRE 高阶词",
+  "color": "#222F3E",
+  "estimatedTotal": 4546,
+  "level": 7,
+  "wordCount": 4546,
+  "source": "cozylingo"
  },
  {
   "id": "nce1",

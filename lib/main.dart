@@ -14,11 +14,13 @@ import 'app.dart';
 import 'core/config/app_config.dart';
 import 'core/providers.dart';
 import 'core/services/cloud_config_service.dart';
+import 'core/services/illustration_service.dart';
 import 'core/repositories/content_repository.dart';
 import 'core/storage/local_store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  registerContentLicenses();
   final store = await LocalStore.open();
   // 云端服务（可选）：App 内配置优先，其次 --dart-define；都未配置时以本地模式运行
   AppConfig.applyOverride(store.meta.get(CloudConfigService.storeKey) as Map?);

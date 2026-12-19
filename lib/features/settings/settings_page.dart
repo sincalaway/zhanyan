@@ -4,6 +4,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../ai_assist/ai_assist.dart';
 import '../../core/config/app_config.dart';
 import '../../core/models/accent.dart';
 import '../../core/services/cloud_config_service.dart';
@@ -172,6 +173,15 @@ class SettingsPage extends ConsumerWidget {
                   subtitle: const Text('云端 API / Ollama / llama.cpp'),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => context.push('/ai-settings'),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.auto_awesome_outlined),
+                  title: const Text('AI 助手'),
+                  subtitle: Text(ref.watch(aiAssistProvider) == null
+                      ? '未启用 · 解析长难句 / 造例句 / 点评发音'
+                      : '已启用 · ${ref.watch(aiAssistProvider)!.name}'),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push('/ai-assist'),
                 ),
               ]),
             ),

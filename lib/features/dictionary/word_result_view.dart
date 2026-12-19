@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../ai_assist/ai_assist.dart';
+import '../ai_assist/ai_assist_sheet.dart';
 import '../../core/models/word.dart';
 import '../../core/providers.dart';
 import '../../core/services/dictionary_service.dart';
@@ -97,7 +99,12 @@ class WordResultView extends ConsumerWidget {
             ],
           ),
         ],
-        const SizedBox(height: 20),
+        AiAssistButton(
+          label: 'AI 造例句',
+          title: 'AI 例句 · ${display.word}',
+          messages: () => AssistPrompts.makeExamples(display.word, meanings.join('；')),
+        ),
+        const SizedBox(height: 12),
         Row(
           children: [
             Expanded(

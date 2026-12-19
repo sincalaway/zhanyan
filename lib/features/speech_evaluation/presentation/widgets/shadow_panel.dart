@@ -13,6 +13,8 @@ import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import '../../../ai_assist/ai_assist.dart';
+import '../../../ai_assist/ai_assist_sheet.dart';
 import '../../../../core/models/accent.dart';
 import '../../../../core/providers.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -144,7 +146,22 @@ class _ShadowPanelState extends ConsumerState<ShadowPanel> {
                   ],
                 ),
               ),
-            SessionPhase.result => ScoreCard(result: s.result!),
+            SessionPhase.result => Column(mainAxisSize: MainAxisSize.min, children: [
+                ScoreCard(result: s.result!),
+                AiAssistButton(
+                  label: 'AI 点评发音',
+                  title: 'AI 发音点评',
+                  messages: () => AssistPrompts.reviewPronunciation(
+                    reference: widget.reference,
+                    recognized: s.result!.recognizedText,
+                    overall: s.result!.overall,
+                    accuracy: s.result!.accuracy,
+                    fluency: s.result!.fluency,
+                    completeness: s.result!.completeness,
+                    weakWords: s.result!.tokens.where((t) => t.score < 70).map((t) => t.text).take(6).toList(),
+                  ),
+                ),
+              ]),
             SessionPhase.error => _ErrorView(type: s.error!, detail: s.errorDetail, onRetry: _start),
             SessionPhase.idle => const SizedBox(width: double.infinity),
           },

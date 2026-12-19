@@ -12,6 +12,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../ai_assist/ai_assist.dart';
+import '../ai_assist/ai_assist_sheet.dart';
 import '../../core/models/article.dart';
 import '../../core/providers.dart';
 import '../../core/services/audio_service.dart';
@@ -208,11 +210,19 @@ class _ArticlePageState extends ConsumerState<ArticlePage> {
                         ],
                       ),
                     ),
-                    IconButton(
-                      tooltip: '跟读本段',
-                      icon: const Icon(Icons.mic_none_rounded, size: 20),
-                      onPressed: () => _showSentences(a.paragraphs[i]),
-                    ),
+                    Column(mainAxisSize: MainAxisSize.min, children: [
+                      IconButton(
+                        tooltip: '跟读本段',
+                        icon: const Icon(Icons.mic_none_rounded, size: 20),
+                        onPressed: () => _showSentences(a.paragraphs[i]),
+                      ),
+                      AiAssistButton(
+                        compact: true,
+                        label: 'AI 解析长难句',
+                        title: 'AI 解析 · 第 ${i + 1} 段',
+                        messages: () => AssistPrompts.explainSentences(a.paragraphs[i].en),
+                      ),
+                    ]),
                   ],
                 ),
               ),

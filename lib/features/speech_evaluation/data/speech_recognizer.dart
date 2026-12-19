@@ -15,6 +15,8 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:speech_to_text/speech_recognition_error.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
+import 'mic_permission.dart';
+
 enum RecognitionErrorType {
   /// 用户拒绝了麦克风 / 语音识别权限（可再次申请）。
   permissionDenied,
@@ -117,14 +119,7 @@ class SttSpeechRecognizer implements SpeechRecognizer {
     if (kIsWeb || !(defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS)) {
       return;
     }
-    final perms = [Permission.microphone, if (defaultTargetPlatform == TargetPlatform.iOS) Permission.speech];
-    final result = await perms.request();
-    if (result.values.any((s) => s.isPermanentlyDenied || s.isRestricted)) {
-      throw const RecognitionException(RecognitionErrorType.permissionPermanentlyDenied);
-    }
-    if (result.values.any((s) => s.isDenied)) {
-      throw const RecognitionException(RecognitionErrorType.permissionDenied);
-    }
+    await requestMicPermission(speech: defaultTargetPlatform == TargetPlatform.iOS);
   }
 
   @override

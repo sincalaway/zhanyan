@@ -1,7 +1,9 @@
 /// AI 场景对话页：流式打字效果、实时纠错卡片、语音输入、结束后生成学习总结（可一键加入生词本）。
 library;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -69,7 +71,14 @@ class _AiChatPageState extends ConsumerState<AiChatPage> {
         RecognitionErrorType.network => '语音识别需要网络',
         _ => '语音识别出错了，请用键盘输入',
       };
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+      final needSettings = !kIsWeb &&
+          (e.type == RecognitionErrorType.permissionDenied || e.type == RecognitionErrorType.permissionPermanentlyDenied);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(msg),
+          action: needSettings ? const SnackBarAction(label: '去设置', onPressed: openAppSettings) : null,
+        ));
+      }
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('语音识别不可用，请用键盘输入')));

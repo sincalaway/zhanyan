@@ -5,11 +5,11 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:record/record.dart';
 import 'package:sherpa_onnx/sherpa_onnx.dart' as sherpa;
 
 import 'asr_model_manager.dart';
+import 'mic_permission.dart';
 import 'speech_recognizer.dart';
 
 class SherpaSpeechRecognizer implements SpeechRecognizer {
@@ -31,11 +31,7 @@ class SherpaSpeechRecognizer implements SpeechRecognizer {
 
   @override
   Future<void> ensureReady() async {
-    final status = await Permission.microphone.request();
-    if (status.isPermanentlyDenied || status.isRestricted) {
-      throw const RecognitionException(RecognitionErrorType.permissionPermanentlyDenied);
-    }
-    if (!status.isGranted) throw const RecognitionException(RecognitionErrorType.permissionDenied);
+    await requestMicPermission();
     if (!await models.checkInstalled()) throw const RecognitionException(RecognitionErrorType.modelMissing);
     if (_recognizer != null) return;
     try {

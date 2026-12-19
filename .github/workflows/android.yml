@@ -35,7 +35,7 @@ jobs:
         run: flutter pub get
 
       - name: 测试
-        run: flutter test test/core_logic_test.dart test/sync_test.dart test/ai_chat_test.dart test/phase3_test.dart test/cloud_config_test.dart test/asr_test.dart test/fsrs_test.dart test/cozylingo_test.dart test/illustration_test.dart test/tappable_text_test.dart
+        run: flutter test test/core_logic_test.dart test/sync_test.dart test/ai_chat_test.dart test/phase3_test.dart test/cloud_config_test.dart test/asr_test.dart test/fsrs_test.dart test/cozylingo_test.dart test/illustration_test.dart test/tappable_text_test.dart test/mic_permission_test.dart
 
       - name: 时区测试（夏令时）
         run: TZ=America/New_York flutter test test/fsrs_test.dart test/core_logic_test.dart

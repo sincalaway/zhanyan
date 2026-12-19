@@ -3,11 +3,12 @@
   "id": "primary",
   "name": "小学核心词",
   "category": "基础",
-  "description": "小学阶段高频词，图文启蒙",
+  "description": "人教版 PEP 三至六年级教材词汇",
   "color": "#FF9F43",
-  "estimatedTotal": 800,
+  "estimatedTotal": 819,
   "level": 1,
-  "wordCount": 25
+  "wordCount": 819,
+  "source": "extra"
  },
  {
   "id": "junior",
@@ -114,8 +115,42 @@
   "category": "教材",
   "description": "新概念第一册经典课文词",
   "color": "#F368E0",
-  "estimatedTotal": 1000,
+  "estimatedTotal": 858,
   "level": 2,
-  "wordCount": 25
+  "wordCount": 858,
+  "source": "extra"
+ },
+ {
+  "id": "nce2",
+  "name": "新概念英语 2",
+  "category": "教材",
+  "description": "实践与进步：初中至高一水平",
+  "color": "#0ABDE3",
+  "estimatedTotal": 829,
+  "level": 3,
+  "wordCount": 829,
+  "source": "extra"
+ },
+ {
+  "id": "nce3",
+  "name": "新概念英语 3",
+  "category": "教材",
+  "description": "培养技能：高中至四级水平",
+  "color": "#10AC84",
+  "estimatedTotal": 1029,
+  "level": 5,
+  "wordCount": 1029,
+  "source": "extra"
+ },
+ {
+  "id": "nce4",
+  "name": "新概念英语 4",
+  "category": "教材",
+  "description": "流利英语：六级、考研、出国",
+  "color": "#5F27CD",
+  "estimatedTotal": 766,
+  "level": 6,
+  "wordCount": 766,
+  "source": "extra"
  }
 ]

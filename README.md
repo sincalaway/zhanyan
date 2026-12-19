@@ -185,7 +185,7 @@ App 里选「llama.cpp」，填地址、模型路径（用于展示）与上下�
 - **边读边听**：TTS 逐段朗读并高亮当前段落；每段可进入句子跟读；读完打卡计入成就。
 
 ### 6. 词库体系
-- 内置 **11 本词书、12,594 个词**：小学、初中、高中、四级、六级、考研、雅思、托福、SAT、GRE、新概念 1。225 个精选词（emoji 配图、联想记忆）+ [CozyLingo Open](https://github.com/litchixx-ob/cozylingo-open) 词库（每词原创插画、记忆法、英美音标、例句，CC BY 4.0）。
+- 内置 **14 本词书**：小学（人教 PEP 三~六年级）、初中、高中、四级、六级、考研、雅思、托福、SAT、GRE、新概念 1~4。225 个精选词（emoji 配图、联想记忆）+ [CozyLingo Open](https://github.com/litchixx-ob/cozylingo-open) 词库（每词原创插画、记忆法、英美音标、例句，CC BY 4.0）。
 - 插画约 550 MB，不打进安装包：首次看到时从 jsDelivr（固定提交，失败回退 fastly / GitHub raw）下载并缓存到本机，之后离线可看；没网时显示 emoji 回退图。数据由 `python3 tool/build_cozylingo.py <words.json>` 生成到 `assets/data/cozylingo/`。
 - **生词本**（固定存在）+ **自建词书** + **导入词表**（每行一词，支持空格 / 逗号 / 竖线 / Tab 分隔，内置词自动补全音标例句配图）。
 - 词库为本地 JSON，进度存储于 Hive，**完全离线**。
@@ -303,6 +303,7 @@ test/                             # 单元测试 + 端到端冒烟测试 + 截�
 
 - 词库扩展与单词插画：**CozyLingo Open contributors — CC BY 4.0**（https://github.com/litchixx-ob/cozylingo-open ，许可 https://creativecommons.org/licenses/by/4.0/ ）。斩言对其做了修改：重排释义格式、用斩言词典替换部分音标、按 libs / tags 重新分组词书；插画未修改，由 AI 生成，仅作词义示意。
 - 其中词头、音标、释义、例句源自 [kylebing/english-vocabulary](https://github.com/kylebing/english-vocabulary)：BSD-3-Clause，Copyright (c) 2022-2026 KyleBing，许可全文见 `THIRD_PARTY_LICENSES/`。
+- 小学词书来自 kylebing/english-vocabulary 人教小学三~六年级（BSD-3-Clause）；新概念 1~4 词书只参考 qwerty-learner 词表的词头与顺序，释义/音标来自 CozyLingo Open 与 ECDICT，由 `python3 tool/build_extra_books.py <src>` 生成到 `assets/data/extra/`。
 - 离线词典：ECDICT（MIT）、ipa-dict（MIT）、CMUdict。
 
 ## 许可

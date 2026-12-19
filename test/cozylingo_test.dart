@@ -14,7 +14,17 @@ void main() {
     expect(count('toefl'), greaterThanOrEqualTo(9163));
     expect(count('sat'), greaterThanOrEqualTo(3731));
     expect(count('gre'), greaterThanOrEqualTo(4546));
-    expect(count('primary'), 25); // 精选词书保持不变
+    expect(count('primary'), greaterThanOrEqualTo(800)); // 人教 PEP 三~六年级
+    expect(count('nce1'), greaterThanOrEqualTo(850));
+    expect(count('nce2'), greaterThanOrEqualTo(800));
+    expect(count('nce3'), greaterThanOrEqualTo(1000));
+    expect(count('nce4'), greaterThanOrEqualTo(750));
+    // 短语与 CozyLingo 之外的词也有释义；CozyLingo 里有的词带插画
+    expect(repo.lookup('thank you')?.meaning, contains('谢谢'));
+    expect(repo.lookup('conceited')!.meaning, contains('自负'));
+    for (final b in repo.builtinBooks) {
+      expect(b.words.every((w) => w.meaning.isNotEmpty), isTrue, reason: b.id);
+    }
 
     final howl = repo.lookup('howling')!;
     expect(howl.word, 'howl');

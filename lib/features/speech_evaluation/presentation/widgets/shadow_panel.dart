@@ -281,15 +281,15 @@ class _ErrorView extends StatelessWidget {
                     alignment: Alignment.centerLeft,
                     child: TextButton(onPressed: () => context.push('/asr-settings'), child: const Text('去下载')),
                   ),
-                if (type == RecognitionErrorType.permissionPermanentlyDenied && !kIsWeb)
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: TextButton(onPressed: openAppSettings, child: const Text('去设置开启')),
-                  )
-                else if (type == RecognitionErrorType.permissionDenied && !kIsWeb)
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: TextButton(onPressed: onRetry, child: const Text('重新授权')),
+                if (type == RecognitionErrorType.permissionDenied ||
+                    type == RecognitionErrorType.permissionPermanentlyDenied)
+                  Wrap(
+                    spacing: 4,
+                    children: [
+                      // 部分系统拒绝后不再弹窗，所以两个入口都给：先试重新申请，不行就去系统设置
+                      TextButton(onPressed: onRetry, child: Text(kIsWeb ? '重试' : '重新授权')),
+                      if (!kIsWeb) TextButton(onPressed: openAppSettings, child: const Text('去系统设置开启')),
+                    ],
                   ),
               ],
             ),

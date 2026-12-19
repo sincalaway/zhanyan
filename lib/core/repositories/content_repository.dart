@@ -55,9 +55,11 @@ class ContentRepository {
     final b = bundle ?? rootBundle;
     final index = jsonDecode(await b.loadString('assets/data/books/index.json')) as List;
     final cozy = await _loadCozyLingo(b);
+    final extra = await _loadPack(b, 'assets/data/extra', images: false);
     // 先读全部精选词条，与 CozyLingo 合并成统一词池（同一个词在各词书里是同一份数据）
     final curatedIds = <String, List<String>>{};
-    final pool = <String, Word>{...cozy.words};
+    // 补充词条（小学 / 新概念）只在 CozyLingo 没有时使用（CozyLingo 带插画）
+    final pool = <String, Word>{...extra.words, ...cozy.words};
     for (final meta in index) {
       final id = (meta as Map)['id'] as String;
       final list = (jsonDecode(await b.loadString('assets/data/books/$id.json')) as List)
@@ -65,7 +67,7 @@ class ContentRepository {
           .toList();
       curatedIds[id] = [for (final w in list) w.id];
       for (final w in list) {
-        final c = cozy.words[w.id];
+        final c = cozy.words[w.id] ?? extra.words[w.id];
         pool[w.id] = c == null ? w : mergeCurated(w, c);
       }
     }
@@ -74,6 +76,7 @@ class ContentRepository {
       final m = meta as Map;
       final ids = <String>{...curatedIds[m['id']]!};
       if (m['source'] == 'cozylingo') ids.addAll(cozy.books[m['id']] ?? const <String>[]);
+      if (m['source'] == 'extra') ids.addAll(extra.books[m['id']] ?? const <String>[]);
       final words = [for (final id in ids) if (pool[id] != null) pool[id]!];
       books.add(WordBook.fromJson(m, words: words));
     }
@@ -100,15 +103,20 @@ class ContentRepository {
   }
 
   /// CozyLingo Open 词库（CC BY 4.0）：紧凑数组 → [Word]，插画以 `cozylingo:<id>` 引用。
-  static Future<({Map<String, Word> words, Map<String, List<String>> books})> _loadCozyLingo(AssetBundle b) async {
+  static Future<({Map<String, Word> words, Map<String, List<String>> books})> _loadCozyLingo(AssetBundle b) =>
+      _loadPack(b, 'assets/data/cozylingo', images: true);
+
+  /// 读一个紧凑词条包（words.json + books.json）；[images] 为 false 时不带插画引用。
+  static Future<({Map<String, Word> words, Map<String, List<String>> books})> _loadPack(AssetBundle b, String dir,
+      {required bool images}) async {
     try {
-      final raw = jsonDecode(await b.loadString('assets/data/cozylingo/words.json')) as Map;
+      final raw = jsonDecode(await b.loadString('$dir/words.json')) as Map;
       final words = <String, Word>{};
       for (final r in raw['words'] as List) {
-        final w = cozyWordFromRow(r as List);
+        final w = cozyWordFromRow(r as List, withImage: images);
         words[w.id] = w;
       }
-      final books = (jsonDecode(await b.loadString('assets/data/cozylingo/books.json')) as Map)
+      final books = (jsonDecode(await b.loadString('$dir/books.json')) as Map)
           .map((k, v) => MapEntry(k as String, (v as List).cast<String>()));
       return (words: words, books: books);
     } catch (_) {
@@ -117,7 +125,7 @@ class ContentRepository {
   }
 
   /// [word, 英音, 美音, 释义, 例句, 例句译文, 记忆法, (插画 id)]
-  static Word cozyWordFromRow(List r) {
+  static Word cozyWordFromRow(List r, {bool withImage = true}) {
     String at(int i) => i < r.length ? (r[i] as String? ?? '') : '';
     final word = at(0);
     final key = r.length > 7 ? at(7) : word.toLowerCase();
@@ -129,7 +137,7 @@ class ContentRepository {
       example: at(4),
       exampleCn: at(5),
       mnemonic: at(6),
-      imageUrl: '$kCozyLingoScheme$key',
+      imageUrl: withImage ? '$kCozyLingoScheme$key' : null,
     );
   }
 
@@ -148,6 +156,9 @@ class ContentRepository {
 
   /// 查词：精确匹配 → 常见词形还原（复数 / 过去式 / 进行时 / 比较级）。
   Word? lookup(String raw) {
+    // 短语（thank you、put on）按原样精确匹配
+    final exact = _dictionary[raw.trim().toLowerCase().replaceAll(RegExp(r'\s+'), ' ')];
+    if (exact != null) return exact;
     final w = raw.toLowerCase().replaceAll(RegExp(r"[^a-z'-]"), '');
     if (w.isEmpty) return null;
     final candidates = <String>[

@@ -42,6 +42,9 @@ class EvaluationSession extends ChangeNotifier {
   EvaluationMode mode = EvaluationMode.online;
   SpeechEvaluationResult? result;
   RecognitionErrorType? error;
+
+  /// 原始错误码（如 error_client / audio-capture），显示在错误提示里方便排查。
+  String? errorDetail;
   String partial = '';
   int attempts = 0;
 
@@ -61,6 +64,7 @@ class EvaluationSession extends ChangeNotifier {
     phase = SessionPhase.preparing;
     result = null;
     error = null;
+    errorDetail = null;
     partial = '';
     _notify();
 
@@ -69,7 +73,9 @@ class EvaluationSession extends ChangeNotifier {
     try {
       await recognizer.ensureReady();
     } on RecognitionException catch (e) {
-      return _fail(token, e.type);
+      return _fail(token, e.type, e.detail);
+    } catch (e) {
+      return _fail(token, RecognitionErrorType.unknown, '$e');
     }
     if (token != _token) return;
 
@@ -105,7 +111,13 @@ class EvaluationSession extends ChangeNotifier {
         mode = EvaluationMode.offline;
         return _recognize(token, reference, accent, onDevice: true);
       }
-      _fail(token, onDevice && e.type == RecognitionErrorType.network ? RecognitionErrorType.offlineUnavailable : e.type);
+      _fail(token, onDevice && e.type == RecognitionErrorType.network ? RecognitionErrorType.offlineUnavailable : e.type,
+          e.detail);
+      return null;
+    } catch (e) {
+      // 插件抛出的其他异常（PlatformException 等）
+      if (token != _token) return null;
+      _fail(token, RecognitionErrorType.unknown, '$e');
       return null;
     } finally {
       _autoStop?.cancel();
@@ -129,9 +141,10 @@ class EvaluationSession extends ChangeNotifier {
     onResult?.call(reference, accent, r);
   }
 
-  void _fail(int token, RecognitionErrorType type) {
+  void _fail(int token, RecognitionErrorType type, [String? detail]) {
     if (token != _token) return;
     error = type;
+    errorDetail = detail;
     phase = SessionPhase.error;
     _notify();
   }

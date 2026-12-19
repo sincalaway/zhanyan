@@ -68,6 +68,7 @@ class _AiChatPageState extends ConsumerState<AiChatPage> {
         RecognitionErrorType.permissionDenied || RecognitionErrorType.permissionPermanentlyDenied => '需要麦克风权限才能语音输入',
         RecognitionErrorType.notAvailable => '当前设备或浏览器不支持语音识别',
         RecognitionErrorType.noMatch => '没有听清，请再说一次',
+        RecognitionErrorType.microphone => '麦克风不可用，请检查是否被其他应用占用',
         RecognitionErrorType.network => '语音识别需要网络',
         _ => '语音识别出错了，请用键盘输入',
       };

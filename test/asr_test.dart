@@ -172,6 +172,27 @@ void main() {
       expect(await auto.recognize(localeId: 'en-US', onDevice: true), 'ok');
     });
 
+    test('系统识别报未知错误（如 error_client）→ 改用离线识别', () async {
+      final system = _FakeRecognizer('sys',
+          recognizeError: const RecognitionException(RecognitionErrorType.unknown, 'error_something'));
+      final offline = _FakeRecognizer('off', text: 'ok');
+      final auto = AutoSpeechRecognizer(system: system, offline: offline);
+      expect(await auto.recognize(localeId: 'en-US', onDevice: false), 'ok');
+    });
+
+    test('错误码映射', () {
+      expect(mapSttError('error_client'), RecognitionErrorType.notAvailable);
+      expect(mapSttError('error_server_disconnected'), RecognitionErrorType.notAvailable);
+      expect(mapSttError('error_recognizer_busy'), RecognitionErrorType.notAvailable);
+      expect(mapSttError('service-not-allowed'), RecognitionErrorType.notAvailable);
+      expect(mapSttError('audio-capture'), RecognitionErrorType.microphone);
+      expect(mapSttError('error_audio_error'), RecognitionErrorType.microphone);
+      expect(mapSttError('not-allowed'), RecognitionErrorType.permissionDenied);
+      expect(mapSttError('aborted'), RecognitionErrorType.noMatch);
+      expect(mapSttError('error_network'), RecognitionErrorType.network);
+      expect(mapSttError('weird'), RecognitionErrorType.unknown);
+    });
+
     test('离线模型未下载 → modelMissing', () async {
       final system = _FakeRecognizer('sys', readyError: const RecognitionException(RecognitionErrorType.notAvailable));
       final offline =

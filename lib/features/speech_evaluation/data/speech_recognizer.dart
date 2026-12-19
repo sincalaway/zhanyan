@@ -18,6 +18,9 @@ import 'package:speech_to_text/speech_to_text.dart';
 import 'mic_permission.dart';
 
 enum RecognitionErrorType {
+  /// 没有可用的麦克风（未插麦克风 / 被其他应用占用 / 录音失败）。
+  microphone,
+
   /// 用户拒绝了麦克风 / 语音识别权限（可再次申请）。
   permissionDenied,
 
@@ -185,15 +188,7 @@ class SttSpeechRecognizer implements SpeechRecognizer {
       _complete();
       return;
     }
-    final type = switch (msg) {
-      'error_permission' || 'error_insufficient_permissions' => RecognitionErrorType.permissionDenied,
-      'error_network' || 'error_network_timeout' || 'error_server' || 'network' => RecognitionErrorType.network,
-      'error_no_match' || 'error_speech_timeout' || 'no-speech' => RecognitionErrorType.noMatch,
-      'error_language_unavailable' || 'error_language_not_supported' => RecognitionErrorType.offlineUnavailable,
-      'not-allowed' || 'service-not-allowed' => RecognitionErrorType.permissionDenied,
-      _ => RecognitionErrorType.unknown,
-    };
-    c.completeError(RecognitionException(type, msg));
+    c.completeError(RecognitionException(mapSttError(msg), msg));
   }
 
   void _complete() {
@@ -218,3 +213,23 @@ class SttSpeechRecognizer implements SpeechRecognizer {
     if (c != null && !c.isCompleted) c.complete('');
   }
 }
+
+/// speech_to_text 错误码（Android SpeechRecognizer / iOS / Web Speech API）→ 错误类型。
+RecognitionErrorType mapSttError(String msg) => switch (msg) {
+      'error_permission' || 'error_insufficient_permissions' || 'not-allowed' => RecognitionErrorType.permissionDenied,
+      'error_network' || 'error_network_timeout' || 'error_server' || 'network' => RecognitionErrorType.network,
+      'error_no_match' || 'error_speech_timeout' || 'no-speech' || 'aborted' => RecognitionErrorType.noMatch,
+      'error_language_unavailable' || 'error_language_not_supported' => RecognitionErrorType.offlineUnavailable,
+      'error_audio_error' || 'audio-capture' => RecognitionErrorType.microphone,
+      // 系统识别服务本身不可用（国产手机没有谷歌服务、服务断开 / 忙 / 限流、浏览器禁用语音服务）
+      'error_client' ||
+      'error_recognizer_busy' ||
+      'error_server_disconnected' ||
+      'error_too_many_requests' ||
+      'error_cannot_check_support' ||
+      'error_cannot_listen_to_recognition_events' ||
+      'service-not-allowed' ||
+      'language-not-supported' =>
+        RecognitionErrorType.notAvailable,
+      _ => RecognitionErrorType.unknown,
+    };

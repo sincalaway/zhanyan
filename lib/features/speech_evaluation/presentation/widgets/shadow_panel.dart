@@ -145,7 +145,7 @@ class _ShadowPanelState extends ConsumerState<ShadowPanel> {
                 ),
               ),
             SessionPhase.result => ScoreCard(result: s.result!),
-            SessionPhase.error => _ErrorView(type: s.error!, onRetry: _start),
+            SessionPhase.error => _ErrorView(type: s.error!, detail: s.errorDetail, onRetry: _start),
             SessionPhase.idle => const SizedBox(width: double.infinity),
           },
         ),
@@ -222,8 +222,9 @@ class _ReferenceText extends StatelessWidget {
 }
 
 class _ErrorView extends StatelessWidget {
-  const _ErrorView({required this.type, required this.onRetry});
+  const _ErrorView({required this.type, required this.onRetry, this.detail});
   final RecognitionErrorType type;
+  final String? detail;
   final VoidCallback onRetry;
 
   @override
@@ -256,7 +257,12 @@ class _ErrorView extends StatelessWidget {
         ),
       RecognitionErrorType.network => (Icons.wifi_off_rounded, '网络不稳定', '语音识别请求失败，请检查网络后再试'),
       RecognitionErrorType.noMatch => (Icons.hearing_rounded, '没有听清', '请靠近麦克风、在安静的环境中大声朗读'),
-      RecognitionErrorType.unknown => (Icons.error_outline_rounded, '识别出错了', '请稍后再试一次'),
+      RecognitionErrorType.unknown => (Icons.error_outline_rounded, '识别出错了', '请再试一次；反复出现可到「设置 › 语音识别引擎」改用离线识别'),
+      RecognitionErrorType.microphone => (
+          Icons.mic_external_off_rounded,
+          '麦克风不可用',
+          kIsWeb ? '没有检测到麦克风，请确认电脑已接入麦克风且未被其他程序占用' : '麦克风可能被其他应用占用，请关闭录音/通话类应用后再试',
+        ),
     };
     final theme = Theme.of(context);
     return Container(
@@ -276,6 +282,11 @@ class _ErrorView extends StatelessWidget {
                 Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
                 const SizedBox(height: 2),
                 Text(detail, style: theme.textTheme.bodySmall),
+                if (this.detail != null && this.detail!.isNotEmpty)
+                  Text('错误码：${this.detail}',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.outline)),
                 if (type == RecognitionErrorType.modelMissing)
                   Align(
                     alignment: Alignment.centerLeft,

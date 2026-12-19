@@ -79,8 +79,11 @@ class AutoSpeechRecognizer implements SpeechRecognizer {
     try {
       return await run(_active!);
     } on RecognitionException catch (e) {
+      // 系统识别出了说不清的错（unknown）也试一次离线识别，而不是直接报「识别出错了」
       final fallback = identical(_active, system) &&
-          (e.type == RecognitionErrorType.offlineUnavailable || e.type == RecognitionErrorType.notAvailable ||
+          (e.type == RecognitionErrorType.offlineUnavailable ||
+              e.type == RecognitionErrorType.notAvailable ||
+              e.type == RecognitionErrorType.unknown ||
               (onDevice && e.type == RecognitionErrorType.network));
       if (!fallback) rethrow;
       try {

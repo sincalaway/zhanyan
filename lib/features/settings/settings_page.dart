@@ -146,7 +146,7 @@ class SettingsPage extends ConsumerWidget {
                 ),
                 ListTile(
                   leading: const Icon(Icons.record_voice_over_outlined),
-                  title: const Text('语音识别引擎'),
+                  title: const Text('语音识别与离线朗读'),
                   subtitle: Text(asrEngineSelectable ? ref.watch(asrEngineProvider).label : '系统识别'),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => context.push('/asr-settings'),

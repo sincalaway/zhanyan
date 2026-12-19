@@ -11,6 +11,7 @@ import '../../core/models/accent.dart';
 import '../../core/network/connectivity_service.dart';
 import '../../core/providers.dart';
 import '../auth/auth_providers.dart';
+import 'data/offline_voice.dart';
 import 'data/asr_model_manager.dart';
 import 'data/auto_speech_recognizer.dart';
 import 'data/sherpa_speech_recognizer.dart';
@@ -34,6 +35,19 @@ final asrModelManagerProvider = Provider<AsrModelManager>((ref) {
   final m = AsrModelManager(baseDir: getApplicationSupportDirectory);
   ref.onDispose(m.state.dispose);
   return m;
+});
+
+/// 离线朗读音色（Android）：下载管理 + 合成；创建时挂到 AudioService 上。
+final offlineVoiceProvider = Provider<OfflineVoice?>((ref) {
+  if (!asrEngineSelectable) return null;
+  final m = AsrModelManager(baseDir: getApplicationSupportDirectory, spec: kOfflineVoiceModel);
+  final v = OfflineVoice(m, ref.watch(localStoreProvider).meta, cacheDir: getTemporaryDirectory);
+  ref.read(audioServiceProvider).offlineVoice = v;
+  ref.onDispose(() {
+    v.dispose();
+    m.state.dispose();
+  });
+  return v;
 });
 
 /// 识别引擎选择（本机设置，存在 meta 盒子，不参与同步）。

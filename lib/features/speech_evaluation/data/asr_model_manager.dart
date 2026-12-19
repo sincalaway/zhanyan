@@ -23,6 +23,8 @@ class AsrModelSpec {
     required this.tokens,
     required this.sizes,
     this.modelType = 'zipformer',
+    this.folder = 'asr',
+    this.fileList,
   });
 
   final String id;
@@ -36,7 +38,13 @@ class AsrModelSpec {
   /// 文件名 → 字节数（用于进度与完整性校验）。
   final Map<String, int> sizes;
 
-  List<String> get files => [encoder, decoder, joiner, tokens];
+  /// 存放目录（应用私有目录下的子目录名）。
+  final String folder;
+
+  /// 非识别模型（如离线朗读音色）直接给出文件清单。
+  final List<String>? fileList;
+
+  List<String> get files => fileList ?? [encoder, decoder, joiner, tokens];
   int get totalBytes => sizes.values.fold(0, (a, b) => a + b);
 }
 
@@ -91,7 +99,7 @@ class AsrModelManager {
   final state = ValueNotifier(const AsrModelState(AsrModelStatus.notInstalled));
   bool _cancelled = false;
 
-  Future<Directory> modelDir() async => Directory('${(await _baseDir()).path}/asr/${spec.id}');
+  Future<Directory> modelDir() async => Directory('${(await _baseDir()).path}/${spec.folder}/${spec.id}');
 
   Future<String> pathOf(String file) async => '${(await modelDir()).path}/$file';
 

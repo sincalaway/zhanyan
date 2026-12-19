@@ -36,8 +36,20 @@ class SpeakState {
       phase == p && text == t.toLowerCase() && (a == null || accent == null || accent == a);
 }
 
+/// 本机离线句子合成（例如 sherpa-onnx VITS 音色）。合成成功返回 WAV 文件路径。
+abstract class OfflineSentenceVoice {
+  /// 已下载且用户开启了离线朗读。
+  bool get active;
+
+  /// [rate] 与系统 TTS 语速同一刻度（0.5 ≈ 正常语速）。
+  Future<String?> synthesize(String text, double rate);
+}
+
 class AudioService {
   AudioService();
+
+  /// 离线朗读音色；开启后句子 / 段落朗读优先用它（无需联网），失败再走在线与系统 TTS。
+  OfflineSentenceVoice? offlineVoice;
 
   static const _poolSize = 6;
 
@@ -69,6 +81,31 @@ class AudioService {
   }
 
   AudioPlayer? _sentencePlayer;
+
+  /// 用离线音色朗读：按句切块，播放当前块时提前合成下一块。全部播完返回 true；
+  /// 第一块就合成失败返回 false（交给在线 / 系统 TTS）。
+  Future<bool> _playOffline(String text, double rate, int ticket) async {
+    final v = offlineVoice;
+    if (v == null || !v.active || text.trim().isEmpty) return false;
+    final chunks = splitForOnlineVoice(text);
+    final p = _sentencePlayer ??= AudioPlayer();
+    Future<String?> next = v.synthesize(chunks.first, rate);
+    for (var i = 0; i < chunks.length; i++) {
+      final path = await next;
+      if (ticket != _ticket || _stopRequested) return true;
+      if (path == null) return i > 0;
+      if (i + 1 < chunks.length) next = v.synthesize(chunks[i + 1], rate);
+      try {
+        await p.setFilePath(path);
+        if (ticket != _ticket || _stopRequested) return true;
+        await p.play();
+      } catch (e) {
+        debugPrint('offline voice playback failed: $e');
+        return i > 0;
+      }
+    }
+    return true;
+  }
 
   /// 在线朗读一段文本，播放完返回 true；加载失败（离线 / 超时）返回 false。
   /// 长段落按句子切成不超过 [maxOnlineChunk] 字符的几段依次播放（接口不接受太长的文本）。
@@ -202,6 +239,9 @@ class AudioService {
     if (track) {
       final ticket = ++_ticket;
       await _pauseAll();
+      _stopRequested = false;
+      if (await _playOffline(text, rate, ticket)) return;
+      if (ticket != _ticket) return;
       if (await _playOnline(text, accent, rate, ticket)) return;
       if (ticket != _ticket) return;
     }
@@ -228,6 +268,8 @@ class AudioService {
     for (var i = startIndex; i < texts.length; i++) {
       if (_stopRequested) break;
       onIndex(i);
+      if (await _playOffline(texts[i], rate, ticket)) continue;
+      if (_stopRequested) break;
       if (await _playOnline(texts[i], accent, rate, ticket)) continue;
       if (_stopRequested) break;
       try {

@@ -4,6 +4,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../word_audio/word_audio_providers.dart';
 import '../ai_assist/ai_assist.dart';
 import '../../core/config/app_config.dart';
 import '../../core/models/accent.dart';
@@ -86,6 +87,13 @@ class SettingsPage extends ConsumerWidget {
                     value: s.autoPlay,
                     onChanged: (v) => n.update((x) => x.copyWith(autoPlay: v)),
                   ),
+                  if (wordAudioPackSupported)
+                    ListTile(
+                      title: const Text('单词发音离线包'),
+                      subtitle: const Text('美音 / 英音各约 130 MB，断网也有真人般的发音'),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => context.push('/word-audio'),
+                    ),
                 ],
               ),
             ),

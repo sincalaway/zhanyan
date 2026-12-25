@@ -31,6 +31,7 @@ import '../../features/settings/cloud_config_page.dart';
 import '../../features/speech_evaluation/presentation/pages/asr_settings_page.dart';
 import '../../features/sync/presentation/pages/sync_page.dart';
 import '../../features/vocab_test/vocab_test_page.dart';
+import '../../features/word_audio/word_audio_page.dart';
 import '../../features/word_detail/word_detail_page.dart';
 import '../../features/wordbook/wordbook_detail_page.dart';
 import '../../features/wordbook/wordbook_list_page.dart';
@@ -140,6 +141,11 @@ final appRouter = GoRouter(
         GoRoute(path: 'session', parentNavigatorKey: rootNavigatorKey, builder: (_, __) => const AiChatPage()),
         GoRoute(path: 'history', parentNavigatorKey: rootNavigatorKey, builder: (_, __) => const ChatHistoryPage()),
       ],
+    ),
+    GoRoute(
+      path: '/word-audio',
+      parentNavigatorKey: rootNavigatorKey,
+      builder: (_, __) => const WordAudioPage(),
     ),
     GoRoute(
       path: '/ai-assist',

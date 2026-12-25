@@ -51,6 +51,14 @@ class AudioService {
   /// 离线朗读音色；开启后句子 / 段落朗读优先用它（无需联网），失败再走在线与系统 TTS。
   OfflineSentenceVoice? offlineVoice;
 
+  /// 单词发音离线包：返回本机 mp3 路径（没有该词 / 未下载返回 null）。
+  Future<String?> Function(String word, Accent accent)? offlineWordFile;
+
+  /// 网络检测；判定离线时直接用离线包，不再等在线发音超时。
+  Future<bool> Function()? isOnline;
+
+  AudioPlayer? _packPlayer;
+
   static const _poolSize = 6;
 
   final FlutterTts _tts = FlutterTts();
@@ -197,7 +205,9 @@ class AudioService {
     final text = word.trim().toLowerCase();
     await _pauseAll();
     _stopRequested = false;
-    if (preferOnlineVoice) {
+    final online = preferOnlineVoice && (isOnline == null || await isOnline!().catchError((_) => true));
+    if (ticket != _ticket) return;
+    if (online) {
       final p = _obtain(word, accent);
       if (!p.isReady) state.value = SpeakState(text, accent, SpeakPhase.loading);
       final ok = await p.load().timeout(const Duration(seconds: 4), onTimeout: () => false);
@@ -211,13 +221,41 @@ class AudioService {
         if (ticket == _ticket) state.value = const SpeakState.idle();
         return;
       }
-      // 加载失败（离线 / 超时）：丢弃这个播放器，回退 TTS
+      // 加载失败（离线 / 超时）：丢弃这个播放器，回退离线包 / TTS
       _pool.remove(_key(word, accent))?.dispose();
     }
+    if (ticket != _ticket) return;
+    if (await _playPack(word, accent, ticket)) return;
     if (ticket != _ticket) return;
     state.value = SpeakState(text, accent, SpeakPhase.playing);
     await speakText(word, accent, rate: rate, track: false);
     if (ticket == _ticket) state.value = const SpeakState.idle();
+  }
+
+  /// 用单词发音离线包播放；成功（或已被新点击取代）返回 true。
+  Future<bool> _playPack(String word, Accent accent, int ticket) async {
+    final lookup = offlineWordFile;
+    if (lookup == null) return false;
+    String? path;
+    try {
+      path = await lookup(word, accent);
+    } catch (e) {
+      debugPrint('word pack lookup failed: $e');
+    }
+    if (ticket != _ticket) return true;
+    if (path == null) return false;
+    final p = _packPlayer ??= AudioPlayer();
+    try {
+      await p.setFilePath(path);
+      if (ticket != _ticket) return true;
+      state.value = SpeakState(word.trim().toLowerCase(), accent, SpeakPhase.playing);
+      await p.play();
+    } catch (e) {
+      debugPrint('word pack playback failed: $e');
+      return false;
+    }
+    if (ticket == _ticket) state.value = const SpeakState.idle();
+    return true;
   }
 
   Future<void> _ensureTts(Accent accent, double rate) async {
@@ -290,6 +328,12 @@ class AudioService {
         } catch (_) {}
       }
     }
+    final pp = _packPlayer;
+    if (pp != null && pp.playing) {
+      try {
+        await pp.stop();
+      } catch (_) {}
+    }
     final sp = _sentencePlayer;
     if (sp != null && sp.playing) {
       try {
@@ -316,6 +360,8 @@ class AudioService {
     _pool.clear();
     await _sentencePlayer?.dispose();
     _sentencePlayer = null;
+    await _packPlayer?.dispose();
+    _packPlayer = null;
   }
 }
 

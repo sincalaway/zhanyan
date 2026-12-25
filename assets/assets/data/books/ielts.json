@@ -1,0 +1,252 @@
+[
+ {
+  "word": "accessible",
+  "phoneticUs": "/əkˈsesəbl/",
+  "phoneticUk": "/əkˈsesəbl/",
+  "meaning": "adj. 可到达的；易理解的",
+  "example": "The museum is accessible by subway.",
+  "exampleCn": "乘地铁可以到达博物馆。",
+  "emoji": "♿",
+  "mnemonic": "access(进入) + ible"
+ },
+ {
+  "word": "biodiversity",
+  "phoneticUs": "/ˌbaɪoʊdaɪˈvɜːrsəti/",
+  "phoneticUk": "/ˌbaɪəʊdaɪˈvɜːsəti/",
+  "meaning": "n. 生物多样性",
+  "example": "Rainforests are rich in biodiversity.",
+  "exampleCn": "雨林的生物多样性丰富。",
+  "emoji": "🦋",
+  "mnemonic": "bio(生命) + diversity(多样)"
+ },
+ {
+  "word": "commute",
+  "phoneticUs": "/kəˈmjuːt/",
+  "phoneticUk": "/kəˈmjuːt/",
+  "meaning": "v. 通勤 n. 通勤路程",
+  "example": "I commute to work by train.",
+  "exampleCn": "我坐火车上下班。",
+  "emoji": "🚆",
+  "mnemonic": ""
+ },
+ {
+  "word": "cuisine",
+  "phoneticUs": "/kwɪˈziːn/",
+  "phoneticUk": "/kwɪˈziːn/",
+  "meaning": "n. 菜肴；烹饪",
+  "example": "I love Italian cuisine.",
+  "exampleCn": "我喜欢意大利菜。",
+  "emoji": "🍝",
+  "mnemonic": "法语借词，cui 读 kwi"
+ },
+ {
+  "word": "demographic",
+  "phoneticUs": "/ˌdeməˈɡræfɪk/",
+  "phoneticUk": "/ˌdeməˈɡræfɪk/",
+  "meaning": "adj. 人口统计的 n. 人群",
+  "example": "The demographic change is significant.",
+  "exampleCn": "人口结构的变化很明显。",
+  "emoji": "👥",
+  "mnemonic": "demo(人民) + graph(写)"
+ },
+ {
+  "word": "endangered",
+  "phoneticUs": "/ɪnˈdeɪndʒərd/",
+  "phoneticUk": "/ɪnˈdeɪndʒəd/",
+  "meaning": "adj. 濒危的",
+  "example": "Pandas are an endangered species.",
+  "exampleCn": "熊猫是濒危物种。",
+  "emoji": "🐼",
+  "mnemonic": "en + danger + ed"
+ },
+ {
+  "word": "fluctuate",
+  "phoneticUs": "/ˈflʌktʃueɪt/",
+  "phoneticUk": "/ˈflʌktʃueɪt/",
+  "meaning": "v. 波动",
+  "example": "Prices fluctuate from day to day.",
+  "exampleCn": "价格每天都在波动。",
+  "emoji": "〰️",
+  "mnemonic": "fluct(流) + uate"
+ },
+ {
+  "word": "habitat",
+  "phoneticUs": "/ˈhæbɪtæt/",
+  "phoneticUk": "/ˈhæbɪtæt/",
+  "meaning": "n. 栖息地",
+  "example": "The forest is a habitat for many animals.",
+  "exampleCn": "森林是许多动物的栖息地。",
+  "emoji": "🌲",
+  "mnemonic": "habit(居住) + at"
+ },
+ {
+  "word": "infrastructure",
+  "phoneticUs": "/ˈɪnfrəstrʌktʃər/",
+  "phoneticUk": "/ˈɪnfrəstrʌktʃə/",
+  "meaning": "n. 基础设施",
+  "example": "The city needs better infrastructure.",
+  "exampleCn": "这座城市需要更好的基础设施。",
+  "emoji": "🏗️",
+  "mnemonic": "infra(下) + structure(结构)"
+ },
+ {
+  "word": "itinerary",
+  "phoneticUs": "/aɪˈtɪnəreri/",
+  "phoneticUk": "/aɪˈtɪnərəri/",
+  "meaning": "n. 旅行日程",
+  "example": "Here is our itinerary for the trip.",
+  "exampleCn": "这是我们的旅行行程。",
+  "emoji": "🗺️",
+  "mnemonic": "itiner(旅行) + ary"
+ },
+ {
+  "word": "landmark",
+  "phoneticUs": "/ˈlændmɑːrk/",
+  "phoneticUk": "/ˈlændmɑːk/",
+  "meaning": "n. 地标",
+  "example": "The tower is a famous landmark.",
+  "exampleCn": "这座塔是著名地标。",
+  "emoji": "🗼",
+  "mnemonic": "land + mark"
+ },
+ {
+  "word": "migrate",
+  "phoneticUs": "/ˈmaɪɡreɪt/",
+  "phoneticUk": "/maɪˈɡreɪt/",
+  "meaning": "v. 迁徙；移居",
+  "example": "Birds migrate south in winter.",
+  "exampleCn": "鸟类冬天向南迁徙。",
+  "emoji": "🦢",
+  "mnemonic": ""
+ },
+ {
+  "word": "nutrition",
+  "phoneticUs": "/nuˈtrɪʃn/",
+  "phoneticUk": "/njuˈtrɪʃn/",
+  "meaning": "n. 营养",
+  "example": "Good nutrition is essential for health.",
+  "exampleCn": "良好的营养对健康至关重要。",
+  "emoji": "🥗",
+  "mnemonic": ""
+ },
+ {
+  "word": "obesity",
+  "phoneticUs": "/oʊˈbiːsəti/",
+  "phoneticUk": "/əʊˈbiːsəti/",
+  "meaning": "n. 肥胖",
+  "example": "Obesity is a growing problem.",
+  "exampleCn": "肥胖是一个日益严重的问题。",
+  "emoji": "⚖️",
+  "mnemonic": ""
+ },
+ {
+  "word": "pedestrian",
+  "phoneticUs": "/pəˈdestriən/",
+  "phoneticUk": "/pəˈdestriən/",
+  "meaning": "n. 行人",
+  "example": "This street is for pedestrians only.",
+  "exampleCn": "这条街仅供行人通行。",
+  "emoji": "🚶‍♀️",
+  "mnemonic": "ped(脚) + estrian"
+ },
+ {
+  "word": "recreation",
+  "phoneticUs": "/ˌrekriˈeɪʃn/",
+  "phoneticUk": "/ˌrekriˈeɪʃn/",
+  "meaning": "n. 娱乐；消遣",
+  "example": "Parks provide space for recreation.",
+  "exampleCn": "公园提供了休闲空间。",
+  "emoji": "🎡",
+  "mnemonic": "re(再) + creation(创造)：重新充电"
+ },
+ {
+  "word": "renewable",
+  "phoneticUs": "/rɪˈnuːəbl/",
+  "phoneticUk": "/rɪˈnjuːəbl/",
+  "meaning": "adj. 可再生的",
+  "example": "Solar power is a renewable energy.",
+  "exampleCn": "太阳能是可再生能源。",
+  "emoji": "☀️",
+  "mnemonic": "renew + able"
+ },
+ {
+  "word": "souvenir",
+  "phoneticUs": "/ˌsuːvəˈnɪr/",
+  "phoneticUk": "/ˌsuːvəˈnɪə/",
+  "meaning": "n. 纪念品",
+  "example": "I bought a souvenir in Paris.",
+  "exampleCn": "我在巴黎买了一个纪念品。",
+  "emoji": "🧸",
+  "mnemonic": "法语：记得"
+ },
+ {
+  "word": "tuition",
+  "phoneticUs": "/tuˈɪʃn/",
+  "phoneticUk": "/tjuˈɪʃn/",
+  "meaning": "n. 学费；教学",
+  "example": "Tuition fees have increased.",
+  "exampleCn": "学费上涨了。",
+  "emoji": "🎓",
+  "mnemonic": ""
+ },
+ {
+  "word": "urbanization",
+  "phoneticUs": "/ˌɜːrbənəˈzeɪʃn/",
+  "phoneticUk": "/ˌɜːbənaɪˈzeɪʃn/",
+  "meaning": "n. 城市化",
+  "example": "Urbanization brings both benefits and problems.",
+  "exampleCn": "城市化带来好处也带来问题。",
+  "emoji": "🌆",
+  "mnemonic": "urban(城市) + ization"
+ },
+ {
+  "word": "vegetarian",
+  "phoneticUs": "/ˌvedʒəˈteriən/",
+  "phoneticUk": "/ˌvedʒəˈteəriən/",
+  "meaning": "n. 素食者",
+  "example": "My sister is a vegetarian.",
+  "exampleCn": "我姐姐是素食者。",
+  "emoji": "🥦",
+  "mnemonic": "vegeta(ble) + rian"
+ },
+ {
+  "word": "workforce",
+  "phoneticUs": "/ˈwɜːrkfɔːrs/",
+  "phoneticUk": "/ˈwɜːkfɔːs/",
+  "meaning": "n. 劳动力",
+  "example": "Women make up half the workforce.",
+  "exampleCn": "女性占劳动力的一半。",
+  "emoji": "👷",
+  "mnemonic": "work + force"
+ },
+ {
+  "word": "leisure",
+  "phoneticUs": "/ˈliːʒər/",
+  "phoneticUk": "/ˈleʒə/",
+  "meaning": "n. 闲暇；空闲",
+  "example": "What do you do in your leisure time?",
+  "exampleCn": "你空闲时做什么？",
+  "emoji": "🛋️",
+  "mnemonic": "美音 lee，英音 le"
+ },
+ {
+  "word": "deforestation",
+  "phoneticUs": "/ˌdiːˌfɔːrɪˈsteɪʃn/",
+  "phoneticUk": "/ˌdiːˌfɒrɪˈsteɪʃn/",
+  "meaning": "n. 森林砍伐",
+  "example": "Deforestation threatens wildlife.",
+  "exampleCn": "森林砍伐威胁着野生动物。",
+  "emoji": "🪓",
+  "mnemonic": "de(去掉) + forest + ation"
+ },
+ {
+  "word": "questionnaire",
+  "phoneticUs": "/ˌkwestʃəˈner/",
+  "phoneticUk": "/ˌkwestʃəˈneə/",
+  "meaning": "n. 调查问卷",
+  "example": "Please fill in this questionnaire.",
+  "exampleCn": "请填写这份问卷。",
+  "emoji": "📋",
+  "mnemonic": "question + naire"
+ }
+]

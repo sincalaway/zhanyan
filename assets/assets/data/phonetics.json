@@ -1,0 +1,44 @@
+[
+ {"group": "单元音 · 长元音", "items": [
+  {"symbol": "iː", "name": "长 i", "tip": "嘴角向两边咧开，像微笑，声音拉长。", "spelling": "ee / ea / e", "examples": ["see", "tea", "me"]},
+  {"symbol": "ɑː", "name": "长 a", "tip": "口张大，舌头放低后缩，像看医生时说“啊”。", "spelling": "ar / a", "examples": ["car", "star", "father"]},
+  {"symbol": "ɔː", "name": "长 o", "tip": "双唇收圆向前突出，声音从口腔后部发出。", "spelling": "or / al / aw", "examples": ["for", "ball", "saw"]},
+  {"symbol": "uː", "name": "长 u", "tip": "双唇收小呈圆形，舌后部抬高，声音拉长。", "spelling": "oo / u_e / ue", "examples": ["moon", "rule", "blue"]},
+  {"symbol": "ɜː", "name": "长 er", "tip": "嘴唇放松半开，舌身平放居中。美音带卷舌 ɜːr。", "spelling": "er / ir / ur", "examples": ["her", "bird", "nurse"]}
+ ]},
+ {"group": "单元音 · 短元音", "items": [
+  {"symbol": "ɪ", "name": "短 i", "tip": "比 iː 放松，嘴巴略开，短促有力。", "spelling": "i / y", "examples": ["sit", "big", "gym"]},
+  {"symbol": "e", "name": "短 e", "tip": "嘴巴半开，舌尖抵下齿，短促。", "spelling": "e / ea", "examples": ["bed", "red", "head"]},
+  {"symbol": "æ", "name": "蝴蝶音", "tip": "嘴巴张大成扁形，舌尖抵下齿，像“哎”和“啊”之间。", "spelling": "a", "examples": ["cat", "apple", "bag"]},
+  {"symbol": "ʌ", "name": "短 a", "tip": "嘴巴自然张开，短促地发“阿”。", "spelling": "u / o / ou", "examples": ["sun", "love", "touch"]},
+  {"symbol": "ɒ", "name": "短 o（英）", "tip": "嘴巴张大，双唇略圆，短促。美音多读作 ɑː。", "spelling": "o", "examples": ["hot", "dog", "box"]},
+  {"symbol": "ʊ", "name": "短 u", "tip": "双唇略圆放松，短促。", "spelling": "oo / u", "examples": ["book", "good", "put"]},
+  {"symbol": "ə", "name": "弱读音", "tip": "最放松的元音，常出现在非重读音节。", "spelling": "a / e / o / u", "examples": ["about", "banana", "teacher"]}
+ ]},
+ {"group": "双元音", "items": [
+  {"symbol": "eɪ", "name": "字母 A 音", "tip": "从 e 滑向 ɪ，前重后轻。", "spelling": "a_e / ai / ay", "examples": ["cake", "rain", "day"]},
+  {"symbol": "aɪ", "name": "字母 I 音", "tip": "从 a 滑向 ɪ，嘴巴由大到小。", "spelling": "i_e / igh / y", "examples": ["bike", "night", "my"]},
+  {"symbol": "ɔɪ", "name": "oi 音", "tip": "从 ɔ 滑向 ɪ。", "spelling": "oi / oy", "examples": ["coin", "boy", "toy"]},
+  {"symbol": "aʊ", "name": "ou 音", "tip": "从 a 滑向 ʊ，像被踩到脚“嗷”。", "spelling": "ou / ow", "examples": ["house", "cow", "now"]},
+  {"symbol": "oʊ", "name": "字母 O 音", "tip": "美音 oʊ，英音 əʊ，双唇逐渐收圆。", "spelling": "o_e / oa / ow", "examples": ["home", "boat", "snow"]},
+  {"symbol": "ɪə", "name": "ear 音（英）", "tip": "从 ɪ 滑向 ə。美音读作 ɪr。", "spelling": "ear / eer", "examples": ["ear", "deer", "here"]},
+  {"symbol": "eə", "name": "air 音（英）", "tip": "从 e 滑向 ə。美音读作 er。", "spelling": "air / are", "examples": ["hair", "care", "chair"]}
+ ]},
+ {"group": "辅音 · 清浊对", "items": [
+  {"symbol": "p / b", "name": "爆破音", "tip": "双唇紧闭后突然张开。p 送气不振动，b 声带振动。", "spelling": "p / b", "examples": ["pen", "big", "baby"]},
+  {"symbol": "t / d", "name": "爆破音", "tip": "舌尖抵上齿龈后弹开。", "spelling": "t / d", "examples": ["ten", "dog", "dad"]},
+  {"symbol": "k / ɡ", "name": "爆破音", "tip": "舌后部抵软腭后弹开。", "spelling": "c / k / ck / g", "examples": ["cat", "kite", "go"]},
+  {"symbol": "f / v", "name": "摩擦音", "tip": "上齿轻咬下唇，气流摩擦而出。", "spelling": "f / ph / v", "examples": ["fish", "phone", "van"]},
+  {"symbol": "θ / ð", "name": "咬舌音", "tip": "舌尖轻放上下齿之间，气流摩擦。中国学生易错，别读成 s / z！", "spelling": "th", "examples": ["think", "three", "this"]},
+  {"symbol": "s / z", "name": "摩擦音", "tip": "舌尖靠近上齿龈，气流从缝隙通过。", "spelling": "s / c / z", "examples": ["sun", "city", "zoo"]},
+  {"symbol": "ʃ / ʒ", "name": "嘘音", "tip": "双唇略突，像让人安静的“嘘”。", "spelling": "sh / tion / s", "examples": ["ship", "nation", "measure"]},
+  {"symbol": "tʃ / dʒ", "name": "破擦音", "tip": "舌尖抵上齿龈，突然放开并摩擦。", "spelling": "ch / tch / j / ge", "examples": ["chair", "watch", "jump"]}
+ ]},
+ {"group": "辅音 · 其他", "items": [
+  {"symbol": "m / n / ŋ", "name": "鼻音", "tip": "气流从鼻腔出来。ŋ 舌后部抵软腭，如 sing 的结尾。", "spelling": "m / n / ng", "examples": ["map", "nose", "sing"]},
+  {"symbol": "l", "name": "舌侧音", "tip": "舌尖抵上齿龈，气流从舌两侧流出。词尾为“暗 l”。", "spelling": "l / ll", "examples": ["leg", "ball", "milk"]},
+  {"symbol": "r", "name": "卷舌音", "tip": "舌尖向上卷起但不接触上颚，双唇略圆。", "spelling": "r / wr", "examples": ["red", "rain", "write"]},
+  {"symbol": "h", "name": "喉音", "tip": "气流轻轻从喉咙呼出，像哈气。", "spelling": "h / wh", "examples": ["hat", "home", "who"]},
+  {"symbol": "w / j", "name": "半元音", "tip": "w 双唇收圆突出；j 舌前部抬高，像“耶”。", "spelling": "w / wh / y", "examples": ["water", "what", "yes"]}
+ ]}
+]

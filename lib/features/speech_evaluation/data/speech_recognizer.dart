@@ -80,6 +80,9 @@ abstract class SpeechRecognizer {
   Future<void> cancel();
 }
 
+/// 系统识别初始化的最长等待。
+const sttInitTimeout = Duration(seconds: 8);
+
 class SttSpeechRecognizer implements SpeechRecognizer {
   SttSpeechRecognizer({SpeechToText? stt}) : _stt = stt ?? SpeechToText();
 
@@ -98,7 +101,13 @@ class SttSpeechRecognizer implements SpeechRecognizer {
     if (_initialized) return;
     bool ok;
     try {
-      ok = await _stt.initialize(onError: _onError, onStatus: _onStatus);
+      // 部分手机（无谷歌服务 / 识别服务卡死）initialize 永远不返回：限时，超时按「不支持」处理，
+      // 「自动」模式随后改用离线识别。
+      ok = await _stt
+          .initialize(onError: _onError, onStatus: _onStatus)
+          .timeout(sttInitTimeout, onTimeout: () => throw const RecognitionException(RecognitionErrorType.notAvailable, 'init_timeout'));
+    } on RecognitionException {
+      rethrow;
     } catch (e) {
       debugPrint('stt init failed: $e');
       throw RecognitionException(RecognitionErrorType.notAvailable, '$e');
@@ -117,7 +126,7 @@ class SttSpeechRecognizer implements SpeechRecognizer {
     // 列不出任何英语语言时视为不可用，让「自动」模式改用离线识别。
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
       try {
-        final locales = await _stt.locales();
+        final locales = await _stt.locales().timeout(const Duration(seconds: 4));
         if (locales.isNotEmpty && !hasEnglishLocale(locales.map((l) => l.localeId))) {
           throw const RecognitionException(RecognitionErrorType.notAvailable, 'no English locale');
         }

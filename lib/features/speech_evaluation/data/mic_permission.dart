@@ -29,11 +29,17 @@ RecognitionErrorType? classifyPermissionResult(Iterable<PermissionStatus> status
 Future<void> requestMicPermission({bool speech = false}) async {
   final perms = [Permission.microphone, if (speech) Permission.speech];
   // 已经允许就不再申请
-  if ((await Future.wait(perms.map((p) => p.status))).every((s) => s.isGranted)) return;
+  try {
+    final now = await Future.wait(perms.map((p) => p.status)).timeout(const Duration(seconds: 5));
+    if (now.every((s) => s.isGranted)) return;
+  } catch (e) {
+    debugPrint('permission status failed: $e'); // 查询卡住就直接去申请
+  }
   final sw = Stopwatch()..start();
   final Map<Permission, PermissionStatus> result;
   try {
-    result = await perms.request();
+    // 正常情况下用户看到弹窗会很快选择；一直不返回多半是系统没弹窗（后台限制 / 上一次申请卡住）
+    result = await perms.request().timeout(const Duration(seconds: 60));
   } catch (e) {
     // 上一次申请还没结束等异常：当作普通拒绝，让用户再点一次
     debugPrint('permission request failed: $e');

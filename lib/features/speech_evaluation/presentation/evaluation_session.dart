@@ -38,6 +38,9 @@ class EvaluationSession extends ChangeNotifier {
   /// 出分后的回调（保存记录、计入今日口语练习）。
   final void Function(String reference, Accent accent, SpeechEvaluationResult result)? onResult;
 
+  /// 准备阶段（权限 + 识别引擎初始化）的最长等待。
+  static Duration prepareTimeout = const Duration(seconds: 75);
+
   SessionPhase phase = SessionPhase.idle;
   EvaluationMode mode = EvaluationMode.online;
   SpeechEvaluationResult? result;
@@ -68,10 +71,14 @@ class EvaluationSession extends ChangeNotifier {
     partial = '';
     _notify();
 
-    final online = await connectivity.isOnline();
+    final online = await connectivity.isOnline().timeout(const Duration(seconds: 3), onTimeout: () => true);
+    if (token != _token) return;
     mode = online ? EvaluationMode.online : EvaluationMode.offline;
     try {
-      await recognizer.ensureReady();
+      // 兜底：任何一步卡住都不会永远停在「正在准备麦克风」
+      await recognizer.ensureReady().timeout(prepareTimeout);
+    } on TimeoutException {
+      return _fail(token, RecognitionErrorType.notAvailable, 'prepare_timeout');
     } on RecognitionException catch (e) {
       return _fail(token, e.type, e.detail);
     } catch (e) {

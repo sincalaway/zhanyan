@@ -174,8 +174,9 @@ class _ShadowPanelState extends ConsumerState<ShadowPanel> {
                 icon: Icons.volume_up_rounded, label: '标准发音', onTap: listening ? null : _playOriginal),
             _MicButton(
               listening: listening,
-              enabled: s.phase != SessionPhase.preparing && s.phase != SessionPhase.evaluating,
-              onTap: listening ? _session.stop : _start,
+              enabled: s.phase != SessionPhase.evaluating,
+              // 准备中再点一次 = 取消（卡住时不用退出页面）
+              onTap: listening ? _session.stop : (s.phase == SessionPhase.preparing ? _session.cancel : _start),
             ),
             _RoundButton(
               icon: Icons.refresh_rounded,
@@ -188,6 +189,8 @@ class _ShadowPanelState extends ConsumerState<ShadowPanel> {
         Text(
           listening
               ? '正在录音… 说完会自动结束，也可点击停止'
+              : s.phase == SessionPhase.preparing
+                  ? '首次使用请在弹窗中允许麦克风；再点麦克风可取消'
               : (s.attempts == 0 ? '点击麦克风开始跟读（不限次数）' : '已练习 ${s.attempts} 次'),
           textAlign: TextAlign.center,
           style: TextStyle(color: theme.colorScheme.outline),
@@ -246,7 +249,7 @@ class _ErrorView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (icon, title, detail) = switch (type) {
+    var (icon, title, detail) = switch (type) {
       RecognitionErrorType.permissionDenied => (
           Icons.mic_off_rounded,
           '需要麦克风权限',
@@ -285,6 +288,13 @@ class _ErrorView extends StatelessWidget {
           kIsWeb ? '没有检测到麦克风，请确认电脑已接入麦克风且未被其他程序占用' : '麦克风可能被其他应用占用，请关闭录音/通话类应用后再试',
         ),
     };
+    final timedOut = this.detail == 'prepare_timeout';
+    if (timedOut) {
+      title = '麦克风准备超时';
+      detail = kIsWeb
+          ? '浏览器没有回应麦克风请求：请允许地址栏左侧的麦克风权限，或换用 Chrome / Edge 后再试'
+          : '系统语音服务没有回应。可以再试一次，或到「设置 › 语音识别与离线朗读」改用离线识别';
+    }
     final theme = Theme.of(context);
     return Container(
       padding: const EdgeInsets.all(16),

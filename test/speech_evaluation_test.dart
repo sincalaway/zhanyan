@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zhanyan/core/models/accent.dart';
 import 'package:zhanyan/core/network/connectivity_service.dart';
@@ -19,8 +20,10 @@ class FakeRecognizer implements SpeechRecognizer {
 
   @override
   String get name => 'fake';
+  bool hang = false;
   @override
   Future<void> ensureReady() async {
+    if (hang) return Completer<void>().future; // 模拟系统服务卡死
     if (readyError != null) throw RecognitionException(readyError!);
   }
 
@@ -167,6 +170,26 @@ void main() {
           connectivity: FakeConnectivity(online),
           onResult: (_, __, r) => out?.add(r),
         );
+
+    test('准备阶段卡死：超时报错，不会一直停在准备麦克风', () async {
+      final old = EvaluationSession.prepareTimeout;
+      EvaluationSession.prepareTimeout = const Duration(milliseconds: 50);
+      addTearDown(() => EvaluationSession.prepareTimeout = old);
+      final s = session(FakeRecognizer()..hang = true);
+      await s.start('Good morning', Accent.us);
+      expect(s.phase, SessionPhase.error);
+      expect(s.errorDetail, 'prepare_timeout');
+    });
+
+    test('准备中可以取消', () async {
+      final s = session(FakeRecognizer()..hang = true);
+      unawaited(s.start('Good morning', Accent.us));
+      await Future<void>.delayed(Duration.zero);
+      expect(s.phase, SessionPhase.preparing);
+      await s.cancel();
+      expect(s.phase, SessionPhase.idle);
+      expect(s.busy, isFalse);
+    });
 
     test('在线：识别后出分并回调保存', () async {
       final out = <SpeechEvaluationResult>[];

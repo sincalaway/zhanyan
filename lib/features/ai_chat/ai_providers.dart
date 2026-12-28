@@ -209,6 +209,7 @@ class AiChatController extends Notifier<ChatState> {
           updatedAt: DateTime.now(),
           summary: state.summary,
         ));
+    if (!ref.mounted) return; // 保存期间页面已关闭（Provider 已释放）
     ref.read(chatHistoryProvider.notifier).refresh();
   }
 

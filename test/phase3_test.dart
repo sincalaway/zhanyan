@@ -248,6 +248,8 @@ void main() {
         aiProviderProvider.overrideWithValue(FakeAI()),
       ]);
       addTearDown(c.dispose);
+      final sub = c.listen(aiChatControllerProvider, (_, __) {}); // 保持存活，避免 autoDispose 竞态
+      addTearDown(sub.close);
       final ctrl = c.read(aiChatControllerProvider.notifier);
       await ctrl.send('hello');
       await pumpEventQueue();

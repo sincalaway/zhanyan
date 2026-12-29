@@ -273,7 +273,7 @@ class _ErrorView extends StatelessWidget {
       RecognitionErrorType.modelMissing => (
           Icons.download_rounded,
           '需要下载离线识别模型',
-          '本机没有谷歌语音服务，可下载约 45 MB 的离线英文识别模型（设置 › 语音识别引擎）',
+          '本机没有谷歌语音服务，可下载约 68 MB 的离线英文识别模型（设置 › 语音识别引擎）',
         ),
       RecognitionErrorType.network => (Icons.wifi_off_rounded, '网络不稳定', '语音识别请求失败，请检查网络后再试'),
       RecognitionErrorType.noMatch => (

@@ -197,8 +197,9 @@ class SttSpeechRecognizer implements SpeechRecognizer {
 
   void _onStatus(String status) {
     if (status == SpeechToText.doneStatus || status == SpeechToText.notListeningStatus) {
-      // 给引擎一点时间回传最终结果
-      Future.delayed(const Duration(milliseconds: 400), _complete);
+      // 给引擎一点时间回传最终结果：Android 常在「结束」状态之后才送来识别文本（在线识别更慢），
+      // 还没拿到任何文字时多等一会儿，避免把说对了的一句判成「没有听清」。
+      Future.delayed(Duration(milliseconds: _last.trim().isEmpty ? 1800 : 400), _complete);
     }
   }
 

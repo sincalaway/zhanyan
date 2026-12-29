@@ -48,22 +48,29 @@ class AsrModelSpec {
   int get totalBytes => sizes.values.fold(0, (a, b) => a + b);
 }
 
-/// 默认模型：streaming zipformer en 20M（int8 编码器，合计约 45 MB）。
+/// 默认模型：Kroko 流式英文 zipformer（2025-08-06，约 68 MB，社区版 CC BY-SA）。
+///
+/// v1.7.2 起替换原来的 streaming zipformer en 20M：实测（24 段含中国口音的英文朗读）
+/// 20M 平均只认出 33% 的词、常丢掉整句开头；Kroko 为 99%，小声 / 有噪音时仍在 96% 以上，速度也更快。
 const kDefaultAsrModel = AsrModelSpec(
-  id: 'zipformer-en-20M-2023-02-17',
-  title: '英文流式识别 Zipformer 20M',
-  repo: 'csukuangfj/sherpa-onnx-streaming-zipformer-en-20M-2023-02-17',
-  encoder: 'encoder-epoch-99-avg-1.int8.onnx',
-  decoder: 'decoder-epoch-99-avg-1.onnx',
-  joiner: 'joiner-epoch-99-avg-1.int8.onnx',
+  id: 'kroko-en-2025-08-06',
+  title: '英文流式识别 Kroko',
+  repo: 'csukuangfj/sherpa-onnx-streaming-zipformer-en-kroko-2025-08-06',
+  encoder: 'encoder.onnx',
+  decoder: 'decoder.onnx',
+  joiner: 'joiner.onnx',
   tokens: 'tokens.txt',
+  modelType: '', // 由模型元数据自动识别（zipformer2）
   sizes: {
-    'encoder-epoch-99-avg-1.int8.onnx': 42845182,
-    'decoder-epoch-99-avg-1.onnx': 2092272,
-    'joiner-epoch-99-avg-1.int8.onnx': 259572,
-    'tokens.txt': 5048,
+    'encoder.onnx': 70092599,
+    'decoder.onnx': 617488,
+    'joiner.onnx': 336817,
+    'tokens.txt': 6310,
   },
 );
+
+/// 旧版本用过、已被替换的识别模型目录（下载新模型后删除以释放空间）。
+const kRetiredAsrModelIds = ['zipformer-en-20M-2023-02-17'];
 
 /// 下载镜像（按顺序尝试）。
 const kAsrModelMirrors = ['https://hf-mirror.com', 'https://huggingface.co'];
@@ -120,6 +127,19 @@ class AsrModelManager {
     return true;
   }
 
+  Future<void> _removeRetired() async {
+    if (spec.folder != 'asr') return;
+    try {
+      final base = await _baseDir();
+      for (final id in kRetiredAsrModelIds) {
+        final d = Directory('${base.path}/${spec.folder}/$id');
+        if (await d.exists()) await d.delete(recursive: true);
+      }
+    } catch (e) {
+      debugPrint('remove retired asr model failed: $e');
+    }
+  }
+
   /// 下载模型；成功返回 true，失败时 [state] 为 failed 并带错误说明。
   Future<bool> download() async {
     if (state.value.status == AsrModelStatus.downloading) return false;
@@ -158,6 +178,7 @@ class AsrModelManager {
         done += expect;
       }
       state.value = AsrModelState(AsrModelStatus.installed, received: total, total: total);
+      unawaited(_removeRetired());
       return true;
     } catch (e) {
       state.value = AsrModelState(

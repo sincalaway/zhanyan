@@ -113,7 +113,7 @@ void main() {
 
     test('默认模型约 45 MB，四个文件', () {
       expect(kDefaultAsrModel.files.length, 4);
-      expect(kDefaultAsrModel.totalBytes ~/ (1024 * 1024), inInclusiveRange(40, 50));
+      expect(kDefaultAsrModel.totalBytes ~/ (1024 * 1024), inInclusiveRange(60, 75));
       expect(kAsrModelMirrors.first, contains('hf-mirror.com'));
     });
   });
@@ -131,6 +131,22 @@ void main() {
 
     test('转写文本规范化', () {
       expect(normalizeTranscript('  HELLO   WORLD '), 'hello world');
+      expect(normalizeTranscript('Good morning. How are you today?'), 'good morning how are you today');
+      expect(normalizeTranscript("I'm fine, thanks!"), "i'm fine thanks");
+    });
+
+    test('分段累积：句中停顿不截断，读够七成才结束', () {
+      final t = SegmentTracker(referenceWords: 8); // She has been learning English for three years
+      expect(t.endSegment('She has been'), isFalse); // 中途停顿
+      expect(t.textWith('learning'), 'She has been learning');
+      expect(t.endSegment('learning English for three years'), isTrue);
+      expect(t.textWith(''), 'She has been learning English for three years');
+      // 说过话后又安静很久 → 结束；还没说话时的静音 → 继续等
+      expect(SegmentTracker(referenceWords: 8).endSegment(''), isFalse);
+      final u = SegmentTracker(referenceWords: 8)..endSegment('She has');
+      expect(u.endSegment(''), isTrue);
+      // 不知道参考句长度：第一段结束即收尾
+      expect(SegmentTracker(referenceWords: 0).endSegment('hello'), isTrue);
     });
   });
 

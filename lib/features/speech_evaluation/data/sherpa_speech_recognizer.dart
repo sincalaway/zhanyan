@@ -25,6 +25,7 @@ class SherpaSpeechRecognizer implements SpeechRecognizer {
   Completer<String>? _completer;
   Timer? _timer;
   String _text = '';
+  SegmentTracker? _tracker;
 
   @override
   String get name => '离线识别（sherpa-onnx）';
@@ -53,7 +54,8 @@ class SherpaSpeechRecognizer implements SpeechRecognizer {
           debug: false,
         ),
         rule1MinTrailingSilence: 2.4,
-        rule2MinTrailingSilence: 1.0,
+        // 说过话后停顿 1.2 秒算一段；一段结束并不立即收尾（见 recognize），句中停顿不会被截断
+        rule2MinTrailingSilence: 1.2,
       ));
     } catch (e) {
       debugPrint('sherpa init failed: $e');
@@ -76,12 +78,15 @@ class SherpaSpeechRecognizer implements SpeechRecognizer {
     final stream = _stream = recognizer.createStream();
     final recorder = _recorder = AudioRecorder();
     final completer = _completer = Completer<String>();
+    final tracker = _tracker = SegmentTracker(referenceWords: hints.length);
     _text = '';
     try {
       final audio = await recorder.startStream(const RecordConfig(
         encoder: AudioEncoder.pcm16bits,
         sampleRate: 16000,
         numChannels: 1,
+        autoGain: true, // 手机离得远 / 说得小声时自动拉高音量
+        androidConfig: AndroidRecordConfig(audioSource: AndroidAudioSource.voiceRecognition),
       ));
       _sub = audio.listen((bytes) {
         final samples = pcm16ToFloat32(bytes);
@@ -90,19 +95,26 @@ class SherpaSpeechRecognizer implements SpeechRecognizer {
         while (recognizer.isReady(stream)) {
           recognizer.decode(stream);
         }
-        final text = recognizer.getResult(stream).text.trim();
+        final current = recognizer.getResult(stream).text.trim();
+        final text = tracker.textWith(current);
         if (text.isNotEmpty && text != _text) {
           _text = text;
           onPartial?.call(normalizeTranscript(text));
         }
-        // 说完一句（检测到尾部静音）即结束
-        if (recognizer.isEndpoint(stream) && _text.isNotEmpty) _finish();
+        if (recognizer.isEndpoint(stream)) {
+          // 一段说完：记下这段、重置流继续听；读够参考句（或停了很久）才结束
+          if (tracker.endSegment(current)) {
+            _finish();
+          } else if (current.isNotEmpty) {
+            recognizer.reset(stream);
+          }
+        }
       }, onError: (Object e) => _fail(RecognitionException(RecognitionErrorType.unknown, '$e')));
     } catch (e) {
       await _teardown();
       throw RecognitionException(RecognitionErrorType.unknown, '$e');
     }
-    _timer = Timer(listenFor, _finish);
+    _timer = Timer(listenFor, () => unawaited(stop()));
     // 8 秒还没听到任何内容就提示「没有听清」
     Timer(const Duration(seconds: 8), () {
       if (identical(_completer, completer) && _text.isEmpty) _finish();
@@ -147,8 +159,22 @@ class SherpaSpeechRecognizer implements SpeechRecognizer {
 
   @override
   Future<void> stop() async {
-    // 给解码器一点时间吐出最后一个词
-    await Future<void>.delayed(const Duration(milliseconds: 300));
+    // 补一段静音并结束输入，让解码器吐出最后一个词（流式模型有延迟，直接收尾常丢尾词）
+    final r = _recognizer, s = _stream, t = _tracker;
+    if (r != null && s != null && t != null && !(_completer?.isCompleted ?? true)) {
+      try {
+        await _sub?.cancel();
+        _sub = null;
+        s.acceptWaveform(samples: Float32List(8000), sampleRate: 16000);
+        s.inputFinished();
+        while (r.isReady(s)) {
+          r.decode(s);
+        }
+        _text = t.textWith(r.getResult(s).text.trim());
+      } catch (e) {
+        debugPrint('sherpa flush failed: $e');
+      }
+    }
     _finish();
   }
 
@@ -184,5 +210,29 @@ double rmsLevel(Float32List s) {
   return ((db + 50) / 50).clamp(0.0, 1.0);
 }
 
-/// 模型输出为大写无标点，转成小写便于与参考文本比较（TextScorer 本身也会规范化）。
-String normalizeTranscript(String s) => s.trim().toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
+/// 转成小写、去掉标点（Kroko 输出带大小写和标点），便于与参考文本比较。
+String normalizeTranscript(String s) =>
+    s.toLowerCase().replaceAll(RegExp(r"[^a-z0-9'\s-]"), ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
+
+/// 分段累积：流式识别每遇到一次停顿（endpoint）就是一段。
+///
+/// 学习者读长句常在中间停顿，旧逻辑在第一次停顿就结束，后半句全丢。
+/// 现在把每段文字累积起来，只有读到参考句约七成的词、或者说过话后又安静了一整段（rule1）才结束。
+class SegmentTracker {
+  SegmentTracker({required this.referenceWords});
+
+  /// 参考句的词数（0 表示未知：第一段结束即收尾）。
+  final int referenceWords;
+  final _segments = <String>[];
+
+  String textWith(String current) => [..._segments, if (current.isNotEmpty) current].join(' ');
+
+  int get _words => normalizeTranscript(_segments.join(' ')).split(' ').where((w) => w.isNotEmpty).length;
+
+  /// 一段结束；返回是否应该结束识别。
+  bool endSegment(String current) {
+    if (current.isEmpty) return _segments.isNotEmpty; // 说过话后又停了很久
+    _segments.add(current);
+    return referenceWords <= 0 || _words >= (referenceWords * 0.7).ceil();
+  }
+}

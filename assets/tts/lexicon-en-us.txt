@@ -4,7 +4,7 @@
 # Multi-word entries: 690
 #
 kaldi || k ˈ æ l d i
-a || ˈ e ɪ
+a || ɐ
 aa || ˈ ɑː
 aaa || ˌ e ɪˌ e ɪˈ e ɪ
 aaai || ˈ æ æ a ɪ
@@ -3336,7 +3336,7 @@ amylin || ˈ æ m ɪ lˌ ɪ n
 amyloid || ˈ æ m ɪ lˌ ɔ ɪ d
 amyotrophic || ˌ æ m ɪ ə t ɹˈ o ʊ f ɪ k
 amyx || ˈ æ m ɪ k s
-an || æ n
+an || ɐ n
 ana || ˈ ɑː n ə
 anabaptist || ˈ æ n ɐ bˌ æ p t ɪ s t
 anable || ˈ e ɪ n ə b ə l

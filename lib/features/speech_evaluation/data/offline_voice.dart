@@ -34,6 +34,7 @@ const kOfflineVoiceModel = AsrModelSpec(
   sizes: {'en_US-amy-low.onnx': 63104657, 'tokens.txt': 763},
 );
 
+// 句子朗读里 a / an 用弱读（ɐ / ɐn），原词典是字母读法 /eɪ/（v1.7.3）。
 const kLexiconAsset = 'assets/tts/lexicon-en-us.txt';
 
 /// 系统 TTS 语速刻度（0.5 ≈ 正常）→ VITS 的 lengthScale（越大越慢）。

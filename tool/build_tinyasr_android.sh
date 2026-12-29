@@ -15,6 +15,11 @@ sed -i 's/crate-type = \["rlib", "staticlib"\]/crate-type = ["rlib", "staticlib"
 rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
 cd "$SRC"
 # 16 KB 页对齐（Android 15+）
-export RUSTFLAGS="-C link-arg=-Wl,-z,max-page-size=16384"
-cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 -P 24 -o "$ROOT/android/app/src/main/jniLibs" build --release --features c-api
-ls -l "$ROOT"/android/app/src/main/jniLibs/*/libtinyasr.so
+PAGE="-C link-arg=-Wl,-z,max-page-size=16384"
+OUT="$ROOT/android/app/src/main/jniLibs"
+RUSTFLAGS="$PAGE" cargo ndk -t arm64-v8a -t x86_64 -P 24 -o "$OUT" build --release --features c-api
+# 32 位 ARM：内核用了 NEON 汇编，需显式开启 NEON（armeabi-v7a 设备基本都支持）；
+# 仍编译失败就跳过，这类设备自动退回 sherpa-onnx + Kroko
+RUSTFLAGS="$PAGE -C target-feature=+neon,+d32" cargo ndk -t armeabi-v7a -P 24 -o "$OUT" build --release --features c-api \
+  || echo "::warning::armeabi-v7a TinyASR build failed, 32-bit devices fall back to Kroko"
+ls -l "$OUT"/*/libtinyasr.so

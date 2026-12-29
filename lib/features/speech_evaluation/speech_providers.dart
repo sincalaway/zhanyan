@@ -15,6 +15,7 @@ import 'data/offline_voice.dart';
 import 'data/asr_model_manager.dart';
 import 'data/auto_speech_recognizer.dart';
 import 'data/sherpa_speech_recognizer.dart';
+import 'data/tinyasr_speech_recognizer.dart';
 import 'data/speech_evaluation_service.dart';
 import 'data/speech_recognizer.dart';
 import 'data/speech_record_repository.dart';
@@ -30,9 +31,13 @@ final onlineProvider = StreamProvider<bool>((ref) async* {
   yield* c.onlineChanges;
 });
 
-/// 离线识别模型（sherpa-onnx）管理器：下载、校验、删除。
+/// 离线识别模型管理器：下载、校验、删除。
+/// 有 TinyASR 原生库时用 TinyASR（约 34 MB），否则退回 sherpa-onnx + Kroko。
 final asrModelManagerProvider = Provider<AsrModelManager>((ref) {
-  final m = AsrModelManager(baseDir: getApplicationSupportDirectory);
+  final m = AsrModelManager(
+    baseDir: getApplicationSupportDirectory,
+    spec: tinyAsrAvailable ? kTinyAsrModel : kDefaultAsrModel,
+  );
   ref.onDispose(m.state.dispose);
   return m;
 });
@@ -81,7 +86,9 @@ bool get asrEngineSelectable => !kIsWeb && defaultTargetPlatform == TargetPlatfo
 final speechRecognizerProvider = Provider<SpeechRecognizer>((ref) {
   final system = SttSpeechRecognizer();
   if (!asrEngineSelectable) return system;
-  final offline = SherpaSpeechRecognizer(ref.watch(asrModelManagerProvider));
+  final models = ref.watch(asrModelManagerProvider);
+  final SpeechRecognizer offline =
+      models.spec.id == kTinyAsrModel.id ? TinyAsrSpeechRecognizer(models) : SherpaSpeechRecognizer(models);
   return switch (ref.watch(asrEngineProvider)) {
     AsrEngine.google => system,
     AsrEngine.offline => offline,

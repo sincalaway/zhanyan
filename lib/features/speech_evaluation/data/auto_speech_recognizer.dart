@@ -1,4 +1,4 @@
-/// 识别引擎选择：自动 / 谷歌（系统识别）/ 离线（sherpa-onnx）。
+/// 识别引擎选择：自动 / 谷歌（系统识别）/ 离线（TinyASR，不可用时 sherpa-onnx）。
 library;
 
 import 'package:flutter/foundation.dart';
@@ -8,7 +8,7 @@ import 'speech_recognizer.dart';
 enum AsrEngine {
   auto('自动', '有谷歌语音服务时用系统识别，否则用离线识别'),
   google('谷歌 / 系统识别', '识别准确，需要谷歌语音服务（多数国产手机没有）'),
-  offline('离线识别', 'sherpa-onnx，本机运行，无需网络和谷歌服务');
+  offline('离线识别', 'TinyASR / sherpa-onnx，本机运行，无需网络和谷歌服务');
 
   const AsrEngine(this.label, this.description);
   final String label;

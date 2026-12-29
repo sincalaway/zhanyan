@@ -45,3 +45,6 @@ app.*.map.json
 # 本地密钥配置（不要提交）
 /env/*.json
 !/env/example.json
+
+# TinyASR 原生库由 CI 编译
+android/app/src/main/jniLibs/*/libtinyasr.so

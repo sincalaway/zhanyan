@@ -1,0 +1,71 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:zhanyan/features/speech_evaluation/data/asr_model_manager.dart';
+import 'package:zhanyan/features/speech_evaluation/data/tinyasr_speech_recognizer.dart';
+
+void main() {
+  test('TinyASR 模型：两个文件、压缩包约 34 MB、固定版本', () {
+    const s = kTinyAsrModel;
+    expect(s.files, ['en-ru-uk.tzf', 'silero_vad.onnx']);
+    expect(s.totalBytes, 33400935 + 1936861);
+    expect(s.downloadBytesOf('en-ru-uk.tzf'), 33400935);
+    expect(s.revision.length, 40);
+    expect(retiredAsrModelIds(kTinyAsrModel), contains(kDefaultAsrModel.id));
+    expect(retiredAsrModelIds(kDefaultAsrModel), isNot(contains(kDefaultAsrModel.id)));
+  });
+
+  test('非 Android 环境不加载原生库', () {
+    expect(tinyAsrAvailable, isFalse);
+  });
+
+  test('事件累积：partial 替换、commit 追加、eou 判断说完', () {
+    final t = TinyAsrTranscript();
+    expect(t.apply('[{"type":"partial","open":[{"text":"I"},{"text":"usually"}],"tail":[]}]'), isTrue);
+    expect(t.text, 'I usually');
+    t.apply('[{"type":"eou","at":1.2,"p":0.2}]');
+    expect(t.sentenceEnded, isFalse);
+    t.apply('[{"type":"commit","words":[{"text":"I"},{"text":"usually"},{"text":"take"},{"text":"the"},{"text":"bus."}]},'
+        '{"type":"partial","open":[],"tail":[]},{"type":"eou","at":2.0,"p":0.93}]');
+    expect(t.text, 'I usually take the bus.');
+    expect(t.committedWords, 5);
+    expect(t.sentenceEnded, isTrue);
+    t.apply('[{"type":"partial","open":[{"text":"to..."}],"tail":[]}]');
+    expect(t.sentenceEnded, isFalse);
+    expect(t.text, 'I usually take the bus. to...');
+    expect(t.apply('[]'), isFalse);
+    expect(t.apply(null), isFalse);
+  });
+
+  test('gzip 模型：下载 .gz、按固定版本取、解压并校验大小', () async {
+    final tmp = await Directory.systemTemp.createTemp('tinyasr');
+    final raw = {'a.bin': List.generate(5000, (i) => i % 7), 'b.bin': List.generate(300, (i) => i % 3)};
+    final gz = {for (final e in raw.entries) e.key: gzip.encode(e.value)};
+    final spec = AsrModelSpec(
+      id: 'g', title: 'g', repo: 'o/r', encoder: 'a.bin', decoder: '', joiner: '', tokens: '',
+      fileList: const ['a.bin', 'b.bin'], remoteDir: 'models/', revision: 'abc',
+      sizes: {for (final e in raw.entries) e.key: e.value.length},
+      gzipSizes: {for (final e in gz.entries) e.key: e.value.length},
+    );
+    final urls = <String>[];
+    final m = AsrModelManager(
+      baseDir: () async => tmp,
+      spec: spec,
+      mirrors: const ['https://m1'],
+      clientFactory: () => MockClient((req) async {
+        urls.add(req.url.toString());
+        final name = req.url.pathSegments.last.replaceAll('.gz', '');
+        return http.Response.bytes(gz[name]!, 200);
+      }),
+    );
+    expect(await m.download(), isTrue);
+    expect(urls.first, 'https://m1/o/r/resolve/abc/models/a.bin.gz');
+    expect(await File(await m.pathOf('a.bin')).readAsBytes(), raw['a.bin']);
+    expect(File('${await m.pathOf('a.bin')}.gz').existsSync(), isFalse);
+    expect(m.state.value.progress, 1.0);
+    expect(await m.checkInstalled(), isTrue);
+    await tmp.delete(recursive: true);
+  });
+}

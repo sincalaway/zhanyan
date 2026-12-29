@@ -303,6 +303,7 @@ test/                             # 单元测试 + 端到端冒烟测试 + 截�
 
 ## 致谢与第三方内容
 
+- 离线语音识别（v1.8.0 起默认）：**TinyASR — Telegram / dkaraush，Apache-2.0**（https://github.com/dkaraush/tinyasr ，模型 https://huggingface.co/TelegramMessenger/TinyASR ）；模型主要用 YODAS v3（CC BY 3.0）训练，语音活动检测为 Silero VAD（MIT）。原生库由 CI 从源码编译（tool/build_tinyasr_android.sh），模型首次使用时下载。
 - 词库扩展与单词插画：**CozyLingo Open contributors — CC BY 4.0**（https://github.com/litchixx-ob/cozylingo-open ，许可 https://creativecommons.org/licenses/by/4.0/ ）。斩言对其做了修改：重排释义格式、用斩言词典替换部分音标、按 libs / tags 重新分组词书；插画未修改，由 AI 生成，仅作词义示意。
 - 其中词头、音标、释义、例句源自 [kylebing/english-vocabulary](https://github.com/kylebing/english-vocabulary)：BSD-3-Clause，Copyright (c) 2022-2026 KyleBing，许可全文见 `THIRD_PARTY_LICENSES/`。
 - 小学词书来自 kylebing/english-vocabulary 人教小学三~六年级（BSD-3-Clause）；新概念 1~4 词书只参考 qwerty-learner 词表的词头与顺序，释义/音标来自 CozyLingo Open 与 ECDICT，由 `python3 tool/build_extra_books.py <src>` 生成到 `assets/data/extra/`。

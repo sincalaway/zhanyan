@@ -25,6 +25,9 @@ class AsrModelSpec {
     this.modelType = 'zipformer',
     this.folder = 'asr',
     this.fileList,
+    this.remoteDir = '',
+    this.revision = 'main',
+    this.gzipSizes,
   });
 
   final String id;
@@ -44,8 +47,20 @@ class AsrModelSpec {
   /// 非识别模型（如离线朗读音色）直接给出文件清单。
   final List<String>? fileList;
 
+  /// 仓库内的子目录（如 `models/`）。
+  final String remoteDir;
+
+  /// 下载用的仓库版本（固定 commit，避免上游更新后与本机库版本不符）。
+  final String revision;
+
+  /// 远端是 `文件名.gz` 时：文件名 → 压缩包字节数（下载后解压，解压后大小见 [sizes]）。
+  final Map<String, int>? gzipSizes;
+
   List<String> get files => fileList ?? [encoder, decoder, joiner, tokens];
-  int get totalBytes => sizes.values.fold(0, (a, b) => a + b);
+
+  /// 需要下载的字节数（压缩文件按压缩包大小算）。
+  int get totalBytes => (gzipSizes ?? sizes).values.fold(0, (a, b) => a + b);
+  int downloadBytesOf(String f) => gzipSizes?[f] ?? sizes[f]!;
 }
 
 /// 默认模型：Kroko 流式英文 zipformer（2025-08-06，约 68 MB，社区版 CC BY-SA）。
@@ -69,8 +84,33 @@ const kDefaultAsrModel = AsrModelSpec(
   },
 );
 
+/// TinyASR（Telegram 开源，Apache-2.0）英 / 俄 / 乌语言包 + Silero VAD，下载约 34 MB（解压后约 40 MB）。
+///
+/// v1.8.0 起为默认离线识别（需要 App 自带的 libtinyasr.so；加载失败时退回 Kroko）。
+/// 同一套 24 段测试：正常 99.6%、小声 99.6%、句中停顿 98.8%（Kroko 99% / 96% / 93%），
+/// 自带说完检测（end-of-turn），说完一句停顿就能收尾，不用干等静音超时。
+const kTinyAsrModel = AsrModelSpec(
+  id: 'tinyasr-en-ru-uk-v10',
+  title: '英文识别 TinyASR',
+  repo: 'TelegramMessenger/TinyASR',
+  encoder: 'en-ru-uk.tzf',
+  decoder: '',
+  joiner: '',
+  tokens: '',
+  folder: 'asr',
+  fileList: ['en-ru-uk.tzf', 'silero_vad.onnx'],
+  remoteDir: 'models/',
+  revision: '0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239',
+  sizes: {'en-ru-uk.tzf': 38257705, 'silero_vad.onnx': 2204103},
+  gzipSizes: {'en-ru-uk.tzf': 33400935, 'silero_vad.onnx': 1936861},
+);
+
 /// 旧版本用过、已被替换的识别模型目录（下载新模型后删除以释放空间）。
-const kRetiredAsrModelIds = ['zipformer-en-20M-2023-02-17'];
+/// Kroko 只在 TinyASR 下载成功后删除（TinyASR 库不可用的设备仍用 Kroko）。
+List<String> retiredAsrModelIds(AsrModelSpec current) => [
+      'zipformer-en-20M-2023-02-17',
+      if (current.id == kTinyAsrModel.id) kDefaultAsrModel.id,
+    ];
 
 /// 下载镜像（按顺序尝试）。
 const kAsrModelMirrors = ['https://hf-mirror.com', 'https://huggingface.co'];
@@ -131,7 +171,7 @@ class AsrModelManager {
     if (spec.folder != 'asr') return;
     try {
       final base = await _baseDir();
-      for (final id in kRetiredAsrModelIds) {
+      for (final id in retiredAsrModelIds(spec)) {
         final d = Directory('${base.path}/${spec.folder}/$id');
         if (await d.exists()) await d.delete(recursive: true);
       }
@@ -155,17 +195,26 @@ class AsrModelManager {
       for (final f in spec.files) {
         final target = File('${dir.path}/$f');
         final expect = spec.sizes[f]!;
+        final gz = spec.gzipSizes?[f];
+        final dl = spec.downloadBytesOf(f);
         if (await target.exists() && await target.length() == expect) {
-          done += expect;
+          done += dl;
           continue;
         }
         Object? lastError;
         var ok = false;
         for (final mirror in mirrors) {
           try {
-            await _fetch(client, '$mirror/${spec.repo}/resolve/main/$f', target, expect, (n) {
-              state.value = AsrModelState(AsrModelStatus.downloading, received: done + n, total: total);
-            });
+            final url = '$mirror/${spec.repo}/resolve/${spec.revision}/${spec.remoteDir}$f${gz != null ? '.gz' : ''}';
+            void progress(int n) =>
+                state.value = AsrModelState(AsrModelStatus.downloading, received: done + n, total: total);
+            if (gz == null) {
+              await _fetch(client, url, target, expect, progress);
+            } else {
+              final gzFile = File('${target.path}.gz');
+              await _fetch(client, url, gzFile, gz, progress);
+              await _gunzip(gzFile, target, expect);
+            }
             ok = true;
             break;
           } catch (e) {
@@ -175,7 +224,7 @@ class AsrModelManager {
           }
         }
         if (!ok) throw lastError ?? Exception('下载失败');
-        done += expect;
+        done += dl;
       }
       state.value = AsrModelState(AsrModelStatus.installed, received: total, total: total);
       unawaited(_removeRetired());
@@ -214,6 +263,20 @@ class AsrModelManager {
       throw Exception('文件不完整（$n / $expect 字节）');
     }
     await part.rename(target.path);
+  }
+
+  /// 解压 .gz 到目标文件（先写 .part，校验大小后改名），删除压缩包。
+  Future<void> _gunzip(File gz, File target, int expect) async {
+    final part = File('${target.path}.part');
+    try {
+      await gz.openRead().transform(gzip.decoder).pipe(part.openWrite());
+      final n = await part.length();
+      if (n != expect) throw Exception('解压后文件不完整（$n / $expect 字节）');
+      await part.rename(target.path);
+    } finally {
+      if (await part.exists()) await part.delete();
+      if (await gz.exists()) await gz.delete();
+    }
   }
 
   void cancel() => _cancelled = true;

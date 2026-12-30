@@ -71,11 +71,24 @@ class AsrEngineNotifier extends Notifier<AsrEngine> {
 final asrEngineProvider = NotifierProvider<AsrEngineNotifier, AsrEngine>(AsrEngineNotifier.new);
 
 /// 自动检测结果：true = 系统（谷歌）识别可用，false = 不可用，null = 尚未检测。
+/// 持久保存，避免每次启动都重新在不支持英语的系统识别上浪费两次。
 class SystemAsrAvailable extends Notifier<bool?> {
-  @override
-  bool? build() => null;
+  static const key = 'asr_system_available';
 
-  void report(bool v) => state = v;
+  @override
+  bool? build() => ref.read(localStoreProvider).meta.get(key) as bool?;
+
+  void report(bool v) {
+    if (state == v) return;
+    state = v;
+    ref.read(localStoreProvider).meta.put(key, v);
+  }
+
+  /// 重新检测（设置页「重新检测」或改选引擎时）。
+  void reset() {
+    state = null;
+    ref.read(localStoreProvider).meta.delete(key);
+  }
 }
 
 final systemAsrAvailableProvider = NotifierProvider<SystemAsrAvailable, bool?>(SystemAsrAvailable.new);
@@ -95,6 +108,8 @@ final speechRecognizerProvider = Provider<SpeechRecognizer>((ref) {
     AsrEngine.auto => AutoSpeechRecognizer(
         system: system,
         offline: offline,
+        offlineInstalled: models.checkInstalled,
+        systemAvailable: ref.read(systemAsrAvailableProvider),
         onDetected: (v) => Future.microtask(() => ref.read(systemAsrAvailableProvider.notifier).report(v)),
       ),
   };

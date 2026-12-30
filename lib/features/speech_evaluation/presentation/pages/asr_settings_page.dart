@@ -53,13 +53,39 @@ class _AsrSettingsPageState extends ConsumerState<AsrSettingsPage> {
                       RadioListTile<AsrEngine>(value: e, title: Text(e.label), subtitle: Text(e.description)),
                   ]),
                 ),
-                if (engine == AsrEngine.auto && detected != null)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                    child: Text(
-                      detected ? '检测结果：本机谷歌语音服务可用，正在使用系统识别' : '检测结果：本机没有谷歌语音服务，已切换到离线识别',
-                      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.primary),
-                    ),
+                if (engine == AsrEngine.auto)
+                  ValueListenableBuilder<AsrModelState>(
+                    valueListenable: models.state,
+                    builder: (context, s, _) {
+                      final installed = s.status == AsrModelStatus.installed;
+                      final text = installed
+                          ? '当前：离线模型已下载，跟读使用离线识别'
+                          : switch (detected) {
+                              true => '当前：使用系统识别；下载下面的离线模型后会自动改用离线识别（更准）',
+                              false => '当前：系统识别听不懂英语，已改用离线识别——请先下载下面的模型',
+                              null => '当前：尚未检测；下载离线模型后直接使用离线识别',
+                            };
+                      return Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 8, 8),
+                        child: Row(children: [
+                          Expanded(
+                            child: Text(text,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                    color: !installed && detected == false
+                                        ? theme.colorScheme.error
+                                        : theme.colorScheme.primary)),
+                          ),
+                          if (!installed && detected == false)
+                            TextButton(
+                              onPressed: () {
+                                ref.read(systemAsrAvailableProvider.notifier).reset();
+                                ref.invalidate(speechRecognizerProvider);
+                              },
+                              child: const Text('重新检测'),
+                            ),
+                        ]),
+                      );
+                    },
                   ),
                 const Divider(),
                 Padding(

@@ -210,6 +210,44 @@ void main() {
       expect(system.calls, 2);
     });
 
+    test('离线模型已下载 → 直接用离线识别，不碰系统识别', () async {
+      final system = _FakeRecognizer('sys');
+      final offline = _FakeRecognizer('off', text: 'ok');
+      final auto = AutoSpeechRecognizer(system: system, offline: offline, offlineInstalled: () async => true);
+      expect(await auto.recognize(localeId: 'en-US', onDevice: false), 'ok');
+      expect(system.calls, 0);
+    });
+
+    test('离线引擎加载失败 → 回到系统识别', () async {
+      final system = _FakeRecognizer('sys');
+      final offline =
+          _FakeRecognizer('off', readyError: const RecognitionException(RecognitionErrorType.notAvailable));
+      final auto = AutoSpeechRecognizer(system: system, offline: offline, offlineInstalled: () async => true);
+      expect(await auto.recognize(localeId: 'en-US', onDevice: false), 'hello');
+    });
+
+    test('系统识别返回中文（不支持英语）两次 → 改用离线识别', () async {
+      final system = _FakeRecognizer('sys', text: '爱是有了');
+      final offline = _FakeRecognizer('off', text: 'ok');
+      bool? detected;
+      final auto = AutoSpeechRecognizer(system: system, offline: offline, onDetected: (v) => detected = v);
+      await auto.recognize(localeId: 'en-US', onDevice: false);
+      await auto.recognize(localeId: 'en-US', onDevice: false);
+      expect(detected, isFalse);
+      expect(await auto.recognize(localeId: 'en-US', onDevice: false), 'ok');
+    });
+
+    test('记住的检测结果：上次判定系统不可用，启动后直接离线；模型没下载则提示下载', () async {
+      final system = _FakeRecognizer('sys');
+      final auto = AutoSpeechRecognizer(
+          system: system,
+          offline: _FakeRecognizer('off', readyError: const RecognitionException(RecognitionErrorType.modelMissing)),
+          systemAvailable: false);
+      await expectLater(auto.recognize(localeId: 'en-US', onDevice: false),
+          throwsA(isA<RecognitionException>().having((e) => e.type, 'type', RecognitionErrorType.modelMissing)));
+      expect(system.calls, 0);
+    });
+
     test('系统识别语言列表', () {
       expect(hasEnglishLocale(['zh_CN', 'en_US']), isTrue);
       expect(hasEnglishLocale(['zh-CN', 'yue-HK']), isFalse);

@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'speech_recognizer.dart';
 
 enum AsrEngine {
-  auto('自动', '有谷歌语音服务时用系统识别，否则用离线识别'),
+  auto('自动', '已下载离线模型时用离线识别（更准）；否则先用系统识别，听不懂英语时自动改用离线'),
   google('谷歌 / 系统识别', '识别准确，需要谷歌语音服务（多数国产手机没有）'),
   offline('离线识别', 'TinyASR / sherpa-onnx，本机运行，无需网络和谷歌服务');
 
@@ -17,18 +17,31 @@ enum AsrEngine {
   static AsrEngine parse(Object? v) => AsrEngine.values.firstWhere((e) => e.name == v, orElse: () => AsrEngine.auto);
 }
 
-/// 「自动」模式：先试系统识别；设备没有可用的谷歌识别服务时切换到离线识别并记住结果。
-/// 系统识别在断网且没有离线语言包时，若离线模型已下载，也改用离线识别。
+/// 「自动」模式：
+/// - 离线模型已下载：直接用离线识别（v1.8.0 起离线识别比多数国产手机自带的系统识别准得多）；
+///   离线识别本身用不了（原生库加载失败等）时才回到系统识别；
+/// - 没下载离线模型：先试系统识别；没有识别服务、连续两次没听清、或识别出的全是中文（系统识别不支持英语），
+///   就改用离线识别并**持久记住**（[onDetected]），下次启动不再重试系统识别；此时若模型未下载，提示去下载。
 class AutoSpeechRecognizer implements SpeechRecognizer {
-  AutoSpeechRecognizer({required this.system, required this.offline, this.onDetected});
+  AutoSpeechRecognizer({
+    required this.system,
+    required this.offline,
+    this.onDetected,
+    this.offlineInstalled,
+    bool? systemAvailable,
+  }) : _systemAvailable = systemAvailable;
 
   final SpeechRecognizer system;
   final SpeechRecognizer offline;
 
-  /// 检测结果回调（true = 系统识别可用），用于设置页展示。
+  /// 检测结果回调（true = 系统识别可用），用于设置页展示并持久保存。
   final void Function(bool systemAvailable)? onDetected;
 
+  /// 离线模型是否已下载。
+  final Future<bool> Function()? offlineInstalled;
+
   bool? _systemAvailable;
+  bool _offlineBroken = false;
   SpeechRecognizer? _active;
 
   /// 系统识别连续「没听清」的次数：连续 2 次就认为系统识别不支持英语，改用离线识别。
@@ -43,9 +56,17 @@ class AutoSpeechRecognizer implements SpeechRecognizer {
 
   @override
   Future<void> ensureReady() async {
-    if (_systemAvailable == false) {
-      _active = offline;
-      return offline.ensureReady();
+    if (!_offlineBroken && (_systemAvailable == false || (await offlineInstalled?.call() ?? false))) {
+      try {
+        await offline.ensureReady();
+        _active = offline;
+        return;
+      } on RecognitionException catch (e) {
+        // 模型没下载且系统识别已知不可用：提示下载；离线引擎坏了：回到系统识别
+        if (_systemAvailable == false && e.type == RecognitionErrorType.modelMissing) rethrow;
+        if (e.type == RecognitionErrorType.notAvailable) _offlineBroken = true;
+        if (_systemAvailable == false && !_offlineBroken) rethrow;
+      }
     }
     try {
       await system.ensureReady();
@@ -83,7 +104,7 @@ class AutoSpeechRecognizer implements SpeechRecognizer {
     try {
       final text = await run(_active!);
       if (identical(_active, system)) {
-        if (text.trim().isEmpty) {
+        if (!looksEnglish(text)) {
           _noteSystemNoMatch();
         } else {
           _systemNoMatch = 0;
@@ -113,6 +134,9 @@ class AutoSpeechRecognizer implements SpeechRecognizer {
       return run(offline);
     }
   }
+
+  /// 识别结果里是否有英文字母（系统识别不支持英语时常返回中文或空）。
+  static bool looksEnglish(String text) => RegExp('[A-Za-z]').hasMatch(text);
 
   /// 系统识别「没听清」计数；达到阈值且离线模型可用时，之后改用离线识别（记住）。
   void _noteSystemNoMatch() {

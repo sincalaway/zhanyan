@@ -80,12 +80,13 @@ class TinyAsrTranscript {
   }
 }
 
-class TinyAsrSpeechRecognizer implements SpeechRecognizer {
+class TinyAsrSpeechRecognizer implements SpeechRecognizer, PreloadableRecognizer {
   TinyAsrSpeechRecognizer(this.models);
 
   final AsrModelManager models;
 
   _Worker? _worker;
+  Future<_Worker>? _loading;
   MicStream? _mic;
   StreamSubscription<Float32List>? _sub;
   Completer<String>? _completer;
@@ -105,15 +106,39 @@ class TinyAsrSpeechRecognizer implements SpeechRecognizer {
   Future<void> ensureReady() async {
     await requestMicPermission();
     if (!await models.checkInstalled()) throw const RecognitionException(RecognitionErrorType.modelMissing);
-    if (_worker != null) return;
     try {
-      _worker = await _Worker.spawn(
-        asr: await models.pathOf(models.spec.files[0]),
-        vad: await models.pathOf(models.spec.files[1]),
-      );
+      await _load();
     } catch (e) {
       debugPrint('tinyasr init failed: $e');
       throw RecognitionException(RecognitionErrorType.notAvailable, '$e');
+    }
+  }
+
+  /// 加载模型（只加载一次；预加载和点麦克风同时发生时共用同一次加载）。
+  Future<_Worker> _load() async {
+    final w = _worker;
+    if (w != null) return w;
+    final loading = _loading ??= _spawn();
+    try {
+      return _worker = await loading;
+    } catch (_) {
+      _loading = null;
+      rethrow;
+    }
+  }
+
+  Future<_Worker> _spawn() async => _Worker.spawn(
+        asr: await models.pathOf(models.spec.files[0]),
+        vad: await models.pathOf(models.spec.files[1]),
+        threads: asrThreads,
+      );
+
+  @override
+  Future<void> preload() async {
+    try {
+      if (await models.checkInstalled()) await _load();
+    } catch (e) {
+      debugPrint('tinyasr preload failed: $e');
     }
   }
 
@@ -244,9 +269,9 @@ class _Worker {
   final Stream<dynamic> _replies;
   var _seq = 0;
 
-  static Future<_Worker> spawn({required String asr, required String vad}) async {
+  static Future<_Worker> spawn({required String asr, required String vad, required int threads}) async {
     final rp = ReceivePort();
-    await Isolate.spawn(_main, [rp.sendPort, asr, vad]);
+    await Isolate.spawn(_main, [rp.sendPort, asr, vad, threads]);
     final replies = rp.asBroadcastStream();
     final first = await replies.first.timeout(const Duration(seconds: 30));
     if (first is String) throw Exception(first); // 加载失败的原因
@@ -293,7 +318,7 @@ class _Worker {
       out.send('模型加载失败：${err.toDartString()}');
       return;
     }
-    setThreads(models, 2);
+    setThreads(models, args[3] as int);
     var session = nullptr.cast<Void>();
     var buf = calloc<Float>(16000);
     var bufLen = 16000;

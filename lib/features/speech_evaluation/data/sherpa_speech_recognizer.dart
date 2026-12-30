@@ -12,7 +12,7 @@ import 'mic_permission.dart';
 import 'mic_stream.dart';
 import 'speech_recognizer.dart';
 
-class SherpaSpeechRecognizer implements SpeechRecognizer {
+class SherpaSpeechRecognizer implements SpeechRecognizer, PreloadableRecognizer {
   SherpaSpeechRecognizer(this.models);
 
   final AsrModelManager models;
@@ -26,6 +26,7 @@ class SherpaSpeechRecognizer implements SpeechRecognizer {
   Timer? _timer;
   String _text = '';
   SegmentTracker? _tracker;
+  Future<void>? _creating;
 
   @override
   String get name => '离线识别（sherpa-onnx）';
@@ -36,30 +37,46 @@ class SherpaSpeechRecognizer implements SpeechRecognizer {
     if (!await models.checkInstalled()) throw const RecognitionException(RecognitionErrorType.modelMissing);
     if (_recognizer != null) return;
     try {
-      if (!_bindingsReady) {
-        sherpa.initBindings();
-        _bindingsReady = true;
-      }
-      final spec = models.spec;
-      _recognizer = sherpa.OnlineRecognizer(sherpa.OnlineRecognizerConfig(
-        model: sherpa.OnlineModelConfig(
-          transducer: sherpa.OnlineTransducerModelConfig(
-            encoder: await models.pathOf(spec.encoder),
-            decoder: await models.pathOf(spec.decoder),
-            joiner: await models.pathOf(spec.joiner),
-          ),
-          tokens: await models.pathOf(spec.tokens),
-          modelType: spec.modelType,
-          numThreads: 2,
-          debug: false,
-        ),
-        rule1MinTrailingSilence: 2.4,
-        // 说过话后停顿 1.2 秒算一段；一段结束并不立即收尾（见 recognize），句中停顿不会被截断
-        rule2MinTrailingSilence: 1.2,
-      ));
+      await (_creating ??= _createRecognizer());
     } catch (e) {
+      _creating = null;
       debugPrint('sherpa init failed: $e');
       throw RecognitionException(RecognitionErrorType.notAvailable, '$e');
+    }
+  }
+
+  Future<void> _createRecognizer() async {
+    if (!_bindingsReady) {
+      sherpa.initBindings();
+      _bindingsReady = true;
+    }
+    final spec = models.spec;
+    _recognizer = sherpa.OnlineRecognizer(sherpa.OnlineRecognizerConfig(
+      model: sherpa.OnlineModelConfig(
+        transducer: sherpa.OnlineTransducerModelConfig(
+          encoder: await models.pathOf(spec.encoder),
+          decoder: await models.pathOf(spec.decoder),
+          joiner: await models.pathOf(spec.joiner),
+        ),
+        tokens: await models.pathOf(spec.tokens),
+        modelType: spec.modelType,
+        numThreads: asrThreads,
+        debug: false,
+      ),
+      rule1MinTrailingSilence: 2.4,
+      // 说过话后停顿 1.2 秒算一段；一段结束并不立即收尾（见 recognize），句中停顿不会被截断
+      rule2MinTrailingSilence: 1.2,
+    ));
+  }
+
+  /// 预加载（sherpa 在主线程建识别器，只在模型已下载时做）。
+  @override
+  Future<void> preload() async {
+    try {
+      if (_recognizer == null && await models.checkInstalled()) await (_creating ??= _createRecognizer());
+    } catch (e) {
+      _creating = null;
+      debugPrint('sherpa preload failed: $e');
     }
   }
 

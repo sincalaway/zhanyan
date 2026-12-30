@@ -7,6 +7,8 @@
 /// - 权限被拒 / 设备不支持 / 没听清：给出对应的说明与操作按钮。
 library;
 
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -47,6 +49,10 @@ class _ShadowPanelState extends ConsumerState<ShadowPanel> {
   void initState() {
     super.initState();
     _session.addListener(_onSession);
+    // 页面画出来后再加载模型，不拖慢进页动画
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(_session.preload());
+    });
   }
 
   void _onSession() {

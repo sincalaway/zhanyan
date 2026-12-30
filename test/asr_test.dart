@@ -54,6 +54,13 @@ class _FakeRecognizer implements SpeechRecognizer {
   Future<void> cancel() async {}
 }
 
+class _PreloadFake extends _FakeRecognizer implements PreloadableRecognizer {
+  _PreloadFake(super.name);
+  int preloads = 0;
+  @override
+  Future<void> preload() async => preloads++;
+}
+
 void main() {
   late Directory tmp;
   setUp(() => tmp = Directory.systemTemp.createTempSync('asr'));
@@ -281,6 +288,26 @@ void main() {
       expect(AsrEngine.parse('offline'), AsrEngine.offline);
       expect(AsrEngine.parse(null), AsrEngine.auto);
       expect(AsrEngine.parse('x'), AsrEngine.auto);
+    });
+  });
+
+  group('预加载', () {
+    test('模型已下载：进跟读页即预加载离线模型', () async {
+      final off = _PreloadFake('offline');
+      final auto = AutoSpeechRecognizer(system: _FakeRecognizer('system'), offline: off, offlineInstalled: () async => true);
+      await auto.preload();
+      expect(off.preloads, 1);
+    });
+
+    test('模型未下载且系统识别未知：不预加载', () async {
+      final off = _PreloadFake('offline');
+      final auto = AutoSpeechRecognizer(system: _FakeRecognizer('system'), offline: off, offlineInstalled: () async => false);
+      await auto.preload();
+      expect(off.preloads, 0);
+    });
+
+    test('线程数 1~4', () {
+      expect(asrThreads, inInclusiveRange(1, 4));
     });
   });
 }

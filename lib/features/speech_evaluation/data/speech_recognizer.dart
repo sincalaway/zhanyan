@@ -9,6 +9,7 @@
 library;
 
 import 'dart:async';
+import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -78,6 +79,23 @@ abstract class SpeechRecognizer {
 
   Future<void> stop();
   Future<void> cancel();
+}
+
+/// 能提前加载模型的识别器（进跟读页就在后台加载，第一次点麦克风不用等）。
+/// 预加载不申请权限、不报错：失败了等真正点麦克风时由 [SpeechRecognizer.ensureReady] 再报。
+abstract interface class PreloadableRecognizer {
+  Future<void> preload();
+}
+
+/// 本地识别 / 合成用的线程数：本机核数，最多 4。
+/// 手机多是 4 大核 + 4 小核，开到 8 线程会让大核等小核，反而更慢更耗电。
+int get asrThreads {
+  if (kIsWeb) return 2;
+  try {
+    return Platform.numberOfProcessors.clamp(1, 4);
+  } catch (_) {
+    return 2;
+  }
 }
 
 /// 系统识别初始化的最长等待。

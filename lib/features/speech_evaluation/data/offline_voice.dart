@@ -19,6 +19,7 @@ import 'package:sherpa_onnx/sherpa_onnx.dart' as sherpa;
 
 import '../../../core/services/audio_service.dart';
 import 'asr_model_manager.dart';
+import 'speech_recognizer.dart' show asrThreads;
 
 /// Piper en_US-amy-low（csukuangfj/vits-piper-en_US-amy-low）。
 const kOfflineVoiceModel = AsrModelSpec(
@@ -224,7 +225,7 @@ class _Worker {
       tts = sherpa.OfflineTts(sherpa.OfflineTtsConfig(
         model: sherpa.OfflineTtsModelConfig(
           vits: sherpa.OfflineTtsVitsModelConfig(model: model, tokens: tokens, lexicon: lexicon),
-          numThreads: 2,
+          numThreads: asrThreads,
         ),
       ));
     } catch (e) {

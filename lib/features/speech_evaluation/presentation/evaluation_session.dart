@@ -61,6 +61,12 @@ class EvaluationSession extends ChangeNotifier {
 
   bool get busy => phase == SessionPhase.preparing || phase == SessionPhase.listening || phase == SessionPhase.evaluating;
 
+  /// 进跟读页时在后台预加载离线模型（不申请权限，失败不提示）。
+  Future<void> preload() async {
+    final r = recognizer;
+    if (r is PreloadableRecognizer) await (r as PreloadableRecognizer).preload();
+  }
+
   Future<void> start(String reference, Accent accent) async {
     if (busy) return;
     final token = ++_token;

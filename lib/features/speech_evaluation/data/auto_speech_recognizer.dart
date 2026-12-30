@@ -22,7 +22,7 @@ enum AsrEngine {
 ///   离线识别本身用不了（原生库加载失败等）时才回到系统识别；
 /// - 没下载离线模型：先试系统识别；没有识别服务、连续两次没听清、或识别出的全是中文（系统识别不支持英语），
 ///   就改用离线识别并**持久记住**（[onDetected]），下次启动不再重试系统识别；此时若模型未下载，提示去下载。
-class AutoSpeechRecognizer implements SpeechRecognizer {
+class AutoSpeechRecognizer implements SpeechRecognizer, PreloadableRecognizer {
   AutoSpeechRecognizer({
     required this.system,
     required this.offline,
@@ -53,6 +53,16 @@ class AutoSpeechRecognizer implements SpeechRecognizer {
 
   @override
   String get name => _active?.name ?? '自动';
+
+  /// 会用离线识别时（模型已下载，或已知系统识别不可用）提前加载离线模型。
+  @override
+  Future<void> preload() async {
+    final o = offline;
+    if (_offlineBroken || o is! PreloadableRecognizer) return;
+    if (_systemAvailable == false || (await offlineInstalled?.call() ?? false)) {
+      await (o as PreloadableRecognizer).preload();
+    }
+  }
 
   @override
   Future<void> ensureReady() async {

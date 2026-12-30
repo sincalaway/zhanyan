@@ -314,8 +314,8 @@ class _ErrorView extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(detail, style: theme.textTheme.bodySmall),
                 if (this.detail != null && this.detail!.isNotEmpty)
-                  Text('错误码：${this.detail}',
-                      maxLines: 2,
+                  Text('详情：${this.detail}',
+                      maxLines: 3,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.outline)),
                 if (type == RecognitionErrorType.noMatch && !kIsWeb)

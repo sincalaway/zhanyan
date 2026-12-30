@@ -15,11 +15,11 @@ import 'dart:isolate';
 
 import 'package:ffi/ffi.dart';
 import 'package:flutter/foundation.dart';
-import 'package:record/record.dart';
 
 import 'asr_model_manager.dart';
 import 'mic_permission.dart';
-import 'sherpa_speech_recognizer.dart' show pcm16ToFloat32, rmsLevel, normalizeTranscript;
+import 'mic_stream.dart';
+import 'sherpa_speech_recognizer.dart' show rmsLevel, normalizeTranscript;
 import 'speech_recognizer.dart';
 
 const _libName = 'libtinyasr.so';
@@ -86,8 +86,8 @@ class TinyAsrSpeechRecognizer implements SpeechRecognizer {
   final AsrModelManager models;
 
   _Worker? _worker;
-  AudioRecorder? _recorder;
-  StreamSubscription<Uint8List>? _sub;
+  MicStream? _mic;
+  StreamSubscription<Float32List>? _sub;
   Completer<String>? _completer;
   Timer? _timer, _quietTimer;
   TinyAsrTranscript _t = TinyAsrTranscript();
@@ -136,18 +136,12 @@ class TinyAsrSpeechRecognizer implements SpeechRecognizer {
     _lastChange = DateTime.now();
     try {
       await worker.request(['start', hints.join(' ')]);
-      final recorder = _recorder = AudioRecorder();
-      final audio = await recorder.startStream(const RecordConfig(
-        encoder: AudioEncoder.pcm16bits,
-        sampleRate: 16000,
-        numChannels: 1,
-        autoGain: true,
-        androidConfig: AndroidRecordConfig(audioSource: AndroidAudioSource.voiceRecognition),
-      ));
+      final mic = _mic = MicStream();
+      await mic.start();
+      final audio = mic.stream;
       // 推送按顺序排队，避免并发调用同一个会话
       var chain = Future<void>.value();
-      _sub = audio.listen((bytes) {
-        final samples = pcm16ToFloat32(bytes);
+      _sub = audio.listen((samples) {
         onLevel?.call(rmsLevel(samples));
         chain = chain.then((_) async {
           if (!identical(_completer, completer) || _stopping) return;
@@ -189,8 +183,11 @@ class TinyAsrSpeechRecognizer implements SpeechRecognizer {
     final c = _completer;
     if (c == null || c.isCompleted) return;
     final text = normalizeTranscript(_t.text);
+    final stats = _mic?.stats;
     if (text.isEmpty) {
-      c.completeError(const RecognitionException(RecognitionErrorType.noMatch));
+      c.completeError(stats != null && stats.silent
+          ? RecognitionException(RecognitionErrorType.microphone, stats.describe('TinyASR'))
+          : RecognitionException(RecognitionErrorType.noMatch, stats?.describe('TinyASR')));
     } else {
       c.complete(text);
     }
@@ -210,14 +207,7 @@ class TinyAsrSpeechRecognizer implements SpeechRecognizer {
     _quietTimer = null;
     await _sub?.cancel();
     _sub = null;
-    final r = _recorder;
-    _recorder = null;
-    if (r != null) {
-      try {
-        await r.stop();
-      } catch (_) {}
-      await r.dispose();
-    }
+    await _mic?.close();
   }
 
   @override

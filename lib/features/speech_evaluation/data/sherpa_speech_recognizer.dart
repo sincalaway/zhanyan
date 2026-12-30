@@ -5,11 +5,11 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:record/record.dart';
 import 'package:sherpa_onnx/sherpa_onnx.dart' as sherpa;
 
 import 'asr_model_manager.dart';
 import 'mic_permission.dart';
+import 'mic_stream.dart';
 import 'speech_recognizer.dart';
 
 class SherpaSpeechRecognizer implements SpeechRecognizer {
@@ -20,8 +20,8 @@ class SherpaSpeechRecognizer implements SpeechRecognizer {
   static bool _bindingsReady = false;
   sherpa.OnlineRecognizer? _recognizer;
   sherpa.OnlineStream? _stream;
-  AudioRecorder? _recorder;
-  StreamSubscription<Uint8List>? _sub;
+  MicStream? _mic;
+  StreamSubscription<Float32List>? _sub;
   Completer<String>? _completer;
   Timer? _timer;
   String _text = '';
@@ -76,20 +76,13 @@ class SherpaSpeechRecognizer implements SpeechRecognizer {
     await _teardown();
     final recognizer = _recognizer!;
     final stream = _stream = recognizer.createStream();
-    final recorder = _recorder = AudioRecorder();
+    final mic = _mic = MicStream();
     final completer = _completer = Completer<String>();
     final tracker = _tracker = SegmentTracker(referenceWords: hints.length);
     _text = '';
     try {
-      final audio = await recorder.startStream(const RecordConfig(
-        encoder: AudioEncoder.pcm16bits,
-        sampleRate: 16000,
-        numChannels: 1,
-        autoGain: true, // 手机离得远 / 说得小声时自动拉高音量
-        androidConfig: AndroidRecordConfig(audioSource: AndroidAudioSource.voiceRecognition),
-      ));
-      _sub = audio.listen((bytes) {
-        final samples = pcm16ToFloat32(bytes);
+      await mic.start();
+      _sub = mic.stream.listen((samples) {
         onLevel?.call(rmsLevel(samples));
         stream.acceptWaveform(samples: samples, sampleRate: 16000);
         while (recognizer.isReady(stream)) {
@@ -126,8 +119,11 @@ class SherpaSpeechRecognizer implements SpeechRecognizer {
     final c = _completer;
     if (c == null || c.isCompleted) return;
     final text = normalizeTranscript(_text);
+    final stats = _mic?.stats;
     if (text.isEmpty) {
-      c.completeError(const RecognitionException(RecognitionErrorType.noMatch));
+      c.completeError(stats != null && stats.silent
+          ? RecognitionException(RecognitionErrorType.microphone, stats.describe('Kroko'))
+          : RecognitionException(RecognitionErrorType.noMatch, stats?.describe('Kroko')));
     } else {
       c.complete(text);
     }
@@ -145,14 +141,7 @@ class SherpaSpeechRecognizer implements SpeechRecognizer {
     _timer = null;
     await _sub?.cancel();
     _sub = null;
-    final r = _recorder;
-    _recorder = null;
-    if (r != null) {
-      try {
-        await r.stop();
-      } catch (_) {}
-      await r.dispose();
-    }
+    await _mic?.close();
     _stream?.free();
     _stream = null;
   }

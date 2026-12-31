@@ -15,7 +15,7 @@ import 'data/offline_voice.dart';
 import 'data/asr_model_manager.dart';
 import 'data/auto_speech_recognizer.dart';
 import 'data/sherpa_speech_recognizer.dart';
-import 'data/tinyasr_speech_recognizer.dart';
+import 'data/tinyasr_speech_recognizer.dart' if (dart.library.js_interop) 'data/tinyasr_stub.dart';
 import 'data/speech_evaluation_service.dart';
 import 'data/speech_recognizer.dart';
 import 'data/speech_record_repository.dart';

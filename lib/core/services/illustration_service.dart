@@ -10,6 +10,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
@@ -22,11 +23,20 @@ const kCozyLingoAttribution = '单词插画、记忆法与扩展词库来自 Coz
     '（BSD-3-Clause，Copyright (c) 2022-2026 KyleBing）。斩言重排了释义格式、替换了部分音标并重新分组词书；'
     '插画由 AI 生成，仅作词义示意。';
 
+const kTinyAsrAttribution = 'tinyasr — Copyright tinyasr authors (Telegram Messenger / dkaraush). Licensed under the Apache License 2.0.\n'
+    'Source: https://github.com/dkaraush/tinyasr (commit c2e03f26442ab2e4b9e14c3919a85eede2f86d84, built as libtinyasr.so; '
+    'Zhanyan only adds a cdylib target to Cargo.toml).\n'
+    'Model: https://huggingface.co/TelegramMessenger/TinyASR (revision 0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239, en-ru-uk v10), '
+    'trained primarily on YODAS v3 (ESPnet, CC BY 3.0). Upstream ships no NOTICE file.';
+
 /// 在 Flutter「开源许可」页登记第三方内容许可（BSD-3-Clause 要求随发行版附带许可全文）。
 void registerContentLicenses() {
   LicenseRegistry.addLicense(() async* {
     yield const LicenseEntryWithLineBreaks(['CozyLingo Open (dataset & illustrations)'], kCozyLingoAttribution);
     yield const LicenseEntryWithLineBreaks(['kylebing/english-vocabulary'], _kKylebingLicense);
+    // 离线语音识别 TinyASR（Apache-2.0，原生库随 APK 分发）及其使用的 Silero VAD（MIT）
+    yield LicenseEntryWithLineBreaks(['tinyasr'], '$kTinyAsrAttribution\n\n${await rootBundle.loadString('assets/licenses/tinyasr-LICENSE')}');
+    yield LicenseEntryWithLineBreaks(['Silero VAD'], await rootBundle.loadString('assets/licenses/silero-vad-LICENSE'));
   });
 }
 

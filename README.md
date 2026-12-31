@@ -303,7 +303,7 @@ test/                             # 单元测试 + 端到端冒烟测试 + 截�
 
 ## 致谢与第三方内容
 
-- 离线语音识别（v1.8.0 起默认）：**TinyASR — Telegram / dkaraush，Apache-2.0**（https://github.com/dkaraush/tinyasr ，模型 https://huggingface.co/TelegramMessenger/TinyASR ）；模型主要用 YODAS v3（CC BY 3.0）训练，语音活动检测为 Silero VAD（MIT）。原生库由 CI 从源码编译（tool/build_tinyasr_android.sh），模型首次使用时下载。
+- 离线语音识别（v1.8.0 起默认）：**TinyASR — tinyasr authors（Telegram Messenger / dkaraush），Apache-2.0**。源码 https://github.com/dkaraush/tinyasr 锁定 commit `c2e03f2`（C API 10），模型 https://huggingface.co/TelegramMessenger/TinyASR 锁定 revision `0b8ad96`（en-ru-uk v10）；两者在该版本的 LICENSE 均为 Apache-2.0（上游 2026-12-29 由 GPL-3.0 改为 Apache-2.0），上游无 NOTICE 文件。模型主要用 YODAS v3（CC BY 3.0）训练，语音活动检测为 Silero VAD（MIT，Copyright (c) 2020-present Silero Team）。原生库由 CI 从源码编译（tool/build_tinyasr_android.sh，仅增加 cdylib），模型首次使用时下载。许可全文与核实链接见 `THIRD_PARTY_LICENSES/tinyasr-LICENSE`、`THIRD_PARTY_LICENSES/tinyasr-NOTICE.md`、`THIRD_PARTY_LICENSES/silero-vad-LICENSE`，App 内「开源许可」页同步列出。
 - 词库扩展与单词插画：**CozyLingo Open contributors — CC BY 4.0**（https://github.com/litchixx-ob/cozylingo-open ，许可 https://creativecommons.org/licenses/by/4.0/ ）。斩言对其做了修改：重排释义格式、用斩言词典替换部分音标、按 libs / tags 重新分组词书；插画未修改，由 AI 生成，仅作词义示意。
 - 其中词头、音标、释义、例句源自 [kylebing/english-vocabulary](https://github.com/kylebing/english-vocabulary)：BSD-3-Clause，Copyright (c) 2022-2026 KyleBing，许可全文见 `THIRD_PARTY_LICENSES/`。
 - 小学词书来自 kylebing/english-vocabulary 人教小学三~六年级（BSD-3-Clause）；新概念 1~4 词书只参考 qwerty-learner 词表的词头与顺序，释义/音标来自 CozyLingo Open 与 ECDICT，由 `python3 tool/build_extra_books.py <src>` 生成到 `assets/data/extra/`。

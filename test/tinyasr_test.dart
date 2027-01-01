@@ -1,9 +1,11 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:zhanyan/features/speech_evaluation/data/asr_model_manager.dart';
+import 'package:zhanyan/features/speech_evaluation/data/mic_stream.dart';
 import 'package:zhanyan/features/speech_evaluation/data/tinyasr_speech_recognizer.dart';
 
 void main() {
@@ -37,6 +39,20 @@ void main() {
     expect(t.text, 'I usually take the bus. to...');
     expect(t.apply('[]'), isFalse);
     expect(t.apply(null), isFalse);
+  });
+
+  test('MicStats 快照冻结：停止后麦克风继续累积不影响快照', () {
+    final stats = MicStats()..source = '语音识别';
+    stats.add(Float32List(16000)..fillRange(0, 16000, 0.5)); // 1 秒，-6 dB
+    final snap = stats.snapshot();
+    expect(snap.seconds, 1.0);
+    expect(snap.peak, closeTo(-6.02, 0.1));
+    expect(snap.describe('TinyASR'), contains('1.0 秒'));
+    // 停止后麦克风还在录：原统计继续涨，快照保持冻结
+    stats.add(Float32List(16000)..fillRange(0, 16000, 0.9));
+    expect(stats.seconds, 2.0);
+    expect(snap.seconds, 1.0);
+    expect(snap.peak, closeTo(-6.02, 0.1));
   });
 
   test('gzip 模型：下载 .gz、按固定版本取、解压并校验大小', () async {

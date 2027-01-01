@@ -96,6 +96,13 @@ class TinyAsrSpeechRecognizer implements SpeechRecognizer, PreloadableRecognizer
   int _referenceWords = 0;
   bool _stopping = false;
 
+  /// 推送队列：音频按顺序推给后台 isolate。必须存为字段，[stop] 要等它排空后
+  /// 再结束会话，否则已排队未推的音频会被丢掉（见 [stop]）。
+  Future<void> _pushChain = Future<void>.value();
+
+  /// 停止时冻结的音量统计（识别器结束时用，避免 finish 期间继续累积虚报）。
+  MicStats? _stopStats;
+
   /// 句子说完后，再安静这么久就收尾（没读够参考句时给学习者接着读的机会）。
   static const quietAfterSentence = Duration(milliseconds: 1800);
 
@@ -159,28 +166,38 @@ class TinyAsrSpeechRecognizer implements SpeechRecognizer, PreloadableRecognizer
     _referenceWords = hints.length;
     _stopping = false;
     _lastChange = DateTime.now();
+    _pushChain = Future<void>.value();
+    _stopStats = null;
     try {
       await worker.request(['start', hints.join(' ')]);
       final mic = _mic = MicStream();
       await mic.start();
       final audio = mic.stream;
       // 推送按顺序排队，避免并发调用同一个会话
-      var chain = Future<void>.value();
       _sub = audio.listen((samples) {
         onLevel?.call(rmsLevel(samples));
-        chain = chain.then((_) async {
-          if (!identical(_completer, completer) || _stopping) return;
-          final json = await worker.request(['push', TransferableTypedData.fromList([samples])]);
-          if (!identical(_completer, completer) || _stopping) return;
-          if (t.apply(json as String?)) {
-            _lastChange = DateTime.now();
-            onPartial?.call(normalizeTranscript(t.text));
-          }
-          // 一句说完且读够参考句（或没有参考句）：直接收尾
-          if (t.sentenceEnded &&
-              t.text.isNotEmpty &&
-              (_referenceWords <= 0 || t.committedWords >= (_referenceWords * 0.7).ceil())) {
-            unawaited(stop());
+        _pushChain = _pushChain.then((_) async {
+          // 本轮已被新一轮取代时不再推送；停止时也要把已排队的音频推完（见 stop），
+          // 所以这里不能用 _stopping 跳过。
+          if (!identical(_completer, completer)) return;
+          try {
+            final json = await worker.request(['push', TransferableTypedData.fromList([samples])]);
+            if (!identical(_completer, completer)) return;
+            if (t.apply(json as String?)) {
+              _lastChange = DateTime.now();
+              onPartial?.call(normalizeTranscript(t.text));
+            }
+            // 一句说完且读够参考句（或没有参考句）：直接收尾
+            if (!_stopping &&
+                t.sentenceEnded &&
+                t.text.isNotEmpty &&
+                (_referenceWords <= 0 || t.committedWords >= (_referenceWords * 0.7).ceil())) {
+              unawaited(stop());
+            }
+          } catch (e) {
+            // 单次推送失败不能让整条队列停摆：记下来，继续推后面的音频，
+            // 否则麦克风还在录、识别器却再也收不到音频，只会报「没有听清」。
+            debugPrint('tinyasr push failed: $e');
           }
         });
       }, onError: (Object e) => _fail(RecognitionException(RecognitionErrorType.unknown, '$e')));
@@ -208,7 +225,7 @@ class TinyAsrSpeechRecognizer implements SpeechRecognizer, PreloadableRecognizer
     final c = _completer;
     if (c == null || c.isCompleted) return;
     final text = normalizeTranscript(_t.text);
-    final stats = _mic?.stats;
+    final stats = _stopStats ?? _mic?.stats;
     if (text.isEmpty) {
       c.completeError(stats != null && stats.silent
           ? RecognitionException(RecognitionErrorType.microphone, stats.describe('TinyASR'))
@@ -241,6 +258,17 @@ class TinyAsrSpeechRecognizer implements SpeechRecognizer, PreloadableRecognizer
     _stopping = true;
     await _sub?.cancel();
     _sub = null;
+    // 冻结音量统计：此后麦克风还在录，finish 期间继续累积会虚报时长。
+    _stopStats = _mic?.stats.snapshot();
+    // 先把已排队、还没推给识别器的音频推完，再结束会话。直接 finish 会丢掉尾部
+    // 音频：推送跟不上录音时，整句都可能还没进识别器就被判「没有听清」。
+    try {
+      await _pushChain.timeout(const Duration(seconds: 8));
+    } on TimeoutException {
+      debugPrint('tinyasr push drain timed out');
+    } catch (e) {
+      debugPrint('tinyasr push drain failed: $e');
+    }
     // 结束会话：吐出尚未定稿的最后一句（整句精校）
     try {
       final json = await _worker?.request(['finish']).timeout(const Duration(seconds: 8));
@@ -255,6 +283,7 @@ class TinyAsrSpeechRecognizer implements SpeechRecognizer, PreloadableRecognizer
   Future<void> cancel() async {
     final c = _completer;
     if (c != null && !c.isCompleted) c.complete('');
+    _completer = null; // 让排队中的推送不再处理本轮音频
     _stopping = true;
     unawaited(_worker?.request(['finish']).catchError((_) => null));
     await _teardown();

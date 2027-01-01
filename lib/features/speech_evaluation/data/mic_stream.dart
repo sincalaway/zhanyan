@@ -38,6 +38,12 @@ class MicStats {
   double get seconds => samples / 16000;
   bool get silent => samples == 0 || peak < kSilentDb;
 
+  /// 冻结一份统计（停止时取用）：此后麦克风还在录音，继续累积会虚报时长。
+  MicStats snapshot() => MicStats()
+    ..samples = samples
+    ..peak = peak
+    ..source = source;
+
   String describe(String engine) =>
       '$engine · 录到 ${seconds.toStringAsFixed(1)} 秒 · 最大音量 ${peak.round()} dB · $source音源';
 }

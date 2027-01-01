@@ -101,4 +101,38 @@ void main() {
     ];
     expect(out.map((v) => (v * 32768).round()).toList(), samples);
   });
+
+  group('双声道交错检测', () {
+    Float32List load() {
+      final b = File('test/fixtures/interleaved_stereo_pcm16.raw').readAsBytesSync();
+      return Pcm16Decoder().convert(b);
+    }
+
+    List<double> feed(ChannelFixer f, Float32List x, int chunk) {
+      final out = <double>[];
+      for (var i = 0; i < x.length; i += chunk) {
+        out.addAll(f.add(Float32List.sublistView(x, i, (i + chunk).clamp(0, x.length))));
+      }
+      return out;
+    }
+
+    test('华为录音（左右交错）拆成干净的一路', () {
+      final x = load();
+      final f = ChannelFixer();
+      final out = feed(f, x, 1023); // 奇数块大小，检验相位
+      expect(f.mode, 2);
+      final want = [for (var i = 1; i < x.length; i += 2) x[i]];
+      expect(out.length, greaterThan(want.length - 600));
+      expect(out.sublist(0, 500), want.sublist(0, 500));
+    });
+
+    test('真单声道不拆', () {
+      final x = load();
+      final mono = Float32List.fromList([for (var i = 1; i < x.length; i += 2) x[i]]);
+      final f = ChannelFixer();
+      final out = feed(f, mono, 800);
+      expect(f.mode, 0);
+      expect(out.length, mono.length);
+    });
+  });
 }

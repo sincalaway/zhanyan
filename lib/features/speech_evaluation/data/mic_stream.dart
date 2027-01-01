@@ -35,6 +35,9 @@ class MicStats {
   int clipped = 0;
   String source = '';
 
+  /// 设备实际给的是交错双声道（已拆成单声道）。
+  bool stereo = false;
+
   /// 识别器那边的附加信息（如推送失败次数），一起显示在「详情」里。
   String extra = '';
 
@@ -64,10 +67,11 @@ class MicStats {
     ..sumSq = sumSq
     ..clipped = clipped
     ..source = source
+    ..stereo = stereo
     ..extra = extra;
 
   String describe(String engine) => '$engine · 录到 ${seconds.toStringAsFixed(1)} 秒 · 最大 ${peak.round()} dB'
-      ' · 平均 ${rmsDb.round()} dB · 削波 ${(clipRatio * 100).toStringAsFixed(1)}% · $source音源$extra';
+      ' · 平均 ${rmsDb.round()} dB · 削波 ${(clipRatio * 100).toStringAsFixed(1)}% · $source音源${stereo ? '（双声道已拆分）' : ''}$extra';
 }
 
 /// PCM16 字节流转 float32：跨块保留落单的字节。
@@ -97,6 +101,98 @@ class Pcm16Decoder {
     var v = lo | (hi << 8);
     if (v >= 0x8000) v -= 0x10000;
     return v / 32768.0;
+  }
+}
+
+/// 识别「要单声道却给了双声道交错数据」的机型（华为 VYG-AL00 的语音识别音源实测如此：
+/// 左右声道样本交替出现，当单声道送给识别器就成了听不懂的噪音，识别结果为空）。
+///
+/// 判断依据：单声道语音相邻样本高度相关（lag1 > lag2）；交错双声道则隔一个样本才相关（lag2 ≫ lag1）。
+/// 开头的音频先缓存，按 0.25 秒一帧投票，确定后整体转换再放行；1.5 秒仍判断不了按单声道处理。
+/// 双声道时取相邻样本相关性更高（更干净）的那一路。
+class ChannelFixer {
+  ChannelFixer({int? mode}) : _mode = mode;
+
+  /// null = 尚未判断；0 = 单声道；1 / 2 = 交错双声道，取第 1 / 第 2 路。
+  int? get mode => _mode;
+  int? _mode;
+
+  static const _frame = 4000;
+  static const _maxPending = 24000;
+
+  final _pending = <double>[];
+  int _idx = 0; // 已接收的样本总数（用来确定双声道的奇偶相位）
+  int _pendingStart = 0;
+  int _stereoVotes = 0, _monoVotes = 0;
+  double _r1Even = 0, _r1Odd = 0;
+
+  /// 输入一块解码后的样本，返回可以放行的（已转换的）样本；还在判断时返回空。
+  Float32List add(Float32List s) {
+    final start = _idx;
+    _idx += s.length;
+    if (_mode != null) return _convert(s, start);
+    if (_pending.isEmpty) _pendingStart = start;
+    _pending.addAll(s);
+    while (_mode == null && _pending.length >= _analyzed + _frame) {
+      _vote(_analyzed, _analyzed + _frame);
+      _analyzed += _frame;
+      if (_stereoVotes - _monoVotes >= 2) {
+        _mode = _r1Odd > _r1Even ? 2 : 1;
+      } else if (_monoVotes - _stereoVotes >= 2) {
+        _mode = 0;
+      }
+    }
+    if (_mode == null && _pending.length >= _maxPending) _mode = 0;
+    if (_mode == null) return Float32List(0);
+    final out = _convert(Float32List.fromList(_pending), _pendingStart);
+    _pending.clear();
+    _analyzed = 0;
+    return out;
+  }
+
+  int _analyzed = 0;
+
+  void _vote(int a, int b) {
+    var e = 0.0, r1 = 0.0, r2 = 0.0;
+    var eEven = 0.0, r1e = 0.0, eOdd = 0.0, r1o = 0.0;
+    for (var i = a; i < b; i++) {
+      final v = _pending[i];
+      e += v * v;
+      if (i + 1 < b) r1 += v * _pending[i + 1];
+      if (i + 2 < b) {
+        r2 += v * _pending[i + 2];
+        final even = (_pendingStart + i).isEven;
+        if (even) {
+          eEven += v * v;
+          r1e += v * _pending[i + 2];
+        } else {
+          eOdd += v * v;
+          r1o += v * _pending[i + 2];
+        }
+      }
+    }
+    // 太安静的帧（底噪）不投票
+    if (e / (b - a) < 1e-6) return;
+    final c1 = r1 / e, c2 = r2 / e;
+    if (c2 - c1 > 0.15) {
+      _stereoVotes++;
+      if (eEven > 0) _r1Even += r1e / eEven;
+      if (eOdd > 0) _r1Odd += r1o / eOdd;
+    } else if (c1 - c2 > 0.15) {
+      _monoVotes++;
+    }
+  }
+
+  Float32List _convert(Float32List s, int start) {
+    if (_mode == 0) return s;
+    final phase = _mode == 1 ? 0 : 1; // 全局下标的奇偶
+    final first = ((start.isEven ? 0 : 1) == phase) ? 0 : 1;
+    final n = first >= s.length ? 0 : (s.length - first + 1) ~/ 2;
+    final out = Float32List(n);
+    for (var i = 0; i < n; i++) {
+      out[i] = s[first + i * 2];
+    }
+    return out;
   }
 }
 
@@ -165,6 +261,9 @@ class MicStream {
   /// 语音识别音源拿不到声音时改用普通麦克风（本次运行内记住）。
   static bool preferPlainMic = false;
 
+  /// 各音源判断出的声道模式（见 [ChannelFixer]），本次运行内记住，下次不用再缓存判断。
+  static final channelModes = <String, int>{};
+
   final stats = MicStats();
   final _out = StreamController<Float32List>();
   AudioRecorder? _rec;
@@ -193,9 +292,14 @@ class MicStream {
     var peak = -120.0;
     var switched = false;
     final decoder = Pcm16Decoder();
+    final key = stats.source;
+    final fixer = ChannelFixer(mode: channelModes[key]);
     _sub = audio.listen((bytes) {
       if (_closed) return;
-      final s = decoder.convert(bytes);
+      final wasUndecided = fixer.mode == null;
+      final s = fixer.add(decoder.convert(bytes));
+      if (wasUndecided && fixer.mode != null) channelModes[key] = fixer.mode!;
+      if (fixer.mode != null && fixer.mode != 0) stats.stereo = true;
       if (s.isEmpty) return;
       stats.add(s);
       LastTake.add(s);

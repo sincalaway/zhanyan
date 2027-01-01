@@ -102,6 +102,8 @@ class TinyAsrSpeechRecognizer implements SpeechRecognizer, PreloadableRecognizer
 
   /// 停止时冻结的音量统计（识别器结束时用，避免 finish 期间继续累积虚报）。
   MicStats? _stopStats;
+  int _pushErrors = 0;
+  String? _firstPushError;
 
   /// 句子说完后，再安静这么久就收尾（没读够参考句时给学习者接着读的机会）。
   static const quietAfterSentence = Duration(milliseconds: 1800);
@@ -168,6 +170,8 @@ class TinyAsrSpeechRecognizer implements SpeechRecognizer, PreloadableRecognizer
     _lastChange = DateTime.now();
     _pushChain = Future<void>.value();
     _stopStats = null;
+    _pushErrors = 0;
+    _firstPushError = null;
     try {
       await worker.request(['start', hints.join(' ')]);
       final mic = _mic = MicStream();
@@ -198,6 +202,8 @@ class TinyAsrSpeechRecognizer implements SpeechRecognizer, PreloadableRecognizer
             // 单次推送失败不能让整条队列停摆：记下来，继续推后面的音频，
             // 否则麦克风还在录、识别器却再也收不到音频，只会报「没有听清」。
             debugPrint('tinyasr push failed: $e');
+            _pushErrors++;
+            _firstPushError ??= '$e';
           }
         });
       }, onError: (Object e) => _fail(RecognitionException(RecognitionErrorType.unknown, '$e')));
@@ -226,6 +232,10 @@ class TinyAsrSpeechRecognizer implements SpeechRecognizer, PreloadableRecognizer
     if (c == null || c.isCompleted) return;
     final text = normalizeTranscript(_t.text);
     final stats = _stopStats ?? _mic?.stats;
+    if (stats != null && _pushErrors > 0) {
+      final err = _firstPushError!;
+      stats.extra = ' · 推送失败 $_pushErrors 次：${err.length > 60 ? err.substring(0, 60) : err}';
+    }
     if (text.isEmpty) {
       c.completeError(stats != null && stats.silent
           ? RecognitionException(RecognitionErrorType.microphone, stats.describe('TinyASR'))

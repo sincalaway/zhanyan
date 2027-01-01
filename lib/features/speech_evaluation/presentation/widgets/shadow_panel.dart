@@ -12,6 +12,8 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:just_audio/just_audio.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -20,6 +22,7 @@ import '../../../ai_assist/ai_assist_sheet.dart';
 import '../../../../core/models/accent.dart';
 import '../../../../core/providers.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../data/mic_stream.dart';
 import '../../data/speech_recognizer.dart';
 import '../../domain/speech_evaluation_models.dart';
 import '../../speech_providers.dart';
@@ -247,6 +250,48 @@ class _ReferenceText extends StatelessWidget {
   }
 }
 
+/// 回放 / 分享最近一次跟读录音（排查麦克风问题）。
+class _TakeActions extends StatefulWidget {
+  const _TakeActions();
+
+  @override
+  State<_TakeActions> createState() => _TakeActionsState();
+}
+
+class _TakeActionsState extends State<_TakeActions> {
+  AudioPlayer? _player;
+
+  @override
+  void dispose() {
+    _player?.dispose();
+    super.dispose();
+  }
+
+  Future<void> _play() async {
+    final path = await LastTake.save();
+    if (path == null) return;
+    final p = _player ??= AudioPlayer();
+    await p.stop();
+    await p.setFilePath(path);
+    await p.play();
+  }
+
+  Future<void> _share() async {
+    final path = await LastTake.save();
+    if (path == null) return;
+    await SharePlus.instance.share(ShareParams(files: [XFile(path, mimeType: 'audio/wav')], text: '斩言跟读录音'));
+  }
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+        spacing: 4,
+        children: [
+          TextButton.icon(onPressed: _play, icon: const Icon(Icons.play_arrow_rounded), label: const Text('听我的录音')),
+          TextButton.icon(onPressed: _share, icon: const Icon(Icons.ios_share_rounded), label: const Text('分享录音')),
+        ],
+      );
+}
+
 class _ErrorView extends StatelessWidget {
   const _ErrorView({required this.type, required this.onRetry, this.detail});
   final RecognitionErrorType type;
@@ -294,6 +339,14 @@ class _ErrorView extends StatelessWidget {
           kIsWeb ? '没有检测到麦克风，请确认电脑已接入麦克风且未被其他程序占用' : '麦克风可能被其他应用占用，请关闭录音/通话类应用后再试',
         ),
     };
+    // 离线识别（TinyASR / Kroko）没认出：不是「系统识别不支持英语」，引导先听自己的录音
+    final offlineEngine = this.detail != null && (this.detail!.startsWith('TinyASR') || this.detail!.startsWith('Kroko'));
+    if (type == RecognitionErrorType.noMatch && offlineEngine) {
+      detail = '离线识别没认出内容。先点「听我的录音」：没声音、全是杂音或破音，是麦克风录音的问题；声音正常的话，请点「分享录音」发给开发者';
+    }
+    final showTake = !kIsWeb &&
+        (type == RecognitionErrorType.noMatch || type == RecognitionErrorType.microphone) &&
+        !LastTake.isEmpty;
     final timedOut = this.detail == 'prepare_timeout';
     if (timedOut) {
       title = '麦克风准备超时';
@@ -321,10 +374,11 @@ class _ErrorView extends StatelessWidget {
                 Text(detail, style: theme.textTheme.bodySmall),
                 if (this.detail != null && this.detail!.isNotEmpty)
                   Text('详情：${this.detail}',
-                      maxLines: 3,
+                      maxLines: 5,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.outline)),
-                if (type == RecognitionErrorType.noMatch && !kIsWeb)
+                if (showTake) const _TakeActions(),
+                if (type == RecognitionErrorType.noMatch && !kIsWeb && !offlineEngine)
                   Align(
                     alignment: Alignment.centerLeft,
                     child: TextButton(onPressed: () => context.push('/asr-settings'), child: const Text('改用离线识别')),

@@ -84,4 +84,21 @@ void main() {
     expect(await m.checkInstalled(), isTrue);
     await tmp.delete(recursive: true);
   });
+
+  test('PCM16 奇数字节分块不错位', () {
+    final samples = [0, 1000, -1000, 32767, -32768, 12345];
+    final bytes = Uint8List(samples.length * 2);
+    final bd = ByteData.sublistView(bytes);
+    for (var i = 0; i < samples.length; i++) {
+      bd.setInt16(i * 2, samples[i], Endian.little);
+    }
+    final d = Pcm16Decoder();
+    final out = <double>[
+      ...d.convert(Uint8List.sublistView(bytes, 0, 3)),
+      ...d.convert(Uint8List.sublistView(bytes, 3, 4)),
+      ...d.convert(Uint8List.sublistView(bytes, 4, 9)),
+      ...d.convert(Uint8List.sublistView(bytes, 9)),
+    ];
+    expect(out.map((v) => (v * 32768).round()).toList(), samples);
+  });
 }

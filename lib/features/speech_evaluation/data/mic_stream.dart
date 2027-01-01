@@ -5,12 +5,13 @@
 library;
 
 import 'dart:async';
+import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 
-import 'sherpa_speech_recognizer.dart' show pcm16ToFloat32;
 
 /// 低于这个音量（dBFS）视为麦克风没有声音。
 const kSilentDb = -70.0;
@@ -24,28 +25,140 @@ double peakDb(Float32List s) {
   return m <= 0 ? -120 : 20 * math.log(m) / math.ln10;
 }
 
+/// 绝对值达到这个幅度算削波（声音太大被截顶）。
+const kClipLevel = 0.99;
+
 class MicStats {
   int samples = 0;
   double peak = -120;
+  double sumSq = 0;
+  int clipped = 0;
   String source = '';
+
+  /// 识别器那边的附加信息（如推送失败次数），一起显示在「详情」里。
+  String extra = '';
 
   void add(Float32List s) {
     samples += s.length;
     final p = peakDb(s);
     if (p > peak) peak = p;
+    for (final v in s) {
+      sumSq += v * v;
+      if (v.abs() >= kClipLevel) clipped++;
+    }
   }
 
   double get seconds => samples / 16000;
   bool get silent => samples == 0 || peak < kSilentDb;
 
+  /// 平均音量（dBFS，RMS）。正常说话约 -35 ~ -15。
+  double get rmsDb => samples == 0 ? -120 : 10 * math.log(sumSq / samples + 1e-12) / math.ln10;
+
+  /// 削波比例（0~1）。
+  double get clipRatio => samples == 0 ? 0 : clipped / samples;
+
   /// 冻结一份统计（停止时取用）：此后麦克风还在录音，继续累积会虚报时长。
   MicStats snapshot() => MicStats()
     ..samples = samples
     ..peak = peak
-    ..source = source;
+    ..sumSq = sumSq
+    ..clipped = clipped
+    ..source = source
+    ..extra = extra;
 
-  String describe(String engine) =>
-      '$engine · 录到 ${seconds.toStringAsFixed(1)} 秒 · 最大音量 ${peak.round()} dB · $source音源';
+  String describe(String engine) => '$engine · 录到 ${seconds.toStringAsFixed(1)} 秒 · 最大 ${peak.round()} dB'
+      ' · 平均 ${rmsDb.round()} dB · 削波 ${(clipRatio * 100).toStringAsFixed(1)}% · $source音源$extra';
+}
+
+/// PCM16 字节流转 float32：跨块保留落单的字节。
+/// 个别机型一次回调的字节数是奇数，直接按块转换会让之后所有样本错位一个字节（变成满幅噪音）。
+class Pcm16Decoder {
+  int? _carry;
+
+  Float32List convert(Uint8List bytes) {
+    final carry = _carry;
+    final total = bytes.length + (carry == null ? 0 : 1);
+    final n = total ~/ 2;
+    final out = Float32List(n);
+    var i = 0, o = 0;
+    if (carry != null && n > 0) {
+      out[o++] = _s16(carry, bytes[0]);
+      i = 1;
+    }
+    for (; o < n; o++, i += 2) {
+      out[o] = _s16(bytes[i], bytes[i + 1]);
+    }
+    _carry = total.isOdd ? bytes[bytes.length - 1] : null;
+    if (carry != null && n == 0) _carry = carry; // 空块
+    return out;
+  }
+
+  static double _s16(int lo, int hi) {
+    var v = lo | (hi << 8);
+    if (v >= 0x8000) v -= 0x10000;
+    return v / 32768.0;
+  }
+}
+
+/// 最近一次跟读的录音（最多 30 秒），失败时可回放 / 分享，用来判断是麦克风还是识别的问题。
+class LastTake {
+  static const maxSamples = 16000 * 30;
+  static final _buf = <Float32List>[];
+  static int _len = 0;
+
+  static bool get isEmpty => _len == 0;
+
+  static void reset() {
+    _buf.clear();
+    _len = 0;
+  }
+
+  static void add(Float32List s) {
+    if (_len >= maxSamples) return;
+    _buf.add(s);
+    _len += s.length;
+  }
+
+  /// 写成 16 kHz 单声道 WAV，返回路径。
+  static Future<String?> save() async {
+    if (_len == 0) return null;
+    final dir = await getTemporaryDirectory();
+    final f = File('${dir.path}/zhanyan-last-take.wav');
+    final pcm = BytesBuilder(copy: false);
+    final b = ByteData(_len * 2);
+    var o = 0;
+    for (final chunk in _buf) {
+      for (final v in chunk) {
+        b.setInt16(o, (v.clamp(-1.0, 1.0) * 32767).round(), Endian.little);
+        o += 2;
+      }
+    }
+    final h = ByteData(44);
+    void str(int at, String t) {
+      for (var i = 0; i < t.length; i++) {
+        h.setUint8(at + i, t.codeUnitAt(i));
+      }
+    }
+
+    str(0, 'RIFF');
+    h.setUint32(4, 36 + o, Endian.little);
+    str(8, 'WAVE');
+    str(12, 'fmt ');
+    h.setUint32(16, 16, Endian.little);
+    h.setUint16(20, 1, Endian.little);
+    h.setUint16(22, 1, Endian.little);
+    h.setUint32(24, 16000, Endian.little);
+    h.setUint32(28, 32000, Endian.little);
+    h.setUint16(32, 2, Endian.little);
+    h.setUint16(34, 16, Endian.little);
+    str(36, 'data');
+    h.setUint32(40, o, Endian.little);
+    pcm
+      ..add(h.buffer.asUint8List())
+      ..add(b.buffer.asUint8List(0, o));
+    await f.writeAsBytes(pcm.takeBytes(), flush: true);
+    return f.path;
+  }
 }
 
 class MicStream {
@@ -60,7 +173,10 @@ class MicStream {
 
   Stream<Float32List> get stream => _out.stream;
 
-  Future<void> start() => _open(preferPlainMic);
+  Future<void> start() {
+    LastTake.reset();
+    return _open(preferPlainMic);
+  }
 
   Future<void> _open(bool plain) async {
     final rec = _rec = AudioRecorder();
@@ -73,18 +189,25 @@ class MicStream {
       androidConfig: AndroidRecordConfig(
           audioSource: plain ? AndroidAudioSource.mic : AndroidAudioSource.voiceRecognition),
     ));
-    var got = 0;
+    var got = 0, clipped = 0;
     var peak = -120.0;
     var switched = false;
+    final decoder = Pcm16Decoder();
     _sub = audio.listen((bytes) {
       if (_closed) return;
-      final s = pcm16ToFloat32(bytes);
+      final s = decoder.convert(bytes);
+      if (s.isEmpty) return;
       stats.add(s);
+      LastTake.add(s);
       got += s.length;
       final p = peakDb(s);
       if (p > peak) peak = p;
+      for (final v in s) {
+        if (v.abs() >= kClipLevel) clipped++;
+      }
       _out.add(s);
-      if (!plain && !switched && got >= 24000 && peak < kSilentDb) {
+      // 开头 1.5 秒：全静音（拿不到声音）或大量削波（自动增益把声音放爆）→ 换普通麦克风、关自动增益
+      if (!plain && !switched && got >= 24000 && (peak < kSilentDb || clipped > got * 0.01)) {
         switched = true;
         preferPlainMic = true;
         unawaited(_switchToPlain());

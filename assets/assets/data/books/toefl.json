@@ -1,0 +1,252 @@
+[
+ {
+  "word": "acoustic",
+  "phoneticUs": "/əˈkuːstɪk/",
+  "phoneticUk": "/əˈkuːstɪk/",
+  "meaning": "adj. 声学的；原声的",
+  "example": "The hall has excellent acoustics.",
+  "exampleCn": "这个大厅音响效果很好。",
+  "emoji": "🎻",
+  "mnemonic": ""
+ },
+ {
+  "word": "archaeology",
+  "phoneticUs": "/ˌɑːrkiˈɑːlədʒi/",
+  "phoneticUk": "/ˌɑːkiˈɒlədʒi/",
+  "meaning": "n. 考古学",
+  "example": "She studies archaeology at university.",
+  "exampleCn": "她在大学学习考古学。",
+  "emoji": "🦴",
+  "mnemonic": "archae(古) + ology(学科)"
+ },
+ {
+  "word": "asteroid",
+  "phoneticUs": "/ˈæstərɔɪd/",
+  "phoneticUk": "/ˈæstərɔɪd/",
+  "meaning": "n. 小行星",
+  "example": "An asteroid may have killed the dinosaurs.",
+  "exampleCn": "一颗小行星可能导致了恐龙灭绝。",
+  "emoji": "☄️",
+  "mnemonic": "aster(星) + oid(像)"
+ },
+ {
+  "word": "camouflage",
+  "phoneticUs": "/ˈkæməflɑːʒ/",
+  "phoneticUk": "/ˈkæməflɑːʒ/",
+  "meaning": "n./v. 伪装",
+  "example": "The chameleon uses camouflage to hide.",
+  "exampleCn": "变色龙用伪装来隐藏自己。",
+  "emoji": "🦎",
+  "mnemonic": ""
+ },
+ {
+  "word": "chronological",
+  "phoneticUs": "/ˌkrɑːnəˈlɑːdʒɪkl/",
+  "phoneticUk": "/ˌkrɒnəˈlɒdʒɪkl/",
+  "meaning": "adj. 按时间顺序的",
+  "example": "List the events in chronological order.",
+  "exampleCn": "按时间顺序列出事件。",
+  "emoji": "🕰️",
+  "mnemonic": "chrono(时间) + logical"
+ },
+ {
+  "word": "erosion",
+  "phoneticUs": "/ɪˈroʊʒn/",
+  "phoneticUk": "/ɪˈrəʊʒn/",
+  "meaning": "n. 侵蚀；腐蚀",
+  "example": "Wind causes erosion of the rocks.",
+  "exampleCn": "风造成岩石侵蚀。",
+  "emoji": "🏞️",
+  "mnemonic": "e + ros(咬) + ion"
+ },
+ {
+  "word": "fossil",
+  "phoneticUs": "/ˈfɑːsl/",
+  "phoneticUk": "/ˈfɒsl/",
+  "meaning": "n. 化石",
+  "example": "They found a dinosaur fossil.",
+  "exampleCn": "他们发现了一块恐龙化石。",
+  "emoji": "🦕",
+  "mnemonic": "foss(挖) + il"
+ },
+ {
+  "word": "hibernate",
+  "phoneticUs": "/ˈhaɪbərneɪt/",
+  "phoneticUk": "/ˈhaɪbəneɪt/",
+  "meaning": "v. 冬眠",
+  "example": "Bears hibernate in winter.",
+  "exampleCn": "熊在冬天冬眠。",
+  "emoji": "🐻",
+  "mnemonic": "hibern(冬天) + ate"
+ },
+ {
+  "word": "irrigation",
+  "phoneticUs": "/ˌɪrɪˈɡeɪʃn/",
+  "phoneticUk": "/ˌɪrɪˈɡeɪʃn/",
+  "meaning": "n. 灌溉",
+  "example": "Irrigation made farming possible in dry areas.",
+  "exampleCn": "灌溉让干旱地区也能耕种。",
+  "emoji": "🚿",
+  "mnemonic": ""
+ },
+ {
+  "word": "metabolism",
+  "phoneticUs": "/məˈtæbəlɪzəm/",
+  "phoneticUk": "/məˈtæbəlɪzəm/",
+  "meaning": "n. 新陈代谢",
+  "example": "Exercise speeds up your metabolism.",
+  "exampleCn": "运动能加快新陈代谢。",
+  "emoji": "🔄",
+  "mnemonic": "meta(变化) + bol(扔) + ism"
+ },
+ {
+  "word": "nocturnal",
+  "phoneticUs": "/nɑːkˈtɜːrnl/",
+  "phoneticUk": "/nɒkˈtɜːnl/",
+  "meaning": "adj. 夜间活动的",
+  "example": "Owls are nocturnal birds.",
+  "exampleCn": "猫头鹰是夜行鸟类。",
+  "emoji": "🦉",
+  "mnemonic": "noct(夜) + urnal"
+ },
+ {
+  "word": "organism",
+  "phoneticUs": "/ˈɔːrɡənɪzəm/",
+  "phoneticUk": "/ˈɔːɡənɪzəm/",
+  "meaning": "n. 生物；有机体",
+  "example": "Bacteria are tiny organisms.",
+  "exampleCn": "细菌是微小的生物。",
+  "emoji": "🦠",
+  "mnemonic": "organ(器官) + ism"
+ },
+ {
+  "word": "photosynthesis",
+  "phoneticUs": "/ˌfoʊtoʊˈsɪnθəsɪs/",
+  "phoneticUk": "/ˌfəʊtəʊˈsɪnθəsɪs/",
+  "meaning": "n. 光合作用",
+  "example": "Plants make food through photosynthesis.",
+  "exampleCn": "植物通过光合作用制造养分。",
+  "emoji": "🍃",
+  "mnemonic": "photo(光) + synthesis(合成)"
+ },
+ {
+  "word": "predator",
+  "phoneticUs": "/ˈpredətər/",
+  "phoneticUk": "/ˈpredətə/",
+  "meaning": "n. 捕食者",
+  "example": "The lion is a top predator.",
+  "exampleCn": "狮子是顶级捕食者。",
+  "emoji": "🦁",
+  "mnemonic": "pred(掠夺) + ator"
+ },
+ {
+  "word": "sediment",
+  "phoneticUs": "/ˈsedɪmənt/",
+  "phoneticUk": "/ˈsedɪmənt/",
+  "meaning": "n. 沉积物",
+  "example": "Sediment builds up at the bottom of the lake.",
+  "exampleCn": "湖底堆积着沉积物。",
+  "emoji": "🪨",
+  "mnemonic": "sed(坐) + iment：沉下来坐着"
+ },
+ {
+  "word": "symbiosis",
+  "phoneticUs": "/ˌsɪmbaɪˈoʊsɪs/",
+  "phoneticUk": "/ˌsɪmbaɪˈəʊsɪs/",
+  "meaning": "n. 共生",
+  "example": "Clownfish and sea anemones live in symbiosis.",
+  "exampleCn": "小丑鱼和海葵共生。",
+  "emoji": "🐠",
+  "mnemonic": "sym(共同) + bio(生命) + sis"
+ },
+ {
+  "word": "telescope",
+  "phoneticUs": "/ˈtelɪskoʊp/",
+  "phoneticUk": "/ˈtelɪskəʊp/",
+  "meaning": "n. 望远镜",
+  "example": "We watched the stars through a telescope.",
+  "exampleCn": "我们用望远镜看星星。",
+  "emoji": "🔭",
+  "mnemonic": "tele(远) + scope(看)"
+ },
+ {
+  "word": "terrain",
+  "phoneticUs": "/təˈreɪn/",
+  "phoneticUk": "/təˈreɪn/",
+  "meaning": "n. 地形；地势",
+  "example": "The terrain is rough and rocky.",
+  "exampleCn": "地形崎岖多石。",
+  "emoji": "🗻",
+  "mnemonic": "terr(土地) + ain"
+ },
+ {
+  "word": "equator",
+  "phoneticUs": "/ɪˈkweɪtər/",
+  "phoneticUk": "/ɪˈkweɪtə/",
+  "meaning": "n. 赤道",
+  "example": "It is hot near the equator.",
+  "exampleCn": "赤道附近很热。",
+  "emoji": "🌐",
+  "mnemonic": "equa(相等) + tor：把地球平分"
+ },
+ {
+  "word": "pigment",
+  "phoneticUs": "/ˈpɪɡmənt/",
+  "phoneticUk": "/ˈpɪɡmənt/",
+  "meaning": "n. 色素；颜料",
+  "example": "Chlorophyll is a green pigment.",
+  "exampleCn": "叶绿素是一种绿色色素。",
+  "emoji": "🎨",
+  "mnemonic": ""
+ },
+ {
+  "word": "tundra",
+  "phoneticUs": "/ˈtʌndrə/",
+  "phoneticUk": "/ˈtʌndrə/",
+  "meaning": "n. 冻原；苔原",
+  "example": "Few trees grow on the tundra.",
+  "exampleCn": "苔原上几乎不长树。",
+  "emoji": "❄️",
+  "mnemonic": ""
+ },
+ {
+  "word": "glacial",
+  "phoneticUs": "/ˈɡleɪʃl/",
+  "phoneticUk": "/ˈɡleɪsiəl/",
+  "meaning": "adj. 冰川的；冰冷的",
+  "example": "The valley was shaped by glacial activity.",
+  "exampleCn": "这座山谷是冰川活动塑造的。",
+  "emoji": "🏔️",
+  "mnemonic": ""
+ },
+ {
+  "word": "pollinate",
+  "phoneticUs": "/ˈpɑːləneɪt/",
+  "phoneticUk": "/ˈpɒləneɪt/",
+  "meaning": "v. 授粉",
+  "example": "Bees pollinate flowers.",
+  "exampleCn": "蜜蜂给花授粉。",
+  "emoji": "🐝",
+  "mnemonic": "pollen(花粉) + ate"
+ },
+ {
+  "word": "evaporate",
+  "phoneticUs": "/ɪˈvæpəreɪt/",
+  "phoneticUk": "/ɪˈvæpəreɪt/",
+  "meaning": "v. 蒸发",
+  "example": "Water evaporates in the sun.",
+  "exampleCn": "水在阳光下蒸发。",
+  "emoji": "♨️",
+  "mnemonic": "e(出) + vapor(蒸汽) + ate"
+ },
+ {
+  "word": "aquatic",
+  "phoneticUs": "/əˈkwætɪk/",
+  "phoneticUk": "/əˈkwætɪk/",
+  "meaning": "adj. 水生的",
+  "example": "Frogs are aquatic animals in early life.",
+  "exampleCn": "青蛙幼时是水生动物。",
+  "emoji": "🐸",
+  "mnemonic": "aqua(水) + tic"
+ }
+]

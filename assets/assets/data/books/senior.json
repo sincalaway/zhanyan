@@ -1,0 +1,252 @@
+[
+ {
+  "word": "abandon",
+  "phoneticUs": "/əˈbændən/",
+  "phoneticUk": "/əˈbændən/",
+  "meaning": "v. 放弃；抛弃",
+  "example": "They had to abandon the car in the snow.",
+  "exampleCn": "他们不得不把车丢在雪地里。",
+  "emoji": "🏚️",
+  "mnemonic": "a + band(乐队) + on：乐队被抛弃了"
+ },
+ {
+  "word": "absorb",
+  "phoneticUs": "/əbˈsɔːrb/",
+  "phoneticUk": "/əbˈzɔːb/",
+  "meaning": "v. 吸收；使专心",
+  "example": "Plants absorb water through their roots.",
+  "exampleCn": "植物通过根吸收水分。",
+  "emoji": "🧽",
+  "mnemonic": "ab(离开) + sorb(吸)"
+ },
+ {
+  "word": "ancient",
+  "phoneticUs": "/ˈeɪnʃənt/",
+  "phoneticUk": "/ˈeɪnʃənt/",
+  "meaning": "adj. 古代的",
+  "example": "We visited an ancient temple.",
+  "exampleCn": "我们参观了一座古庙。",
+  "emoji": "🏯",
+  "mnemonic": ""
+ },
+ {
+  "word": "balance",
+  "phoneticUs": "/ˈbæləns/",
+  "phoneticUk": "/ˈbæləns/",
+  "meaning": "n./v. 平衡",
+  "example": "It's hard to keep balance on ice.",
+  "exampleCn": "在冰上很难保持平衡。",
+  "emoji": "⚖️",
+  "mnemonic": ""
+ },
+ {
+  "word": "benefit",
+  "phoneticUs": "/ˈbenɪfɪt/",
+  "phoneticUk": "/ˈbenɪfɪt/",
+  "meaning": "n. 好处 v. 有益于",
+  "example": "Reading benefits everyone.",
+  "exampleCn": "阅读对每个人都有益。",
+  "emoji": "🎯",
+  "mnemonic": "bene(好) + fit(做)"
+ },
+ {
+  "word": "campaign",
+  "phoneticUs": "/kæmˈpeɪn/",
+  "phoneticUk": "/kæmˈpeɪn/",
+  "meaning": "n. 运动；活动",
+  "example": "They started a campaign to save energy.",
+  "exampleCn": "他们发起了一场节能运动。",
+  "emoji": "📣",
+  "mnemonic": ""
+ },
+ {
+  "word": "challenge",
+  "phoneticUs": "/ˈtʃælɪndʒ/",
+  "phoneticUk": "/ˈtʃælɪndʒ/",
+  "meaning": "n. 挑战 v. 向…挑战",
+  "example": "Learning English is a fun challenge.",
+  "exampleCn": "学英语是一项有趣的挑战。",
+  "emoji": "🧗",
+  "mnemonic": ""
+ },
+ {
+  "word": "climate",
+  "phoneticUs": "/ˈklaɪmət/",
+  "phoneticUk": "/ˈklaɪmət/",
+  "meaning": "n. 气候",
+  "example": "Climate change affects us all.",
+  "exampleCn": "气候变化影响着我们所有人。",
+  "emoji": "🌍",
+  "mnemonic": ""
+ },
+ {
+  "word": "desert",
+  "phoneticUs": "/ˈdezərt/",
+  "phoneticUk": "/ˈdezət/",
+  "meaning": "n. 沙漠",
+  "example": "Camels can live in the desert.",
+  "exampleCn": "骆驼能在沙漠里生存。",
+  "emoji": "🏜️",
+  "mnemonic": "desert 一个 s 沙漠；dessert 两个 s 甜点"
+ },
+ {
+  "word": "devote",
+  "phoneticUs": "/dɪˈvoʊt/",
+  "phoneticUk": "/dɪˈvəʊt/",
+  "meaning": "v. 奉献；致力于",
+  "example": "She devoted her life to teaching.",
+  "exampleCn": "她把一生奉献给了教育。",
+  "emoji": "🕯️",
+  "mnemonic": "de + vote(发誓)"
+ },
+ {
+  "word": "encourage",
+  "phoneticUs": "/ɪnˈkɜːrɪdʒ/",
+  "phoneticUk": "/ɪnˈkʌrɪdʒ/",
+  "meaning": "v. 鼓励",
+  "example": "My parents always encourage me.",
+  "exampleCn": "父母总是鼓励我。",
+  "emoji": "💪",
+  "mnemonic": "en(使) + courage(勇气)"
+ },
+ {
+  "word": "explore",
+  "phoneticUs": "/ɪkˈsplɔːr/",
+  "phoneticUk": "/ɪkˈsplɔː/",
+  "meaning": "v. 探索",
+  "example": "Let's explore the forest.",
+  "exampleCn": "我们去探索森林吧。",
+  "emoji": "🧭",
+  "mnemonic": "ex(出) + plore(喊)：出去大喊着探险"
+ },
+ {
+  "word": "frighten",
+  "phoneticUs": "/ˈfraɪtn/",
+  "phoneticUk": "/ˈfraɪtn/",
+  "meaning": "v. 使惊吓",
+  "example": "The loud noise frightened the baby.",
+  "exampleCn": "巨响吓到了婴儿。",
+  "emoji": "😱",
+  "mnemonic": "fright(惊吓) + en(使)"
+ },
+ {
+  "word": "glacier",
+  "phoneticUs": "/ˈɡleɪʃər/",
+  "phoneticUk": "/ˈɡlæsiə/",
+  "meaning": "n. 冰川",
+  "example": "The glacier is melting fast.",
+  "exampleCn": "冰川正在快速融化。",
+  "emoji": "🧊",
+  "mnemonic": "glaci(冰) + er"
+ },
+ {
+  "word": "harvest",
+  "phoneticUs": "/ˈhɑːrvɪst/",
+  "phoneticUk": "/ˈhɑːvɪst/",
+  "meaning": "n./v. 收获；收割",
+  "example": "Farmers harvest rice in autumn.",
+  "exampleCn": "农民秋天收割稻谷。",
+  "emoji": "🌾",
+  "mnemonic": ""
+ },
+ {
+  "word": "invent",
+  "phoneticUs": "/ɪnˈvent/",
+  "phoneticUk": "/ɪnˈvent/",
+  "meaning": "v. 发明",
+  "example": "Who invented the telephone?",
+  "exampleCn": "谁发明了电话？",
+  "emoji": "💡",
+  "mnemonic": "in(进) + vent(来)：想法进来了"
+ },
+ {
+  "word": "microscope",
+  "phoneticUs": "/ˈmaɪkrəskoʊp/",
+  "phoneticUk": "/ˈmaɪkrəskəʊp/",
+  "meaning": "n. 显微镜",
+  "example": "We looked at cells under a microscope.",
+  "exampleCn": "我们在显微镜下观察细胞。",
+  "emoji": "🔬",
+  "mnemonic": "micro(微) + scope(看)"
+ },
+ {
+  "word": "nervous",
+  "phoneticUs": "/ˈnɜːrvəs/",
+  "phoneticUk": "/ˈnɜːvəs/",
+  "meaning": "adj. 紧张的",
+  "example": "I felt nervous before the exam.",
+  "exampleCn": "考试前我很紧张。",
+  "emoji": "😬",
+  "mnemonic": "nerve(神经) + ous"
+ },
+ {
+  "word": "opportunity",
+  "phoneticUs": "/ˌɑːpərˈtuːnəti/",
+  "phoneticUk": "/ˌɒpəˈtjuːnəti/",
+  "meaning": "n. 机会",
+  "example": "Don't miss this opportunity.",
+  "exampleCn": "不要错过这个机会。",
+  "emoji": "🚪",
+  "mnemonic": "op + port(港口)：船进港的好时机"
+ },
+ {
+  "word": "pollution",
+  "phoneticUs": "/pəˈluːʃn/",
+  "phoneticUk": "/pəˈluːʃn/",
+  "meaning": "n. 污染",
+  "example": "Air pollution is a serious problem.",
+  "exampleCn": "空气污染是个严重的问题。",
+  "emoji": "🏭",
+  "mnemonic": ""
+ },
+ {
+  "word": "precious",
+  "phoneticUs": "/ˈpreʃəs/",
+  "phoneticUk": "/ˈpreʃəs/",
+  "meaning": "adj. 珍贵的",
+  "example": "Time is precious.",
+  "exampleCn": "时间是宝贵的。",
+  "emoji": "💎",
+  "mnemonic": "preci(价值) + ous"
+ },
+ {
+  "word": "satellite",
+  "phoneticUs": "/ˈsætəlaɪt/",
+  "phoneticUk": "/ˈsætəlaɪt/",
+  "meaning": "n. 卫星",
+  "example": "The satellite goes around the earth.",
+  "exampleCn": "卫星绕着地球转。",
+  "emoji": "🛰️",
+  "mnemonic": ""
+ },
+ {
+  "word": "volcano",
+  "phoneticUs": "/vɑːlˈkeɪnoʊ/",
+  "phoneticUk": "/vɒlˈkeɪnəʊ/",
+  "meaning": "n. 火山",
+  "example": "The volcano erupted last year.",
+  "exampleCn": "这座火山去年喷发了。",
+  "emoji": "🌋",
+  "mnemonic": "源于火神 Vulcan"
+ },
+ {
+  "word": "whisper",
+  "phoneticUs": "/ˈwɪspər/",
+  "phoneticUk": "/ˈwɪspə/",
+  "meaning": "v./n. 低语；耳语",
+  "example": "She whispered a secret to me.",
+  "exampleCn": "她悄悄告诉我一个秘密。",
+  "emoji": "🤫",
+  "mnemonic": "拟声词：wh-sp 嘘嘘的声音"
+ },
+ {
+  "word": "wisdom",
+  "phoneticUs": "/ˈwɪzdəm/",
+  "phoneticUk": "/ˈwɪzdəm/",
+  "meaning": "n. 智慧",
+  "example": "Age brings wisdom.",
+  "exampleCn": "年龄带来智慧。",
+  "emoji": "🦉",
+  "mnemonic": "wise(聪明) + dom(状态)"
+ }
+]

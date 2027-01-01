@@ -1,0 +1,252 @@
+[
+ {
+  "word": "apple",
+  "phoneticUs": "/ˈæpəl/",
+  "phoneticUk": "/ˈæpəl/",
+  "meaning": "n. 苹果",
+  "example": "An apple a day keeps the doctor away.",
+  "exampleCn": "一天一苹果，医生远离我。",
+  "emoji": "🍎",
+  "mnemonic": "a 像咬了一口的苹果"
+ },
+ {
+  "word": "banana",
+  "phoneticUs": "/bəˈnænə/",
+  "phoneticUk": "/bəˈnɑːnə/",
+  "meaning": "n. 香蕉",
+  "example": "The monkey is eating a banana.",
+  "exampleCn": "猴子正在吃香蕉。",
+  "emoji": "🍌",
+  "mnemonic": "ba-na-na 三连音，像香蕉一根根"
+ },
+ {
+  "word": "cat",
+  "phoneticUs": "/kæt/",
+  "phoneticUk": "/kæt/",
+  "meaning": "n. 猫",
+  "example": "The cat is sleeping on the sofa.",
+  "exampleCn": "猫正在沙发上睡觉。",
+  "emoji": "🐱",
+  "mnemonic": "c 像猫弯着的身子"
+ },
+ {
+  "word": "dog",
+  "phoneticUs": "/dɔːɡ/",
+  "phoneticUk": "/dɒɡ/",
+  "meaning": "n. 狗",
+  "example": "My dog likes to run in the park.",
+  "exampleCn": "我的狗喜欢在公园里跑。",
+  "emoji": "🐶",
+  "mnemonic": ""
+ },
+ {
+  "word": "egg",
+  "phoneticUs": "/eɡ/",
+  "phoneticUk": "/eɡ/",
+  "meaning": "n. 蛋；鸡蛋",
+  "example": "I have an egg for breakfast.",
+  "exampleCn": "我早餐吃一个鸡蛋。",
+  "emoji": "🥚",
+  "mnemonic": "两个 g 像两个圆圆的蛋"
+ },
+ {
+  "word": "fish",
+  "phoneticUs": "/fɪʃ/",
+  "phoneticUk": "/fɪʃ/",
+  "meaning": "n. 鱼",
+  "example": "There are many fish in the river.",
+  "exampleCn": "河里有很多鱼。",
+  "emoji": "🐟",
+  "mnemonic": ""
+ },
+ {
+  "word": "book",
+  "phoneticUs": "/bʊk/",
+  "phoneticUk": "/bʊk/",
+  "meaning": "n. 书",
+  "example": "This book is very interesting.",
+  "exampleCn": "这本书非常有趣。",
+  "emoji": "📖",
+  "mnemonic": "oo 像一本摊开的书"
+ },
+ {
+  "word": "sun",
+  "phoneticUs": "/sʌn/",
+  "phoneticUk": "/sʌn/",
+  "meaning": "n. 太阳",
+  "example": "The sun rises in the east.",
+  "exampleCn": "太阳从东方升起。",
+  "emoji": "☀️",
+  "mnemonic": ""
+ },
+ {
+  "word": "moon",
+  "phoneticUs": "/muːn/",
+  "phoneticUk": "/muːn/",
+  "meaning": "n. 月亮",
+  "example": "The moon is bright tonight.",
+  "exampleCn": "今晚月亮很亮。",
+  "emoji": "🌙",
+  "mnemonic": "oo 是两个满月"
+ },
+ {
+  "word": "star",
+  "phoneticUs": "/stɑːr/",
+  "phoneticUk": "/stɑː/",
+  "meaning": "n. 星星",
+  "example": "I can see a star in the sky.",
+  "exampleCn": "我能看到天上的一颗星星。",
+  "emoji": "⭐",
+  "mnemonic": ""
+ },
+ {
+  "word": "tree",
+  "phoneticUs": "/triː/",
+  "phoneticUk": "/triː/",
+  "meaning": "n. 树",
+  "example": "A bird is singing in the tree.",
+  "exampleCn": "一只鸟在树上唱歌。",
+  "emoji": "🌳",
+  "mnemonic": "ee 像两棵并排的树"
+ },
+ {
+  "word": "house",
+  "phoneticUs": "/haʊs/",
+  "phoneticUk": "/haʊs/",
+  "meaning": "n. 房子",
+  "example": "They live in a big house.",
+  "exampleCn": "他们住在一栋大房子里。",
+  "emoji": "🏠",
+  "mnemonic": ""
+ },
+ {
+  "word": "water",
+  "phoneticUs": "/ˈwɔːtər/",
+  "phoneticUk": "/ˈwɔːtə/",
+  "meaning": "n. 水",
+  "example": "Please give me a glass of water.",
+  "exampleCn": "请给我一杯水。",
+  "emoji": "💧",
+  "mnemonic": ""
+ },
+ {
+  "word": "milk",
+  "phoneticUs": "/mɪlk/",
+  "phoneticUk": "/mɪlk/",
+  "meaning": "n. 牛奶",
+  "example": "Drink some milk before bed.",
+  "exampleCn": "睡前喝点牛奶。",
+  "emoji": "🥛",
+  "mnemonic": ""
+ },
+ {
+  "word": "bird",
+  "phoneticUs": "/bɜːrd/",
+  "phoneticUk": "/bɜːd/",
+  "meaning": "n. 鸟",
+  "example": "The bird can fly very high.",
+  "exampleCn": "这只鸟能飞得很高。",
+  "emoji": "🐦",
+  "mnemonic": ""
+ },
+ {
+  "word": "flower",
+  "phoneticUs": "/ˈflaʊər/",
+  "phoneticUk": "/ˈflaʊə/",
+  "meaning": "n. 花",
+  "example": "She picked a red flower.",
+  "exampleCn": "她摘了一朵红花。",
+  "emoji": "🌸",
+  "mnemonic": "flow + er：花香飘过来"
+ },
+ {
+  "word": "rain",
+  "phoneticUs": "/reɪn/",
+  "phoneticUk": "/reɪn/",
+  "meaning": "n. 雨 v. 下雨",
+  "example": "Take an umbrella, it may rain.",
+  "exampleCn": "带把伞，可能会下雨。",
+  "emoji": "🌧️",
+  "mnemonic": ""
+ },
+ {
+  "word": "happy",
+  "phoneticUs": "/ˈhæpi/",
+  "phoneticUk": "/ˈhæpi/",
+  "meaning": "adj. 快乐的",
+  "example": "I am happy to see you.",
+  "exampleCn": "见到你我很开心。",
+  "emoji": "😊",
+  "mnemonic": ""
+ },
+ {
+  "word": "sad",
+  "phoneticUs": "/sæd/",
+  "phoneticUk": "/sæd/",
+  "meaning": "adj. 难过的",
+  "example": "He looks sad today.",
+  "exampleCn": "他今天看起来很难过。",
+  "emoji": "😢",
+  "mnemonic": ""
+ },
+ {
+  "word": "red",
+  "phoneticUs": "/red/",
+  "phoneticUk": "/red/",
+  "meaning": "adj. 红色的",
+  "example": "She has a red bag.",
+  "exampleCn": "她有一个红色的包。",
+  "emoji": "🔴",
+  "mnemonic": ""
+ },
+ {
+  "word": "car",
+  "phoneticUs": "/kɑːr/",
+  "phoneticUk": "/kɑː/",
+  "meaning": "n. 汽车",
+  "example": "My father drives a car to work.",
+  "exampleCn": "我爸爸开车上班。",
+  "emoji": "🚗",
+  "mnemonic": ""
+ },
+ {
+  "word": "bus",
+  "phoneticUs": "/bʌs/",
+  "phoneticUk": "/bʌs/",
+  "meaning": "n. 公共汽车",
+  "example": "We go to school by bus.",
+  "exampleCn": "我们坐公交车上学。",
+  "emoji": "🚌",
+  "mnemonic": ""
+ },
+ {
+  "word": "school",
+  "phoneticUs": "/skuːl/",
+  "phoneticUk": "/skuːl/",
+  "meaning": "n. 学校",
+  "example": "Our school is near the park.",
+  "exampleCn": "我们学校在公园附近。",
+  "emoji": "🏫",
+  "mnemonic": ""
+ },
+ {
+  "word": "teacher",
+  "phoneticUs": "/ˈtiːtʃər/",
+  "phoneticUk": "/ˈtiːtʃə/",
+  "meaning": "n. 老师",
+  "example": "Our teacher is very kind.",
+  "exampleCn": "我们的老师很和蔼。",
+  "emoji": "👩‍🏫",
+  "mnemonic": "teach + er：教书的人"
+ },
+ {
+  "word": "friend",
+  "phoneticUs": "/frend/",
+  "phoneticUk": "/frend/",
+  "meaning": "n. 朋友",
+  "example": "Tom is my best friend.",
+  "exampleCn": "汤姆是我最好的朋友。",
+  "emoji": "🧑‍🤝‍🧑",
+  "mnemonic": "fri(day) + end：周五放学一起玩的人"
+ }
+]

@@ -1,0 +1,252 @@
+[
+ {
+  "word": "ambiguous",
+  "phoneticUs": "/æmˈbɪɡjuəs/",
+  "phoneticUk": "/æmˈbɪɡjuəs/",
+  "meaning": "adj. 模棱两可的",
+  "example": "His answer was ambiguous.",
+  "exampleCn": "他的回答模棱两可。",
+  "emoji": "🌫️",
+  "mnemonic": "ambi(两边) + gu + ous"
+ },
+ {
+  "word": "arbitrary",
+  "phoneticUs": "/ˈɑːrbətreri/",
+  "phoneticUk": "/ˈɑːbɪtrəri/",
+  "meaning": "adj. 任意的；武断的",
+  "example": "The decision seemed arbitrary.",
+  "exampleCn": "这个决定似乎很武断。",
+  "emoji": "🎲",
+  "mnemonic": ""
+ },
+ {
+  "word": "bureaucracy",
+  "phoneticUs": "/bjʊˈrɑːkrəsi/",
+  "phoneticUk": "/bjʊəˈrɒkrəsi/",
+  "meaning": "n. 官僚主义",
+  "example": "Too much bureaucracy slows things down.",
+  "exampleCn": "官僚作风太多会拖慢进度。",
+  "emoji": "📑",
+  "mnemonic": "bureau(办公桌) + cracy(统治)"
+ },
+ {
+  "word": "coherent",
+  "phoneticUs": "/koʊˈhɪrənt/",
+  "phoneticUk": "/kəʊˈhɪərənt/",
+  "meaning": "adj. 连贯的；条理清楚的",
+  "example": "Write a coherent essay.",
+  "exampleCn": "写一篇条理清楚的文章。",
+  "emoji": "🧩",
+  "mnemonic": "co(共同) + her(粘) + ent"
+ },
+ {
+  "word": "compensate",
+  "phoneticUs": "/ˈkɑːmpenseɪt/",
+  "phoneticUk": "/ˈkɒmpenseɪt/",
+  "meaning": "v. 补偿；弥补",
+  "example": "Nothing can compensate for lost time.",
+  "exampleCn": "失去的时间无法弥补。",
+  "emoji": "🩹",
+  "mnemonic": "com + pens(称量) + ate"
+ },
+ {
+  "word": "contemplate",
+  "phoneticUs": "/ˈkɑːntəmpleɪt/",
+  "phoneticUk": "/ˈkɒntəmpleɪt/",
+  "meaning": "v. 沉思；考虑",
+  "example": "She sat contemplating the sea.",
+  "exampleCn": "她坐着凝望大海沉思。",
+  "emoji": "🧘",
+  "mnemonic": "con + templ(庙) + ate：在庙里静思"
+ },
+ {
+  "word": "deteriorate",
+  "phoneticUs": "/dɪˈtɪriəreɪt/",
+  "phoneticUk": "/dɪˈtɪəriəreɪt/",
+  "meaning": "v. 恶化",
+  "example": "His health began to deteriorate.",
+  "exampleCn": "他的健康开始恶化。",
+  "emoji": "📉",
+  "mnemonic": ""
+ },
+ {
+  "word": "diligent",
+  "phoneticUs": "/ˈdɪlɪdʒənt/",
+  "phoneticUk": "/ˈdɪlɪdʒənt/",
+  "meaning": "adj. 勤奋的",
+  "example": "She is a diligent student.",
+  "exampleCn": "她是个勤奋的学生。",
+  "emoji": "🐝",
+  "mnemonic": ""
+ },
+ {
+  "word": "eloquent",
+  "phoneticUs": "/ˈeləkwənt/",
+  "phoneticUk": "/ˈeləkwənt/",
+  "meaning": "adj. 雄辩的；有说服力的",
+  "example": "He gave an eloquent speech.",
+  "exampleCn": "他发表了一场雄辩的演讲。",
+  "emoji": "🗣️",
+  "mnemonic": "e(出) + loqu(说) + ent"
+ },
+ {
+  "word": "exaggerate",
+  "phoneticUs": "/ɪɡˈzædʒəreɪt/",
+  "phoneticUk": "/ɪɡˈzædʒəreɪt/",
+  "meaning": "v. 夸大",
+  "example": "Don't exaggerate the problem.",
+  "exampleCn": "别夸大问题。",
+  "emoji": "🎈",
+  "mnemonic": "ex + agger(堆) + ate：越堆越大"
+ },
+ {
+  "word": "flourish",
+  "phoneticUs": "/ˈflɜːrɪʃ/",
+  "phoneticUk": "/ˈflʌrɪʃ/",
+  "meaning": "v. 繁荣；茂盛",
+  "example": "Plants flourish in sunlight.",
+  "exampleCn": "植物在阳光下茂盛生长。",
+  "emoji": "🌺",
+  "mnemonic": "flour(花) + ish"
+ },
+ {
+  "word": "immerse",
+  "phoneticUs": "/ɪˈmɜːrs/",
+  "phoneticUk": "/ɪˈmɜːs/",
+  "meaning": "v. 沉浸；使浸没",
+  "example": "Immerse yourself in English.",
+  "exampleCn": "让自己沉浸在英语中。",
+  "emoji": "🤿",
+  "mnemonic": "im(进) + merse(沉)"
+ },
+ {
+  "word": "indispensable",
+  "phoneticUs": "/ˌɪndɪˈspensəbl/",
+  "phoneticUk": "/ˌɪndɪˈspensəbl/",
+  "meaning": "adj. 必不可少的",
+  "example": "Water is indispensable to life.",
+  "exampleCn": "水对生命必不可少。",
+  "emoji": "🔑",
+  "mnemonic": "in(不) + dispens(分配出去) + able"
+ },
+ {
+  "word": "meticulous",
+  "phoneticUs": "/məˈtɪkjələs/",
+  "phoneticUk": "/məˈtɪkjələs/",
+  "meaning": "adj. 一丝不苟的",
+  "example": "He is meticulous about details.",
+  "exampleCn": "他对细节一丝不苟。",
+  "emoji": "🔍",
+  "mnemonic": ""
+ },
+ {
+  "word": "notorious",
+  "phoneticUs": "/noʊˈtɔːriəs/",
+  "phoneticUk": "/nəʊˈtɔːriəs/",
+  "meaning": "adj. 臭名昭著的",
+  "example": "The area is notorious for traffic jams.",
+  "exampleCn": "这个地区以堵车出名。",
+  "emoji": "🦹",
+  "mnemonic": "not(知道) + orious：坏名人人知"
+ },
+ {
+  "word": "perseverance",
+  "phoneticUs": "/ˌpɜːrsəˈvɪrəns/",
+  "phoneticUk": "/ˌpɜːsəˈvɪərəns/",
+  "meaning": "n. 毅力",
+  "example": "Success requires perseverance.",
+  "exampleCn": "成功需要毅力。",
+  "emoji": "🐢",
+  "mnemonic": "per(始终) + severe(严格)"
+ },
+ {
+  "word": "plausible",
+  "phoneticUs": "/ˈplɔːzəbl/",
+  "phoneticUk": "/ˈplɔːzəbl/",
+  "meaning": "adj. 貌似可信的",
+  "example": "That's a plausible explanation.",
+  "exampleCn": "那是一个说得通的解释。",
+  "emoji": "👍",
+  "mnemonic": "plaus(鼓掌) + ible：值得鼓掌的"
+ },
+ {
+  "word": "reconcile",
+  "phoneticUs": "/ˈrekənsaɪl/",
+  "phoneticUk": "/ˈrekənsaɪl/",
+  "meaning": "v. 使和解；调和",
+  "example": "They finally reconciled after years.",
+  "exampleCn": "多年后他们终于和解了。",
+  "emoji": "🕊️",
+  "mnemonic": "re + concile(和好)"
+ },
+ {
+  "word": "scrutiny",
+  "phoneticUs": "/ˈskruːtəni/",
+  "phoneticUk": "/ˈskruːtəni/",
+  "meaning": "n. 仔细审查",
+  "example": "The plan is under close scrutiny.",
+  "exampleCn": "这个计划正在被严格审查。",
+  "emoji": "🕵️",
+  "mnemonic": ""
+ },
+ {
+  "word": "spontaneous",
+  "phoneticUs": "/spɑːnˈteɪniəs/",
+  "phoneticUk": "/spɒnˈteɪniəs/",
+  "meaning": "adj. 自发的；自然的",
+  "example": "The crowd gave spontaneous applause.",
+  "exampleCn": "人群自发鼓掌。",
+  "emoji": "🎊",
+  "mnemonic": ""
+ },
+ {
+  "word": "tedious",
+  "phoneticUs": "/ˈtiːdiəs/",
+  "phoneticUk": "/ˈtiːdiəs/",
+  "meaning": "adj. 冗长乏味的",
+  "example": "The meeting was tedious.",
+  "exampleCn": "会议冗长乏味。",
+  "emoji": "🥱",
+  "mnemonic": ""
+ },
+ {
+  "word": "ubiquitous",
+  "phoneticUs": "/juːˈbɪkwɪtəs/",
+  "phoneticUk": "/juːˈbɪkwɪtəs/",
+  "meaning": "adj. 无处不在的",
+  "example": "Smartphones are ubiquitous today.",
+  "exampleCn": "如今智能手机无处不在。",
+  "emoji": "📱",
+  "mnemonic": "ubiqu(到处) + itous"
+ },
+ {
+  "word": "versatile",
+  "phoneticUs": "/ˈvɜːrsətl/",
+  "phoneticUk": "/ˈvɜːsətaɪl/",
+  "meaning": "adj. 多才多艺的；多用途的",
+  "example": "She is a versatile actress.",
+  "exampleCn": "她是一位多才多艺的演员。",
+  "emoji": "🛠️",
+  "mnemonic": "vers(转) + atile：转得开"
+ },
+ {
+  "word": "vulnerable",
+  "phoneticUs": "/ˈvʌlnərəbl/",
+  "phoneticUk": "/ˈvʌlnərəbl/",
+  "meaning": "adj. 脆弱的；易受伤的",
+  "example": "Children are vulnerable to colds.",
+  "exampleCn": "孩子容易感冒。",
+  "emoji": "🐣",
+  "mnemonic": "vulner(伤) + able"
+ },
+ {
+  "word": "zealous",
+  "phoneticUs": "/ˈzeləs/",
+  "phoneticUk": "/ˈzeləs/",
+  "meaning": "adj. 热心的；狂热的",
+  "example": "He is a zealous supporter of the team.",
+  "exampleCn": "他是球队的狂热支持者。",
+  "emoji": "🙌",
+  "mnemonic": "zeal(热情) + ous"
+ }
+]

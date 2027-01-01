@@ -50,6 +50,12 @@ android {
         }
     }
 
+    // image_picker_android 的 lintVital 分析在 AGP 9 下会崩溃（lint 自身 bug），发布构建跳过 lint
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName(if (hasReleaseKey) "release" else "debug")

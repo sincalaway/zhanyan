@@ -87,7 +87,7 @@ class _ArticlePageState extends ConsumerState<ArticlePage> {
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (ctx) => _SentenceSheet(sentences: sentences),
+      builder: (ctx) => SentenceShadowSheet(sentences: sentences),
     );
   }
 
@@ -239,52 +239,6 @@ class _ArticlePageState extends ConsumerState<ArticlePage> {
                       label: const Text('读完了，打卡'),
                     ),
             ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _SentenceSheet extends StatefulWidget {
-  const _SentenceSheet({required this.sentences});
-  final List<String> sentences;
-
-  @override
-  State<_SentenceSheet> createState() => _SentenceSheetState();
-}
-
-class _SentenceSheetState extends State<_SentenceSheet> {
-  int _index = 0;
-
-  @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (widget.sentences.length > 1)
-              SizedBox(
-                height: 40,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  children: [
-                    for (var i = 0; i < widget.sentences.length; i++)
-                      Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: ChoiceChip(
-                          label: Text('第 ${i + 1} 句'),
-                          selected: _index == i,
-                          onSelected: (_) => setState(() => _index = i),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            const SizedBox(height: 16),
-            ShadowPanel(key: ValueKey(_index), reference: widget.sentences[_index]),
           ],
         ),
       ),

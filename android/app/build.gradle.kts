@@ -66,3 +66,8 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // 拍照识别：中文文字识别模型（打包进 APK，离线可用，华为无谷歌服务也能用）
+    implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
+}

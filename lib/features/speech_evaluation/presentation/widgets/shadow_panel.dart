@@ -471,3 +471,50 @@ class _RoundButton extends StatelessWidget {
     );
   }
 }
+
+/// 多句跟读面板：顶部选第几句，下面是 [ShadowPanel]（阅读、拍照识别共用）。
+class SentenceShadowSheet extends StatefulWidget {
+  const SentenceShadowSheet({super.key, required this.sentences});
+  final List<String> sentences;
+
+  @override
+  State<SentenceShadowSheet> createState() => _SentenceShadowSheetState();
+}
+
+class _SentenceShadowSheetState extends State<SentenceShadowSheet> {
+  int _index = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (widget.sentences.length > 1)
+              SizedBox(
+                height: 40,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  children: [
+                    for (var i = 0; i < widget.sentences.length; i++)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: ChoiceChip(
+                          label: Text('第 ${i + 1} 句'),
+                          selected: _index == i,
+                          onSelected: (_) => setState(() => _index = i),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            const SizedBox(height: 16),
+            ShadowPanel(key: ValueKey(_index), reference: widget.sentences[_index]),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -291,6 +291,24 @@ class AudioService {
     }
   }
 
+  /// 用系统 TTS 朗读中文（拍照识别的中文段落）。
+  Future<void> speakChinese(String text, {double rate = 0.5}) async {
+    ++_ticket;
+    await _pauseAll();
+    _stopRequested = false;
+    try {
+      if (!_ttsReady) {
+        await _tts.awaitSpeakCompletion(true);
+        _ttsReady = true;
+      }
+      await _tts.setLanguage('zh-CN');
+      await _tts.setSpeechRate(rate);
+      await _tts.speak(text);
+    } catch (e) {
+      debugPrint('TTS speak failed: $e');
+    }
+  }
+
   /// 顺序朗读多段文本，[onIndex] 回调正在朗读的段落下标（结束时回调 -1）。
   Future<void> speakSequence(
     List<String> texts,

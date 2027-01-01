@@ -1,7 +1,7 @@
 name: zhanyan
 description: "斩言 · 图背单词 + 自然拼读 + 无限口语测评 + 分级阅读，完全免费、无广告的英语学习 App。"
 publish_to: 'none'
-version: 1.8.7+26
+version: 1.8.8+27
 
 environment:
   sdk: ^3.6.0
@@ -36,6 +36,10 @@ dependencies:
   record: ^7.2.0
   path_provider: ^2.1.6
   fsrs: ^2.0.1
+  # 拍照识别：ML Kit 本地文字识别（中文+拉丁，打包进 APK，不依赖谷歌服务）与离线翻译（首次下载模型）
+  google_mlkit_text_recognition: ^1.0.3
+  google_mlkit_translation: ^1.0.3
+  image_picker: ^1.2.4
 
 dev_dependencies:
   flutter_test:

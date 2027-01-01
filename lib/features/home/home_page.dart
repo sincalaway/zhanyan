@@ -346,6 +346,7 @@ class _MoreEntries extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = [
+      (Icons.document_scanner_rounded, '拍照识别', '拍照或上传图片，点读·翻译·跟读', '/photo-read', const Color(0xFF00A3A3)),
       (Icons.record_voice_over_rounded, '音标 & 自然拼读', '核心音标卡片 + 拼读规则', '/phonics', AppColors.primary),
       (Icons.speed_rounded, '词汇量测试', '3 分钟测出你的词汇量', '/vocab-test', AppColors.success),
       (Icons.emoji_events_rounded, '学习数据 & 成就', '日历、掌握率、勋章墙', '/stats', AppColors.warm),

@@ -7,6 +7,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/photo_read/photo_read_page.dart';
 import '../../features/ai_chat/presentation/pages/ai_chat_home_page.dart';
 import '../../features/ai_chat/presentation/pages/ai_chat_page.dart';
 import '../../features/ai_chat/presentation/pages/chat_history_page.dart';
@@ -156,6 +157,11 @@ final appRouter = GoRouter(
       path: '/ai-settings',
       parentNavigatorKey: rootNavigatorKey,
       builder: (_, __) => const AiSettingsPage(),
+    ),
+    GoRoute(
+      path: '/photo-read',
+      parentNavigatorKey: rootNavigatorKey,
+      builder: (_, __) => const PhotoReadPage(),
     ),
     GoRoute(
       path: '/settings',
